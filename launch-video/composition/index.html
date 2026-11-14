@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>KarmaMap — Show Up Locally</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        src: url("assets/fonts/plus-jakarta-sans-v12-latin-regular.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        src: url("assets/fonts/plus-jakarta-sans-v12-latin-500.woff2") format("woff2");
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        src: url("assets/fonts/plus-jakarta-sans-v12-latin-600.woff2") format("woff2");
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        src: url("assets/fonts/plus-jakarta-sans-v12-latin-700.woff2") format("woff2");
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        src: url("assets/fonts/plus-jakarta-sans-v12-latin-800.woff2") format("woff2");
+        font-weight: 800;
+        font-style: normal;
+        font-display: swap;
+      }
+      :root {
+        --bg: #0a1120;
+        --panel: rgba(148, 163, 184, 0.06);
+        --ink: #eef4ff;
+        --muted: #a9bcd6;
+        --line: rgba(148, 163, 184, 0.18);
+        --brand: #059669;
+        --brand-bright: #34d399;
+        --accent: #f59e0b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+      }
+
+      /* ---------- persistent background ---------- */
+      .bg {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(1200px 700px at 78% 18%, rgba(5, 150, 105, 0.16), transparent 62%),
+          radial-gradient(900px 620px at 12% 88%, rgba(245, 158, 11, 0.07), transparent 60%),
+          var(--bg);
+      }
+      .bg-grid {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(148, 163, 184, 0.1) 1px, transparent 1px);
+        background-size: 44px 44px;
+        opacity: 0.55;
+      }
+
+      /* ---------- shared type ---------- */
+      .wrap {
+        position: absolute;
+        inset: 0;
+        padding: 116px 128px;
+      }
+      .kicker {
+        font-size: 21px;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        color: var(--brand-bright);
+        text-transform: uppercase;
+      }
+      .h1 {
+        margin: 26px 0 0;
+        font-size: 104px;
+        line-height: 0.98;
+        font-weight: 800;
+        letter-spacing: -0.035em;
+      }
+      .h1 .line {
+        display: block;
+      }
+      .h2 {
+        margin: 22px 0 0;
+        font-size: 76px;
+        line-height: 1.02;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+      .lede {
+        margin: 34px 0 0;
+        max-width: 880px;
+        font-size: 30px;
+        line-height: 1.42;
+        font-weight: 500;
+        color: var(--muted);
+      }
+      .lede strong {
+        color: var(--ink);
+        font-weight: 700;
+      }
+      .scene-tag {
+        position: absolute;
+        top: 64px;
+        right: 128px;
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+
+      /* ---------- scene 2 : map ---------- */
+      .map-stage {
+        position: absolute;
+        right: 96px;
+        top: 200px;
+        width: 980px;
+        height: 700px;
+      }
+      .ring {
+        position: absolute;
+        left: 390px;
+        top: 250px;
+        border: 1.5px solid rgba(52, 211, 153, 0.55);
+        border-radius: 50%;
+        transform-origin: 50% 50%;
+      }
+      .ring.r1 { width: 190px; height: 190px; margin: -95px 0 0 -95px; }
+      .ring.r2 { width: 380px; height: 380px; margin: -190px 0 0 -190px; }
+      .ring.r3 { width: 570px; height: 570px; margin: -285px 0 0 -285px; }
+      .ring.r4 { width: 760px; height: 760px; margin: -380px 0 0 -380px; }
+      .pin {
+        position: absolute;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--brand-bright);
+        box-shadow: 0 0 0 6px rgba(52, 211, 153, 0.16);
+      }
+      .pin-label {
+        position: absolute;
+        white-space: nowrap;
+        font-size: 21px;
+        font-weight: 700;
+        color: var(--ink);
+        letter-spacing: 0.01em;
+      }
+      .pin-label span {
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .hub {
+        position: absolute;
+        left: 390px;
+        top: 250px;
+        width: 26px;
+        height: 26px;
+        margin: -13px 0 0 -13px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 0 8px rgba(245, 158, 11, 0.18);
+      }
+      .hub-pulse {
+        position: absolute;
+        left: 390px;
+        top: 250px;
+        width: 26px;
+        height: 26px;
+        margin: -13px 0 0 -13px;
+        border-radius: 50%;
+        border: 2px solid var(--accent);
+      }
+      .road {
+        position: absolute;
+        left: 390px;
+        top: 250px;
+        height: 2px;
+        background: linear-gradient(90deg, rgba(245, 158, 11, 0.85), rgba(245, 158, 11, 0));
+        transform-origin: 0% 50%;
+      }
+
+      /* ---------- scene 3 : gig card ---------- */
+      .card {
+        position: absolute;
+        left: 128px;
+        top: 250px;
+        width: 940px;
+        padding: 42px 46px;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: rgba(13, 22, 38, 0.72);
+      }
+      .card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .gig-title {
+        font-size: 42px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .gig-org {
+        margin-top: 8px;
+        font-size: 22px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .pill {
+        flex: none;
+        padding: 10px 20px;
+        border-radius: 999px;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: #04241a;
+        background: var(--brand-bright);
+      }
+      .meta-row {
+        display: flex;
+        gap: 40px;
+        margin-top: 34px;
+        padding-top: 28px;
+        border-top: 1px solid var(--line);
+      }
+      .meta {
+        font-size: 19px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .meta b {
+        display: block;
+        margin-top: 6px;
+        font-size: 30px;
+        font-weight: 800;
+        color: var(--ink);
+        letter-spacing: -0.02em;
+      }
+      .meter {
+        margin-top: 34px;
+      }
+      .meter-label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--muted);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .meter-label b {
+        color: var(--brand-bright);
+        font-size: 22px;
+        letter-spacing: 0;
+      }
+      .meter-track {
+        margin-top: 14px;
+        height: 12px;
+        border-radius: 999px;
+        background: rgba(148, 163, 184, 0.16);
+        overflow: hidden;
+      }
+      .meter-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--brand), var(--brand-bright));
+        transform-origin: 0% 50%;
+      }
+      .match-list {
+        position: absolute;
+        right: 128px;
+        top: 250px;
+        width: 620px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .match-row {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 24px 28px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--panel);
+      }
+      .avatar {
+        flex: none;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: rgba(52, 211, 153, 0.16);
+        border: 1px solid rgba(52, 211, 153, 0.4);
+        display: grid;
+        place-items: center;
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--brand-bright);
+      }
+      .match-name {
+        font-size: 24px;
+        font-weight: 700;
+      }
+      .match-sub {
+        margin-top: 4px;
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .match-score {
+        margin-left: auto;
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--brand-bright);
+      }
+
+      /* ---------- scene 4 : karma ---------- */
+      .karma-num {
+        margin-top: 30px;
+        font-size: 260px;
+        line-height: 0.9;
+        font-weight: 800;
+        letter-spacing: -0.05em;
+        font-variant-numeric: tabular-nums;
+        color: var(--ink);
+      }
+      .karma-num small {
+        display: block;
+        margin-top: 18px;
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .bars {
+        position: absolute;
+        right: 128px;
+        top: 262px;
+        width: 640px;
+        display: flex;
+        flex-direction: column;
+        gap: 26px;
+      }
+      .bar-row {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .bar-name {
+        flex: none;
+        width: 158px;
+        font-size: 21px;
+        font-weight: 700;
+        color: var(--muted);
+      }
+      .bar-track {
+        flex: 1;
+        height: 26px;
+        border-radius: 999px;
+        background: rgba(148, 163, 184, 0.12);
+        overflow: hidden;
+      }
+      .bar-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--brand), var(--brand-bright));
+        transform-origin: 0% 50%;
+      }
+      .bar-val {
+        flex: none;
+        width: 86px;
+        text-align: right;
+        font-size: 22px;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* ---------- scene 5 : trust badges ---------- */
+      .badges {
+        position: absolute;
+        left: 128px;
+        right: 128px;
+        top: 330px;
+        display: flex;
+        gap: 32px;
+      }
+      .badge {
+        flex: 1;
+        padding: 40px 36px;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: var(--panel);
+      }
+      .badge svg {
+        display: block;
+        width: 62px;
+        height: 62px;
+      }
+      .badge svg path,
+      .badge svg circle,
+      .badge svg rect,
+      .badge svg line {
+        fill: none;
+        stroke: var(--brand-bright);
+        stroke-width: 2.4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .badge h3 {
+        margin: 26px 0 0;
+        font-size: 30px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .badge p {
+        margin: 12px 0 0;
+        font-size: 20px;
+        line-height: 1.45;
+        font-weight: 500;
+        color: var(--muted);
+      }
+
+      /* ---------- scene 6 : CTA ---------- */
+      .wordmark {
+        font-size: 168px;
+        font-weight: 800;
+        letter-spacing: -0.045em;
+        line-height: 1;
+      }
+      .wordmark em {
+        font-style: normal;
+        color: var(--brand-bright);
+      }
+      .cta-url {
+        margin-top: 34px;
+        font-size: 32px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        color: var(--muted);
+      }
+      .cta-url b {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-width="1920"
+      data-height="1080"
+      data-duration="60"
+    >
+      <div class="bg" aria-hidden="true"></div>
+      <div class="bg-grid" aria-hidden="true"></div>
+
+      <!-- ============ 1 · HOOK (0-7) ============ -->
+      <section class="clip" id="s1" data-start="0" data-duration="7">
+        <div class="wrap">
+          <div class="kicker" id="s1-kicker">Hyper-local volunteering</div>
+          <h1 class="h1">
+            <span class="line" id="s1-l1">Good help is nearby.</span>
+            <span class="line" id="s1-l2">Finding it isn&rsquo;t.</span>
+          </h1>
+          <p class="lede" id="s1-lede">
+            <strong>KarmaMap</strong> matches NGOs with skilled volunteers in their own
+            neighbourhood &mdash; ranked by skill fit and real road distance.
+          </p>
+        </div>
+        <div class="scene-tag">01 / The problem</div>
+      </section>
+
+      <!-- ============ 2 · PROXIMITY (7-19) ============ -->
+      <section class="clip" id="s2" data-start="7" data-duration="12">
+        <div class="wrap">
+          <div class="kicker" id="s2-kicker">Proximity matching</div>
+          <h2 class="h2" id="s2-h2">Who&rsquo;s actually close?</h2>
+          <p class="lede" id="s2-lede">
+            A PostGIS radius query finds volunteers in range, then OSRM road distance
+            and a weighted skill score rank them.
+          </p>
+        </div>
+        <div class="map-stage" id="s2-map">
+          <div class="ring r1"></div>
+          <div class="ring r2"></div>
+          <div class="ring r3"></div>
+          <div class="ring r4"></div>
+          <div class="road" id="road-1"></div>
+          <div class="road" id="road-2"></div>
+          <div class="road" id="road-3"></div>
+          <div class="hub-pulse" id="hub-pulse"></div>
+          <div class="hub"></div>
+          <!-- pins placed by script: distance from hub drives the stagger -->
+          <div class="pin" id="pin-1" style="left: 556px; top: 158px;"></div>
+          <div class="pin-label" id="pl-1" style="left: 582px; top: 153px;">Ayesha · <span>0.8 km</span></div>
+          <div class="pin" id="pin-2" style="left: 252px; top: 196px;"></div>
+          <div class="pin-label" id="pl-2" style="left: 278px; top: 191px;">Rohan · <span>1.4 km</span></div>
+          <div class="pin" id="pin-3" style="left: 596px; top: 398px;"></div>
+          <div class="pin-label" id="pl-3" style="left: 622px; top: 393px;">Meera · <span>2.1 km</span></div>
+          <div class="pin" id="pin-4" style="left: 206px; top: 412px;"></div>
+          <div class="pin-label" id="pl-4" style="left: 232px; top: 407px;">Dev · <span>2.9 km</span></div>
+          <div class="pin" id="pin-5" style="left: 648px; top: 120px;"></div>
+          <div class="pin-label" id="pl-5" style="left: 674px; top: 115px;">Sana · <span>3.6 km</span></div>
+        </div>
+        <div class="scene-tag">02 / The map</div>
+      </section>
+
+      <!-- ============ 3 · MATCH (19-33) ============ -->
+      <section class="clip" id="s3" data-start="19" data-duration="14">
+        <div class="wrap">
+          <div class="kicker" id="s3-kicker">The match</div>
+          <h2 class="h2" id="s3-h2">One gig. Ranked candidates.</h2>
+        </div>
+        <div class="card" id="s3-card">
+          <div class="card-head">
+            <div>
+              <div class="gig-title">Weekend literacy drive</div>
+              <div class="gig-org">Ananta Foundation &middot; Jaipur</div>
+            </div>
+            <div class="pill">3 km</div>
+          </div>
+          <div class="meta-row">
+            <div class="meta">Commitment<b>4 hrs</b></div>
+            <div class="meta">Needed<b>6 volunteers</b></div>
+            <div class="meta">Skills<b>Teaching, Hindi</b></div>
+          </div>
+          <div class="meter">
+            <div class="meter-label"><span>Skill + proximity fit</span><b id="meter-val">0%</b></div>
+            <div class="meter-track">
+              <div class="meter-fill" id="meter-fill"></div>
+            </div>
+          </div>
+        </div>
+        <div class="match-list" id="s3-list">
+          <div class="match-row" id="mr-1">
+            <div class="avatar">A</div>
+            <div>
+              <div class="match-name">Ayesha Khan</div>
+              <div class="match-sub">Teaching &middot; 4 yrs &middot; 0.8 km</div>
+            </div>
+            <div class="match-score">94%</div>
+          </div>
+          <div class="match-row" id="mr-2">
+            <div class="avatar">R</div>
+            <div>
+              <div class="match-name">Rohan Iyer</div>
+              <div class="match-sub">Curriculum design &middot; 1.4 km</div>
+            </div>
+            <div class="match-score">88%</div>
+          </div>
+          <div class="match-row" id="mr-3">
+            <div class="avatar">M</div>
+            <div>
+              <div class="match-name">Meera Nair</div>
+              <div class="match-sub">Classroom management &middot; 2.1 km</div>
+            </div>
+            <div class="match-score">81%</div>
+          </div>
+        </div>
+        <div class="scene-tag">03 / The match</div>
+      </section>
+
+      <!-- ============ 4 · KARMA (33-46) ============ -->
+      <section class="clip" id="s4" data-start="33" data-duration="13">
+        <div class="wrap">
+          <div class="kicker" id="s4-kicker">Karma &amp; streaks</div>
+          <h2 class="h2" id="s4-h2">Showing up compounds.</h2>
+          <div class="karma-num" id="karma-num">0<small>karma earned</small></div>
+        </div>
+        <div class="bars" id="s4-bars">
+          <div class="bar-row">
+            <div class="bar-name">Ayesha</div>
+            <div class="bar-track"><div class="bar-fill" id="bar-1"></div></div>
+            <div class="bar-val">1,280</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-name">Rohan</div>
+            <div class="bar-track"><div class="bar-fill" id="bar-2"></div></div>
+            <div class="bar-val">1,045</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-name">Meera</div>
+            <div class="bar-track"><div class="bar-fill" id="bar-3"></div></div>
+            <div class="bar-val">960</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-name">Dev</div>
+            <div class="bar-track"><div class="bar-fill" id="bar-4"></div></div>
+            <div class="bar-val">720</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-name">Sana</div>
+            <div class="bar-track"><div class="bar-fill" id="bar-5"></div></div>
+            <div class="bar-val">410</div>
+          </div>
+        </div>
+        <div class="scene-tag">04 / The incentive</div>
+      </section>
+
+      <!-- ============ 5 · TRUST (46-55) ============ -->
+      <section class="clip" id="s5" data-start="46" data-duration="9">
+        <div class="wrap">
+          <div class="kicker" id="s5-kicker">Built for trust</div>
+          <h2 class="h2" id="s5-h2">Verified, not just listed.</h2>
+        </div>
+        <div class="badges" id="s5-badges">
+          <div class="badge" id="bd-1">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <path class="draw" d="M32 6 L54 15 V32 C54 45 44 54 32 58 C20 54 10 45 10 32 V15 Z" />
+              <path class="draw" d="M22 32 L29 39 L43 25" />
+            </svg>
+            <h3>Row-level security</h3>
+            <p>Reads are protected by Postgres RLS. Writes go through the backend with a service-role key that never reaches the client.</p>
+          </div>
+          <div class="badge" id="bd-2">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <rect class="draw" x="8" y="14" width="48" height="38" rx="8" />
+              <circle class="draw" cx="32" cy="33" r="10" />
+              <path class="draw" d="M20 52 L18 60 L26 56" />
+              <path class="draw" d="M44 52 L46 60 L38 56" />
+            </svg>
+            <h3>Photo-verified proof</h3>
+            <p>Volunteers submit completion photos to a dedicated bucket, so an NGO can see the work actually happened.</p>
+          </div>
+          <div class="badge" id="bd-3">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <rect class="draw" x="8" y="10" width="22" height="44" rx="6" />
+              <rect class="draw" x="34" y="10" width="22" height="20" rx="6" />
+              <rect class="draw" x="34" y="34" width="22" height="20" rx="6" />
+            </svg>
+            <h3>Role-based dashboards</h3>
+            <p>Volunteers, NGOs and organisation leads each get their own analytics, history and management tools.</p>
+          </div>
+        </div>
+        <div class="scene-tag">05 / The guardrails</div>
+      </section>
+
+      <!-- ============ 6 · CTA (55-60) ============ -->
+      <section class="clip" id="s6" data-start="55" data-duration="5">
+        <div class="wrap">
+          <div class="kicker" id="s6-kicker">KarmaMap</div>
+          <div class="wordmark" id="s6-word">Show up <em>locally.</em></div>
+          <div class="cta-url" id="s6-url"><b>karma-map.vercel.app</b> &middot; karmamap.onrender.com</div>
+        </div>
+        <div class="scene-tag">06 / The ask</div>
+      </section>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      const easeOut = "power3.out";
+      const easeSoft = "power2.out";
+
+      /* ---------------- scene 1 · hook ---------------- */
+      tl.fromTo("#s1-kicker", { opacity: 0 }, { opacity: 1, duration: 0.9, ease: easeSoft }, 0.15);
+      tl.fromTo("#s1-l1", { y: 64, opacity: 0 }, { y: 0, opacity: 1, duration: 0.85, ease: easeOut }, 0.35);
+      tl.fromTo("#s1-l2", { y: 64, opacity: 0 }, { y: 0, opacity: 1, duration: 0.85, ease: easeOut }, 0.58);
+      tl.fromTo("#s1-lede", { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 0.75, ease: easeOut }, 0.95);
+      tl.to("#s1 .wrap", { opacity: 0, duration: 0.45, ease: "power2.in" }, 6.2);
+
+      /* ---------------- scene 2 · proximity map ---------------- */
+      // rings expand outward from the hub
+      ["r1", "r2", "r3", "r4"].forEach((r, i) => {
+        tl.fromTo("#s2 .ring." + r, { scale: 0.15, opacity: 0 },
+          { scale: 1, opacity: 0.55, duration: 1.5, ease: "power2.out" }, 7.5 + i * 0.45);
+        tl.to("#s2 .ring." + r, { opacity: 0.16, duration: 1.6, ease: "sine.inOut" }, 9.4 + i * 0.45);
+      });
+      tl.fromTo("#hub-pulse", { scale: 1, opacity: 0.85 },
+        { scale: 4.2, opacity: 0, duration: 2.4, ease: "power1.out", repeat: 3, repeatDelay: 0.35 }, 7.6);
+
+      // roads grow from the hub toward each pin
+      ["road-1", "road-2", "road-3"].forEach((id, i) => {
+        tl.fromTo("#" + id, { scaleX: 0, opacity: 0 },
+          { scaleX: 1, opacity: 0.9, duration: 1.1, ease: "power2.inOut" }, 8.0 + i * 0.35);
+      });
+
+      // stagger by distance from the hub, not by array order
+      const pins = [
+        { id: "pin-1", at: 8.15 },
+        { id: "pin-2", at: 8.65 },
+        { id: "pin-3", at: 9.15 },
+        { id: "pin-4", at: 9.65 },
+        { id: "pin-5", at: 10.15 },
+      ];
+      pins.forEach((p) => {
+        tl.fromTo("#" + p.id, { scale: 0, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.55, ease: "back.out(2.2)" }, p.at);
+        tl.fromTo("#pl-" + p.id.split("-")[1], { opacity: 0, x: -8 },
+          { opacity: 1, x: 0, duration: 0.45, ease: easeSoft }, p.at + 0.16);
+      });
+
+      tl.fromTo("#s2-kicker", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: easeSoft }, 7.1);
+      tl.fromTo("#s2-h2", { y: 46, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: easeOut }, 7.25);
+      tl.fromTo("#s2-lede", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: easeOut }, 7.7);
+      tl.to("#s2 .wrap", { opacity: 0, duration: 0.5, ease: "power2.in" }, 18.1);
+      tl.to("#s2-map", { opacity: 0, scale: 0.97, duration: 0.5, ease: "power2.in" }, 18.1);
+
+      /* ---------------- scene 3 · match ---------------- */
+      tl.fromTo("#s3-kicker", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: easeSoft }, 19.1);
+      tl.fromTo("#s3-h2", { y: 46, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: easeOut }, 19.25);
+
+      tl.fromTo("#s3-card", { y: 44, opacity: 0, scale: 0.97 },
+        { y: 0, opacity: 1, scale: 1, duration: 0.9, ease: easeOut }, 19.5);
+
+      const meter = { v: 0 };
+      tl.to(meter, {
+        v: 94, duration: 2.6, ease: "power2.inOut",
+        onUpdate: () => {
+          document.getElementById("meter-val").textContent = Math.round(meter.v) + "%";
+          document.getElementById("meter-fill").style.transform = "scaleX(" + meter.v / 100 + ")";
+        },
+      }, 20.6);
+
+      ["mr-1", "mr-2", "mr-3"].forEach((id, i) => {
+        tl.fromTo("#" + id, { x: 60, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.7, ease: easeOut }, 21.2 + i * 0.5);
+      });
+      tl.to("#s3-card", { opacity: 0, y: -24, duration: 0.5, ease: "power2.in" }, 32.1);
+      tl.to("#s3-list", { opacity: 0, x: 40, duration: 0.5, ease: "power2.in" }, 32.1);
+
+      /* ---------------- scene 4 · karma ---------------- */
+      tl.fromTo("#s4-kicker", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: easeSoft }, 33.1);
+      tl.fromTo("#s4-h2", { y: 46, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: easeOut }, 33.25);
+
+      const counter = { v: 0 };
+      const TARGET = 1280;
+      tl.to(counter, {
+        v: TARGET, duration: 5.4, ease: "none",
+        onUpdate: () => {
+          document.getElementById("karma-num").firstChild.nodeValue =
+            Math.round(counter.v).toLocaleString("en-US");
+        },
+      }, 33.7);
+
+      const barValues = [1, 0.82, 0.75, 0.56, 0.32];
+      barValues.forEach((w, i) => {
+        tl.fromTo("#bar-" + (i + 1), { scaleX: 0 }, { scaleX: w, duration: 1.5, ease: "power3.out" },
+          34.1 + i * 0.34);
+      });
+      tl.fromTo("#s4-bars .bar-val", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 35.4);
+
+      tl.to("#s4 .wrap", { opacity: 0, duration: 0.5, ease: "power2.in" }, 45.1);
+      tl.to("#s4-bars", { opacity: 0, x: 40, duration: 0.5, ease: "power2.in" }, 45.1);
+
+      /* ---------------- scene 5 · trust ---------------- */
+      tl.fromTo("#s5-kicker", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: easeSoft }, 46.1);
+      tl.fromTo("#s5-h2", { y: 46, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: easeOut }, 46.25);
+
+      ["bd-1", "bd-2", "bd-3"].forEach((id, i) => {
+        tl.fromTo("#" + id, { y: 50, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.8, ease: easeOut }, 46.6 + i * 0.3);
+        const paths = document.querySelectorAll("#" + id + " .draw");
+        paths.forEach((p) => {
+          const len = p.getTotalLength();
+          tl.fromTo(p, { strokeDasharray: len, strokeDashoffset: len },
+            { strokeDashoffset: 0, duration: 1.0, ease: "power2.inOut" }, 46.9 + i * 0.3);
+        });
+      });
+      tl.to("#s5-badges", { opacity: 0, y: -26, duration: 0.5, ease: "power2.in" }, 54.1);
+
+      /* ---------------- scene 6 · CTA ---------------- */
+      tl.fromTo("#s6-kicker", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: easeSoft }, 55.1);
+      tl.fromTo("#s6-word", { scale: 0.94, opacity: 0, y: 30 },
+        { scale: 1, opacity: 1, y: 0, duration: 0.9, ease: "back.out(1.5)" }, 55.25);
+      tl.fromTo("#s6-url", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, ease: easeOut }, 55.9);
+      tl.to({}, { duration: 0.01 }, 59.99);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

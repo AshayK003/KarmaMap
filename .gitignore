@@ -23,3 +23,9 @@ internals/
 # Scratch artifacts
 backend/npm
 backend/temp_*.txt
+
+# Launch video renders and authoring state
+launch-video/*.mp4
+launch-video/composition/.hyperframes/
+launch-video/composition/render.log
+launch-video/composition/slice.log
