@@ -6,6 +6,12 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
+import {
+  getWeatherAdvisory,
+  getWeatherDescription,
+  type WeatherForecast,
+  WeatherIcon,
+} from '../components/Weather';
 import { useAuth } from '../context/AuthContext';
 import { useRealtimeParticipations } from '../hooks/useRealtimeGigs';
 import { supabase } from '../lib/supabase';
@@ -14,12 +20,6 @@ import type { Gig } from '../types/database';
 import { escapeIcsText, formatDate, safeIcsFilename } from '../utils/format';
 import { parseGigLocation, skillOverlapScore } from '../utils/geo';
 import { logger } from '../utils/logger';
-import {
-  getWeatherAdvisory,
-  getWeatherDescription,
-  type WeatherForecast,
-  WeatherIcon,
-} from '../components/Weather';
 
 export function GigDetail() {
   const { id } = useParams<{ id: string }>();
@@ -41,10 +41,13 @@ export function GigDetail() {
       .from('gigs')
       .select('*, profiles:ngo_id(name)')
       .eq('id', id)
-      .single()
+      .maybeSingle()
       .then(({ data, error }) => {
         if (error) {
-          setGigError(error.message);
+          // Never render raw PostgREST text: log it, show a friendly message.
+          // (A missing gig now arrives as data=null -> Gig Not Found branch.)
+          logger.error('Failed to load gig:', error);
+          setGigError('We could not load this gig right now. Please try again later.');
           return;
         }
         if (!data) setGigNotFound(true);
@@ -184,10 +187,17 @@ export function GigDetail() {
     <div className="mx-auto max-w-2xl px-4 py-8">
       {/* Back button */}
       <button
+        type="button"
         onClick={() => navigate(-1)}
         className="mb-5 inline-flex items-center gap-1 text-xs font-black text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors cursor-pointer"
       >
-        <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg
+          aria-hidden="true"
+          className="h-3.5 w-3.5"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
           <path
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -225,6 +235,7 @@ export function GigDetail() {
               >
                 {hasSkill && (
                   <svg
+                    aria-hidden="true"
                     className="h-3 w-3 mr-0.5 shrink-0"
                     fill="none"
                     stroke="currentColor"
@@ -343,7 +354,13 @@ export function GigDetail() {
               }}
               className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 dark:hover:text-emerald-300 hover:underline transition-colors cursor-pointer"
             >
-              <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg
+                aria-hidden="true"
+                className="h-3.5 w-3.5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -414,6 +431,7 @@ export function GigDetail() {
           {joinError && (
             <div className="flex items-center gap-2 rounded-xl bg-rose-50 dark:bg-rose-900/30 border border-rose-200 dark:border-rose-700/50 px-4 py-2.5 text-xs font-bold text-rose-700 dark:text-rose-300">
               <svg
+                aria-hidden="true"
                 className="h-4 w-4 shrink-0"
                 fill="none"
                 stroke="currentColor"

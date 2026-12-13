@@ -1,6 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+
 const confetti = () => import('canvas-confetti').then((m) => m.default);
-import { useEffect, useState } from 'react';
+
+import { useCallback, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'sonner';
@@ -45,7 +47,7 @@ export function ParticipateGig() {
     defaultValues: { hours: 2 },
   });
 
-  const loadParticipation = async () => {
+  const loadParticipation = useCallback(async () => {
     if (!gigId || !user) return;
     setLoadingParticipation(true);
     setPageError(null);
@@ -57,7 +59,9 @@ export function ParticipateGig() {
       .maybeSingle();
 
     if (error) {
-      setPageError(error.message);
+      // Never render raw PostgREST text: log it, show a friendly message.
+      logger.error('Failed to load participation:', error);
+      setPageError('We could not load your participation right now. Please try again later.');
       setParticipation(null);
     } else if (data) {
       setParticipation(data as Participation);
@@ -68,11 +72,11 @@ export function ParticipateGig() {
       setParticipation(null);
     }
     setLoadingParticipation(false);
-  };
+  }, [gigId, user]);
 
   useEffect(() => {
     loadParticipation();
-  }, [gigId, user]);
+  }, [loadParticipation]);
 
   const handleJoin = async () => {
     if (!gigId) return;
@@ -124,12 +128,14 @@ export function ParticipateGig() {
       await refreshProfile();
 
       try {
-        void confetti().then((f) => f({
-          particleCount: 150,
-          spread: 85,
-          origin: { y: 0.6 },
-          colors: ['#10b981', '#059669', '#34d399', '#6366f1', '#a855f7'],
-        }))
+        void confetti().then((f) =>
+          f({
+            particleCount: 150,
+            spread: 85,
+            origin: { y: 0.6 },
+            colors: ['#10b981', '#059669', '#34d399', '#6366f1', '#a855f7'],
+          }),
+        );
       } catch (e) {
         logger.error('Failed to launch confetti:', e);
       }
@@ -143,11 +149,9 @@ export function ParticipateGig() {
   };
 
   const gigTitle =
-    (participation as Participation & { gigs?: { title: string } })?.gigs?.title ??
-    'Volunteer Gig';
-  const gigOrgName = (
-    participation as Participation & { gigs?: { profiles?: { name: string } } }
-  )?.gigs?.profiles?.name;
+    (participation as Participation & { gigs?: { title: string } })?.gigs?.title ?? 'Volunteer Gig';
+  const gigOrgName = (participation as Participation & { gigs?: { profiles?: { name: string } } })
+    ?.gigs?.profiles?.name;
 
   if (loadingParticipation) {
     return (
@@ -290,7 +294,13 @@ export function ParticipateGig() {
             className="rounded-lg bg-red-50 dark:bg-red-900/30 px-3 py-2 text-sm text-red-600 dark:text-red-400 flex items-center gap-2"
             role="alert"
           >
-            <svg className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg
+              aria-hidden="true"
+              className="h-4 w-4 shrink-0"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"

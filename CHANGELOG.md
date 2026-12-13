@@ -67,6 +67,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Renamed Corporate Dashboard to Organization Dashboard (`/organization/*`;
   old `/corporate/*` paths redirect) — no corporate role exists, so the old
   name invited "who is this for?" questions.
+- Phase-1 audit hygiene (see `reviews/AUDIT_REPORT.md`): dependencies patched
+  via `npm audit fix` (backend 13→3 findings, frontend 22→6; criticals
+  eliminated — remaining items need breaking majors (zod 4 / express 5) or
+  are dev/build-only), Biome lint green and now gated in CI (incl. Tailwind
+  CSS parser config), Dependabot enabled, backend production build excludes
+  tests, migration 27 revokes PUBLIC execute on `nearby_gigs`, tracked debug
+  strays removed, dead signup profile-update removed.
 
 ### Fixed
 
@@ -90,6 +97,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   390px with zero page errors). The navbar is also wrapped in an error
   boundary with a slim brand fallback, so a future nav error can never blank
   the page again.
+- Gig detail no longer leaks raw PostgREST errors: a missing gig now uses
+  `maybeSingle()` so it lands in the friendly "Gig Not Found" state instead
+  of rendering "Cannot coerce the result to a single JSON object"; real load
+  failures log the raw error and show a generic message. Same treatment for
+  the participation load on the participate page.
+- Migration 26 (`26_join_duplicate_first.sql`): `join_gig` now checks for an
+  existing live participation before the capacity check, so a duplicate join
+  consistently raises "already joined" (backend 409) even when the gig is
+  also full — previously the full-gig error (400) masked it. Genuinely new
+  volunteers on a full gig still get the full error. Behaviour otherwise
+  identical to migration 19 (cancelled-row reactivation preserved).
 
 ## [1.1.0] - 2026-08-23
 
