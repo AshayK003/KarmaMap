@@ -176,20 +176,26 @@ All Phase-1/2/3 code items landed in commits `466f4de`, `2948b25`, `5f805de`,
   zod 4/resolvers 7 → 5 remaining, all dev/build-only). Dependabot enabled
   (first PR branches observed on remote). CI audit *gate* not added — Dependabot
   covers freshness; revisit if desired.
-- **H2 (release integrity) — PARTIAL.** Fixes committed + pushed. Cloud DB
-  migrations **25–29 still unapplied** at last live probe (leave_participation
-  missing entirely — the leave endpoint 400s in prod; get_my_location missing;
-  nearby_gigs anon-callable; payments present; profile location exposed).
-  Applying 25–29 in the SQL Editor closes this fully.
+- **H2 (release integrity) — RESOLVED except 29.** Fixes committed + pushed.
+  Migrations **25–28 applied to cloud** via Management API (user-provided PAT)
+  and verified live: `leave_participation` exists (proper "Completed
+  participations cannot be cancelled" 400s), `nearby_gigs` anon-denied (42501),
+  `get_my_location` present + owner-scoped. **29 (payments drop) deliberately
+  not applied** — pending owner decision; `payments` still exists on cloud.
 - **H3 (lint gate) — RESOLVED.** One-time Biome format pass + all error-level
   fixes (54 SVG aria-hidden, button types, label association, exhaustive-deps,
   stable keys, Tailwind CSS parser config, test-mock thenable suppressions);
   lint exits 0 in both packages (22 + 55 warnings remain, non-blocking) and
   runs in CI. `.gitattributes` added (renormalize of existing tree deferred).
-- **M1 (location exposure) — code DONE, apply pending.** Migration 28 revokes
-  `SELECT (location)` from anon/authenticated + owner-only `get_my_location()`
-  RPC; Portfolio distance migrated to it with graceful pre-migration fallback.
-  Verified locally (anon/authenticated denied, owner RPC returns coords).
+- **M1 (location exposure) — RESOLVED (via follow-up fix).** Migration 28
+  (column revoke + `get_my_location()` RPC) was applied but proved
+  **insufficient live**: Supabase's table-level SELECT grants already cover
+  all columns, so anon could still read coordinates (local chain test missed
+  this — plain Postgres has no table grants). **Migration 30** replaces
+  table-level SELECT with explicit column grants excluding location, and
+  AuthContext now selects explicit columns (PostgREST `*` expansion fails on
+  revoked columns). Verified live: anon location 42501, authed explicit-cols
+  200, owner RPC returns own coords; local chain 31/31.
 - **M2 (CSP) — PARTIAL.** `unsafe-eval` removed (browser-verified, zero console
   errors). `unsafe-inline` kept: Vite dev HMR/React Refresh inject inline
   scripts in dev; production builds don't need inline scripts but share this
@@ -234,4 +240,4 @@ All Phase-1/2/3 code items landed in commits `466f4de`, `2948b25`, `5f805de`,
   restarts (EADDRINUSE in dev logs only; production Docker path unaffected).
 
 **Post-remediation scores (estimates):** Security ~88 · CI/CD ~78 · Testing ~80 ·
-Overall health **~83/100** excluding the cloud-apply gap (H2). Trend: ↑ from 74 baseline.
+Overall health **~86/100** with migrations 25–28+30 live on cloud (29 pending owner decision). Trend: ↑ from 74 baseline.

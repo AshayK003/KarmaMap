@@ -82,6 +82,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   participation-photos storage bucket at the schema layer. E2E lifecycle +
   matching scripts committed under `backend/scripts/` and run in CI
   (self-cleaning test users).
+- Migration 30 makes the location revoke effective: migration 28's column
+  revoke was insufficient against Supabase's table-level SELECT grants
+  (verified live — anon could still read coordinates). Table-level SELECT on
+  profiles replaced with explicit column grants excluding location;
+  AuthContext now selects explicit columns (PostgREST `*` expansion fails on
+  revoked columns). Migrations 25–28 + 30 applied to cloud via Management
+  API and verified live; 29 (payments drop) deliberately not applied.
 - Phase-3: dependency majors upgraded — backend express 5 / helmet 9 /
   zod 4 / express-rate-limit 8 (audit now 0 findings), frontend zod 4 +
   @hookform/resolvers 7 (audit high cleared; remaining frontend findings
