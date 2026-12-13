@@ -117,6 +117,30 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   same-origin proxy before the direct localhost URL, NGO analytics fallback
   chunks its `.in()` lists, and the CI E2E step skips gracefully when secrets
   are unavailable (fork PRs).
+- NGO side unslop/UX pass (mirrors the volunteer-side pass): `NgoDashboard`
+  decomposed — donation settings (`components/ngo/DonationSettingsCard`) and
+  the gig search/filter/list (`components/ngo/GigManagementList`) extracted
+  with state/handlers moving with them; page 511 → ~170 lines. Glass chart
+  card, blur blob, rainbow stat-card top bars, page-background gradient, and
+  every inline SVG on NGO surfaces replaced with solid surfaces and Lucide
+  icons; headings/labels sentence-cased and jargon removed ("Geospatial
+  Center", "transition status checkpoints", "score modifiers" → plain copy).
+  Create Gig's four numeric fields now use a 2×2 grid (was 3+1), and the
+  travel-mode picker only renders on maps that have gigs to route to.
+  `window.confirm` on Close gig replaced with an inline two-step confirm;
+  the public NGO donate control is a single semantic link (was a button
+  nested in an anchor) and keeps the UPI deep link in-tab. Donation settings
+  now sync the UPI input with the loaded profile, disable Save when
+  unchanged, refresh the profile after save/upload, and restrict QR uploads
+  to the PNG/JPEG/WebP types the service accepts. Navbar CTA unified to
+  "Create a Gig" (was "Create Opportunity").
+- NGO loading/empty/error states are honest now: the gig list shows a
+  spinner instead of flashing "no gigs" before the first fetch settles
+  (`useRealtimeGigs` exposes `loading`), org pages show a calm "Not a
+  member" state instead of an unavailable/red-alarm error with a pointless
+  retry, and the public NGO page distinguishes load failures (with retry)
+  from a genuinely missing profile. Org CSV export escapes quotes and
+  neutralises spreadsheet formula injection in volunteer/gig names.
 
 ### Fixed
 

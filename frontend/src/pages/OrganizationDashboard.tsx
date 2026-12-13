@@ -16,6 +16,14 @@ import { DashboardCard } from '../components/DashboardCard';
 import { AwardIcon, Building2Icon, ClockIcon, UsersIcon } from '../components/NavIcons';
 import type { OrgAnalytics } from '../types/database';
 import { apiFetch } from '../utils/api';
+import { formatDate } from '../utils/format';
+
+/** Quote a CSV cell, doubling inner quotes and neutralising spreadsheet formula injection. */
+function csvCell(value: string | number): string {
+  const text = String(value);
+  const safe = /^[=+\-@\t\r]/.test(text) ? `'${text}` : text;
+  return `"${safe.replace(/"/g, '""')}"`;
+}
 
 export function OrganizationDashboard() {
   const [analytics, setAnalytics] = useState<OrgAnalytics | null>(null);
@@ -47,9 +55,10 @@ export function OrganizationDashboard() {
   const exportCSV = useCallback(() => {
     if (!analytics) return;
 
-    const header = 'Volunteer Name,Gig Title,Hours,Date';
+    const header = 'Volunteer name,Gig title,Hours,Date';
     const rows = analytics.recent_activities.map(
-      (a) => `"${a.volunteer_name}","${a.gig_title}",${a.hours},"${a.date}"`,
+      (a) =>
+        `${csvCell(a.volunteer_name)},${csvCell(a.gig_title)},${a.hours},${csvCell(a.date ?? '')}`,
     );
     const csv = [header, ...rows].join('\n');
     const blob = new Blob([csv], { type: 'text/csv' });
@@ -76,15 +85,20 @@ export function OrganizationDashboard() {
   }
 
   if (error) {
+    const isNotMember = error.includes('Not a member');
     return (
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center justify-center min-h-[50vh] text-center">
           <Building2Icon className="h-12 w-12 text-slate-300 dark:text-slate-600 mb-4" />
           <h2 className="text-xl font-semibold text-slate-700 dark:text-slate-200 mb-2">
-            Dashboard Unavailable
+            {isNotMember ? 'Not a member' : 'Dashboard unavailable'}
           </h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400 max-w-md mb-6">{error}</p>
-          <Button onClick={fetchData}>Try Again</Button>
+          <p className="text-sm text-slate-500 dark:text-slate-400 max-w-md mb-6">
+            {isNotMember
+              ? 'You are not part of an organization yet. Ask an organization admin to add you with your profile ID.'
+              : error}
+          </p>
+          {!isNotMember && <Button onClick={fetchData}>Try again</Button>}
         </div>
       </div>
     );
@@ -98,10 +112,10 @@ export function OrganizationDashboard() {
         <div>
           <h1 className="text-3xl font-semibold tracking-tight text-slate-800 dark:text-slate-100 flex items-center gap-3">
             <Building2Icon className="h-7 w-7 text-emerald-600" />
-            {orgName ? `${orgName} Impact Dashboard` : 'Organization Dashboard'}
+            {orgName ? `${orgName} impact dashboard` : 'Organization dashboard'}
           </h1>
           <p className="text-sm font-semibold text-slate-500 mt-1">
-            Track your team's verified volunteer impact, hours, and ESG metrics.
+            Verified volunteer hours and activity for your team.
           </p>
         </div>
         <Button onClick={exportCSV}>
@@ -119,48 +133,44 @@ export function OrganizationDashboard() {
               d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
             />
           </svg>
-          Export CSV Report
+          Export CSV
         </Button>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-8">
         <DashboardCard
-          title="Total Volunteer Hours"
+          title="Total volunteer hours"
           value={`${analytics.total_hours}h`}
           subtitle={`Across ${analytics.completed_count} completed activities`}
           icon={<AwardIcon className="h-5 w-5" />}
-          gradient="bg-emerald-500"
         />
         <DashboardCard
-          title="Active Volunteers"
+          title="Active volunteers"
           value={analytics.active_members}
           subtitle={`Out of ${analytics.total_members} total team members`}
           icon={<UsersIcon className="h-5 w-5" />}
-          gradient="bg-blue-500"
         />
         <DashboardCard
-          title="Completed Activities"
+          title="Completed activities"
           value={analytics.completed_count}
           subtitle="Verified participations"
           icon={<ClockIcon className="h-5 w-5" />}
-          gradient="bg-amber-500"
         />
         <DashboardCard
-          title="Team Members"
+          title="Team members"
           value={analytics.total_members}
           subtitle="Registered in the organization"
           icon={<Building2Icon className="h-5 w-5" />}
-          gradient="bg-emerald-500"
         />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2 mb-8">
         <Card>
           <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">
-            Hours by Department
+            Hours by department
           </h2>
           <p className="text-xs font-semibold text-slate-500 mb-4">
-            Breakdown of volunteer hours across departments
+            Volunteer hours for each department
           </p>
           {analytics.hours_by_department.length === 0 ? (
             <div className="flex items-center justify-center h-48 text-sm text-slate-500">
@@ -198,9 +208,9 @@ export function OrganizationDashboard() {
 
         <Card>
           <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">
-            Hours Over Time
+            Hours over time
           </h2>
-          <p className="text-xs font-semibold text-slate-500 mb-4">Monthly volunteer hours trend</p>
+          <p className="text-xs font-semibold text-slate-500 mb-4">Volunteer hours each month</p>
           {analytics.hours_by_month.length === 0 ? (
             <div className="flex items-center justify-center h-48 text-sm text-slate-500">
               No data yet
@@ -251,15 +261,15 @@ export function OrganizationDashboard() {
 
       <Card>
         <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">
-          Recent Activities
+          Recent activities
         </h2>
         <p className="text-xs font-semibold text-slate-500 mb-4">
-          Latest verified volunteer activities from your team
+          Latest verified volunteer activity from your team
         </p>
         {analytics.recent_activities.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-12 text-center">
             <p className="text-sm font-medium text-slate-500">No completed activities yet</p>
-            <p className="text-xs text-slate-300 dark:text-slate-600 mt-1">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
               Activities will appear once team members complete verified gigs.
             </p>
           </div>
@@ -290,9 +300,17 @@ export function OrganizationDashboard() {
                       {a.volunteer_name}
                     </td>
                     <td className="py-3 px-2 text-slate-500 dark:text-slate-400">{a.gig_title}</td>
-                    <td className="py-3 px-2 text-right font-bold text-emerald-600">{a.hours}h</td>
-                    <td className="py-3 px-2 text-right text-slate-500 text-xs">
-                      {a.date?.slice(0, 10)}
+                    <td className="py-3 px-2 text-right font-bold text-emerald-600 tabular-nums">
+                      {a.hours}h
+                    </td>
+                    <td className="py-3 px-2 text-right text-slate-500 dark:text-slate-400 text-xs tabular-nums">
+                      {a.date
+                        ? formatDate(a.date.slice(0, 10), {
+                            month: 'short',
+                            day: 'numeric',
+                            year: 'numeric',
+                          })
+                        : ''}
                     </td>
                   </tr>
                 ))}

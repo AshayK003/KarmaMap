@@ -15,6 +15,7 @@ export function OrganizationManage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [profileId, setProfileId] = useState('');
+  const [profileIdError, setProfileIdError] = useState<string | null>(null);
   const [department, setDepartment] = useState('');
   const [adding, setAdding] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -58,6 +59,14 @@ export function OrganizationManage() {
     async (e: React.FormEvent) => {
       e.preventDefault();
       if (!profileId.trim()) return;
+      const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+      if (!uuidPattern.test(profileId.trim())) {
+        setProfileIdError(
+          'Enter a valid profile ID (a UUID like 123e4567-e89b-12d3-a456-426614174000).',
+        );
+        return;
+      }
+      setProfileIdError(null);
       setAdding(true);
       try {
         await apiFetch('/api/organizations/members', {
@@ -93,18 +102,33 @@ export function OrganizationManage() {
   }
 
   if (error) {
+    const isNotMember = error === 'You are not a member of any organization';
+    if (isNotMember) {
+      return (
+        <div className="mx-auto max-w-4xl px-4 py-12">
+          <Card className="p-8 text-center">
+            <Building2Icon className="mx-auto h-10 w-10 text-slate-300 dark:text-slate-600" />
+            <h2 className="mt-3 text-lg font-bold text-slate-700 dark:text-slate-300">
+              Not a member
+            </h2>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+              You are not part of an organization yet. Ask an organization admin to add you with
+              your profile ID.
+            </p>
+          </Card>
+        </div>
+      );
+    }
     return (
       <div className="mx-auto max-w-4xl px-4 py-12 text-center">
-        <div className="rounded-2xl border border-red-200 bg-red-50 px-6 py-8 dark:border-red-800 dark:bg-red-900/20">
-          <Building2Icon className="mx-auto h-10 w-10 text-red-400" />
-          <h2 className="mt-3 text-lg font-bold text-red-700 dark:text-red-400">
-            {error === 'You are not a member of any organization'
-              ? 'Not a Member'
-              : 'Something went wrong'}
+        <div className="rounded-2xl border border-rose-200 bg-rose-50 px-6 py-8 dark:border-rose-900/50 dark:bg-rose-900/20">
+          <Building2Icon className="mx-auto h-10 w-10 text-rose-400" />
+          <h2 className="mt-3 text-lg font-bold text-rose-700 dark:text-rose-400">
+            Something went wrong
           </h2>
-          <p className="mt-1 text-sm text-red-600 dark:text-red-300">{error}</p>
+          <p className="mt-1 text-sm text-rose-600 dark:text-rose-300">{error}</p>
           <Button variant="outline" className="mt-4" onClick={fetchData}>
-            Retry
+            Try again
           </Button>
         </div>
       </div>
@@ -117,7 +141,7 @@ export function OrganizationManage() {
         <Card className="p-8 text-center">
           <UsersIcon className="mx-auto h-10 w-10 text-slate-300" />
           <h2 className="mt-3 text-lg font-bold text-slate-700 dark:text-slate-300">
-            Admin Access Required
+            Admin access required
           </h2>
           <p className="mt-1 text-sm text-slate-500">
             Only organization admins can manage team members.
@@ -131,7 +155,7 @@ export function OrganizationManage() {
     <div className="mx-auto max-w-4xl px-4 py-8 space-y-8">
       {/* Header */}
       <div className="flex items-center gap-3">
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-600 text-white shadow-md">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-600 text-white">
           <Building2Icon className="h-6 w-6" />
         </div>
         <div>
@@ -143,7 +167,7 @@ export function OrganizationManage() {
       {/* Add member form */}
       <Card className="p-6">
         <h2 className="text-lg font-bold text-slate-800 dark:text-slate-100 mb-4">
-          Add Team Member
+          Add team member
         </h2>
         <form onSubmit={handleAddMember} className="flex flex-col sm:flex-row gap-3">
           <div className="flex-1">
@@ -151,17 +175,35 @@ export function OrganizationManage() {
               htmlFor="profile-id"
               className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1 block"
             >
-              Profile ID (UUID)
+              Profile ID
             </label>
             <Input
               id="profile-id"
-              placeholder="Enter member's profile UUID"
+              placeholder="Paste the profile ID"
               value={profileId}
-              onChange={(e) => setProfileId(e.target.value)}
+              onChange={(e) => {
+                setProfileId(e.target.value);
+                if (profileIdError) setProfileIdError(null);
+              }}
               required
               inputMode="text"
               autoComplete="off"
+              aria-invalid={profileIdError ? true : undefined}
+              aria-describedby={profileIdError ? 'profile-id-error' : undefined}
             />
+            {profileIdError ? (
+              <p
+                id="profile-id-error"
+                role="alert"
+                className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400"
+              >
+                {profileIdError}
+              </p>
+            ) : (
+              <p className="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+                Paste the volunteer’s profile ID exactly as provided.
+              </p>
+            )}
           </div>
           <div className="sm:w-48">
             <label
@@ -181,7 +223,7 @@ export function OrganizationManage() {
           </div>
           <div className="flex items-end">
             <Button type="submit" disabled={adding || !profileId.trim()}>
-              {adding ? 'Adding...' : 'Add Member'}
+              {adding ? 'Adding…' : 'Add member'}
             </Button>
           </div>
         </form>
@@ -190,7 +232,7 @@ export function OrganizationManage() {
       {/* Members list */}
       <Card className="p-6">
         <h2 className="text-lg font-bold text-slate-800 dark:text-slate-100 mb-4">
-          Team Members
+          Team members
           <Badge variant="default" className="ml-2 text-xs">
             {members.length}
           </Badge>

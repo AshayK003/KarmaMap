@@ -195,33 +195,35 @@ export const MapView = memo(function MapView({
       style={{ height }}
       className="relative overflow-hidden rounded-2xl border border-emerald-100 shadow-sm dark:border-slate-700 dark:shadow-none dark:shadow-slate-900/50"
     >
-      <div className="absolute top-3 right-3 z-[1000] flex items-center gap-1 rounded-2xl border border-white/20 bg-white/80 p-1.5 shadow-md backdrop-blur-md dark:border-slate-700/50 dark:bg-slate-800/80 dark:shadow-none dark:shadow-slate-900/50 select-none">
-        {(['foot', 'bicycle', 'car'] as const).map((mode) => {
-          const isActive = travelMode === mode;
-          const Icon = TRAVEL_ICONS[mode];
-          return (
-            <button
-              key={mode}
-              type="button"
-              aria-label={`Travel mode: ${mode === 'foot' ? 'walking' : mode === 'bicycle' ? 'cycling' : 'driving'}`}
-              aria-pressed={isActive}
-              onClick={() => setTravelMode(mode)}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition-[color,background-color,border-color,opacity,transform] duration-200 cursor-pointer select-none ${
-                isActive
-                  ? mode === 'foot'
-                    ? 'bg-emerald-600 text-white shadow-sm'
-                    : mode === 'bicycle'
-                      ? 'bg-cyan-600 text-white shadow-sm'
-                      : 'bg-indigo-600 text-white shadow-sm'
-                  : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700'
-              }`}
-            >
-              <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-              {TRAVEL_LABELS[mode]}
-            </button>
-          );
-        })}
-      </div>
+      {gigs.length > 0 && (
+        <div className="absolute top-3 right-3 z-[1000] flex items-center gap-1 rounded-2xl border border-white/20 bg-white/80 p-1.5 shadow-md backdrop-blur-md dark:border-slate-700/50 dark:bg-slate-800/80 dark:shadow-none dark:shadow-slate-900/50 select-none">
+          {(['foot', 'bicycle', 'car'] as const).map((mode) => {
+            const isActive = travelMode === mode;
+            const Icon = TRAVEL_ICONS[mode];
+            return (
+              <button
+                key={mode}
+                type="button"
+                aria-label={`Travel mode: ${mode === 'foot' ? 'walking' : mode === 'bicycle' ? 'cycling' : 'driving'}`}
+                aria-pressed={isActive}
+                onClick={() => setTravelMode(mode)}
+                className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition-[color,background-color,border-color,opacity,transform] duration-200 cursor-pointer select-none ${
+                  isActive
+                    ? mode === 'foot'
+                      ? 'bg-emerald-600 text-white shadow-sm'
+                      : mode === 'bicycle'
+                        ? 'bg-cyan-600 text-white shadow-sm'
+                        : 'bg-indigo-600 text-white shadow-sm'
+                    : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700'
+                }`}
+              >
+                <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                {TRAVEL_LABELS[mode]}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       <MapContainer center={[lat, lng]} zoom={13} className="h-full w-full" scrollWheelZoom>
         <TileLayer

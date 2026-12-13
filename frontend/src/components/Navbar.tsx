@@ -151,7 +151,7 @@ export function Navbar() {
                     <LayoutDashboardIcon className="h-4 w-4" /> NGO Dashboard
                   </Link>
                   <Link to="/ngo/create-gig" className={`${buttonVariants({ size: 'sm' })} ml-2`}>
-                    <PlusCircleIcon className="h-4 w-4 mr-1" /> Create Opportunity
+                    <PlusCircleIcon className="h-4 w-4 mr-1" /> Create a Gig
                   </Link>
                   <div className="flex items-center gap-1.5 ml-auto">
                     <button
@@ -290,7 +290,7 @@ export function Navbar() {
                       className="flex items-center gap-2.5 px-3 py-3 text-sm font-bold text-slate-600 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 dark:text-slate-300 dark:hover:bg-emerald-900/30 dark:hover:text-emerald-400 transition-colors"
                     >
                       <PlusCircleIcon className="h-4 w-4 shrink-0" />
-                      Create Opportunity
+                      Create a Gig
                     </Link>
                   </>
                 )}

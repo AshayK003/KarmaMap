@@ -8,10 +8,20 @@ const DEFAULT_CENTER_PRESET = {
   label: 'Default center (New Delhi)',
 };
 
+const SOURCE_LABELS: Record<string, string> = {
+  gps: 'GPS',
+  cache: 'last known location',
+  manual: 'entered manually',
+  map: 'picked on map',
+  preset: 'preset location',
+  search: 'search result',
+};
+
 interface LocationPickerProps {
   lat: number;
   lng: number;
   source: string;
+  hideTitle?: boolean;
   placeLabel?: string | null;
   geoError?: string | null;
   onUseGps: () => void;
@@ -25,6 +35,7 @@ export function LocationPicker({
   lat,
   lng,
   source,
+  hideTitle = false,
   placeLabel,
   geoError,
   onUseGps,
@@ -43,13 +54,15 @@ export function LocationPicker({
 
   return (
     <div className="p-4 border rounded-lg bg-white dark:bg-slate-800 border-slate-200 shadow-sm dark:border-slate-700 dark:shadow-none">
-      <h2 className="text-lg font-bold mb-2">Location Picker</h2>
+      {!hideTitle && <h2 className="text-lg font-bold mb-2">Location</h2>}
       {placeLabel && source === 'search' ? (
         <p className="mt-1 text-xs text-gray-700 dark:text-slate-200">{placeLabel}</p>
       ) : null}
       <p className="mt-1 text-xs text-gray-500 dark:text-slate-400">
         {lat.toFixed(5)}, {lng.toFixed(5)}{' '}
-        <span className="text-emerald-600 dark:text-emerald-400">({source})</span>
+        <span className="text-emerald-600 dark:text-emerald-400">
+          ({SOURCE_LABELS[source] ?? source})
+        </span>
       </p>
       {geoError && (source === 'gps' || source === 'cache' || source === 'preset') && (
         <p className="mt-1 text-xs text-amber-600 dark:text-amber-400">GPS: {geoError}</p>

@@ -1,3 +1,4 @@
+import { Banknote, Building2, Check, CircleDollarSign, Copy } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { toast } from 'sonner';
@@ -6,32 +7,45 @@ import { Card } from '@/components/ui/card';
 import { fetchPublicNgoProfile } from '../services/ngo';
 import type { Profile } from '../types/database';
 import { formatDate } from '../utils/format';
+import { logger } from '../utils/logger';
 
 export function NgoProfile() {
   const { id } = useParams<{ id: string }>();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
   const [copied, setCopied] = useState(false);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: retryCount is an intentional trigger for the refetch
   useEffect(() => {
     if (!id) return;
+    let cancelled = false;
     setLoading(true);
+    setLoadFailed(false);
     fetchPublicNgoProfile(id)
       .then((data) => {
+        if (cancelled) return;
         setProfile(data);
         setLoading(false);
       })
-      .catch(() => {
+      .catch((err) => {
+        if (cancelled) return;
+        logger.error('[NgoProfile] Failed to load profile:', err);
+        setLoadFailed(true);
         setLoading(false);
       });
-  }, [id]);
+    return () => {
+      cancelled = true;
+    };
+  }, [id, retryCount]);
 
   const handleCopyUpi = useCallback(async () => {
     if (!profile?.upi_id) return;
     try {
       await navigator.clipboard.writeText(profile.upi_id);
       setCopied(true);
-      toast.success('UPI ID copied to clipboard.');
+      toast.success('UPI ID copied');
       setTimeout(() => setCopied(false), 2000);
     } catch {
       toast.error('Failed to copy UPI ID');
@@ -43,7 +57,25 @@ export function NgoProfile() {
       <div className="flex min-h-[calc(100vh-64px)] items-center justify-center">
         <div className="flex flex-col items-center gap-3">
           <div className="h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-emerald-600" />
-          <p className="text-xs font-bold text-slate-500">Loading NGO profile...</p>
+          <p className="text-xs font-bold text-slate-500">Loading NGO profile…</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (loadFailed) {
+    return (
+      <div className="flex min-h-[calc(100vh-64px)] items-center justify-center px-4">
+        <div className="text-center space-y-4">
+          <h2 className="text-lg font-semibold text-slate-700 dark:text-slate-200">
+            Couldn’t load this profile
+          </h2>
+          <p className="text-xs font-semibold text-slate-500">
+            Check your connection and try again.
+          </p>
+          <Button size="sm" onClick={() => setRetryCount((c) => c + 1)}>
+            Try again
+          </Button>
         </div>
       </div>
     );
@@ -53,12 +85,14 @@ export function NgoProfile() {
     return (
       <div className="flex min-h-[calc(100vh-64px)] items-center justify-center px-4">
         <div className="text-center space-y-4">
-          <h2 className="text-lg font-semibold text-slate-700">NGO Not Found</h2>
+          <h2 className="text-lg font-semibold text-slate-700 dark:text-slate-200">
+            NGO not found
+          </h2>
           <p className="text-xs font-semibold text-slate-500">
-            This NGO profile doesn't exist or may have been removed.
+            This NGO profile doesn’t exist or may have been removed.
           </p>
           <Link to="/" className={buttonVariants({ variant: 'outline', size: 'sm' })}>
-            Go Home
+            Go home
           </Link>
         </div>
       </div>
@@ -66,25 +100,15 @@ export function NgoProfile() {
   }
 
   return (
-    <div className="min-h-[calc(100vh-64px)] bg-gradient-to-b from-emerald-50/30 via-slate-50 to-white dark:from-slate-900 dark:via-slate-900 dark:to-slate-900 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-[calc(100vh-64px)] bg-slate-50 dark:bg-slate-900 py-12 px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-3xl space-y-6">
         <Card className="bg-white dark:bg-slate-800 p-6 sm:p-8 text-center">
           <div className="flex flex-col items-center gap-3">
             <div className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-900/30">
-              <svg
+              <Building2
                 className="h-8 w-8 text-emerald-600 dark:text-emerald-400"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
                 aria-hidden="true"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
-                />
-              </svg>
+              />
             </div>
             <h1 className="text-2xl font-semibold text-slate-800 dark:text-slate-100">
               {profile.name}
@@ -106,7 +130,7 @@ export function NgoProfile() {
               Support {profile.name}
             </h2>
             <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-6">
-              Donate directly via UPI. The platform never processes or holds your money.
+              Donate directly via UPI. KarmaMap never processes or holds your money.
             </p>
 
             <div className="space-y-5">
@@ -121,58 +145,26 @@ export function NgoProfile() {
               )}
 
               <div className="flex flex-col sm:flex-row items-center gap-3 justify-center">
-                <code className="px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-sm font-mono font-bold text-slate-700 dark:text-slate-200">
+                <code className="px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-sm font-mono font-bold text-slate-700 dark:text-slate-200 break-all text-center">
                   {profile.upi_id}
                 </code>
                 <Button onClick={handleCopyUpi} variant={copied ? 'default' : 'outline'} size="sm">
-                  <svg
-                    className="h-4 w-4 mr-1.5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    {copied ? (
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M5 13l4 4L19 7"
-                      />
-                    ) : (
-                      <>
-                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                        <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
-                      </>
-                    )}
-                  </svg>
-                  {copied ? 'Copied!' : 'Copy UPI ID'}
+                  {copied ? (
+                    <Check className="h-4 w-4 mr-1.5" aria-hidden="true" />
+                  ) : (
+                    <Copy className="h-4 w-4 mr-1.5" aria-hidden="true" />
+                  )}
+                  {copied ? 'Copied' : 'Copy UPI ID'}
                 </Button>
               </div>
 
               <div className="flex justify-center">
                 <a
                   href={`upi://pay?pa=${encodeURIComponent(profile.upi_id)}&pn=${encodeURIComponent(profile.name)}&tn=Donation via KarmaMap`}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  className={`${buttonVariants({ size: 'lg' })} gap-2`}
                 >
-                  <Button size="lg" className="gap-2">
-                    <svg
-                      className="h-5 w-5"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                      aria-hidden="true"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"
-                      />
-                    </svg>
-                    Donate via UPI
-                  </Button>
+                  <Banknote className="h-5 w-5" aria-hidden="true" />
+                  Donate via UPI
                 </a>
               </div>
             </div>
@@ -180,22 +172,12 @@ export function NgoProfile() {
         ) : (
           <Card className="bg-white dark:bg-slate-800 p-6 sm:p-8 text-center">
             <div className="flex flex-col items-center gap-3 py-4">
-              <svg
+              <CircleDollarSign
                 className="h-10 w-10 text-slate-300 dark:text-slate-600"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
                 aria-hidden="true"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-              </svg>
+              />
               <p className="text-sm font-bold text-slate-500 dark:text-slate-400">
-                This NGO hasn't set up donation info yet.
+                This NGO hasn’t set up donation info yet.
               </p>
             </div>
           </Card>
