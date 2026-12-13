@@ -177,11 +177,11 @@ export function VolunteerMap() {
       <div className="border-b border-emerald-100/60 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm px-4 py-4">
         <div className="mx-auto max-w-7xl flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl font-black tracking-tight text-gray-900 dark:text-slate-100 flex items-center gap-1.5">
+            <h1 className="text-xl font-semibold tracking-tight text-gray-900 dark:text-slate-100 flex items-center gap-1.5">
               Discover Opportunities
               <svg
                 aria-hidden="true"
-                className="h-5 w-5 text-emerald-600 dark:text-emerald-400 animate-float"
+                className="h-5 w-5 text-emerald-600 dark:text-emerald-400 "
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -256,7 +256,7 @@ export function VolunteerMap() {
 
             {/* Radius pills */}
             <Card className="p-4">
-              <p className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-slate-400 mb-3">
+              <p className="text-[10px] font-semibold text-gray-400 dark:text-slate-400 mb-3">
                 Search Radius
               </p>
               <div className="flex flex-wrap gap-2">
@@ -275,7 +275,7 @@ export function VolunteerMap() {
 
             {/* Sort mode */}
             <Card className="p-4">
-              <p className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-slate-400 mb-3">
+              <p className="text-[10px] font-semibold text-gray-400 dark:text-slate-400 mb-3">
                 Sort By
               </p>
               <div className="flex gap-2">
@@ -310,7 +310,7 @@ export function VolunteerMap() {
             {/* Category filters */}
             {allSkills.length > 0 && (
               <Card className="p-3">
-                <p className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-slate-400 mb-2">
+                <p className="text-[10px] font-semibold text-gray-400 dark:text-slate-400 mb-2">
                   Filter by Category
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -346,7 +346,7 @@ export function VolunteerMap() {
             {/* Gig list in sidebar */}
             <div className="space-y-3">
               <div className="flex items-center justify-between px-0.5">
-                <h2 className="text-xs font-extrabold uppercase tracking-widest text-gray-400 dark:text-slate-400">
+                <h2 className="text-xs font-semibold text-gray-400 dark:text-slate-400">
                   {categoryFilter ? categoryFilter : 'All'} Opportunities
                 </h2>
                 {!loading && sortedGigs.length > 0 && (
@@ -398,7 +398,7 @@ export function VolunteerMap() {
                       />
                     </svg>
                   </span>
-                  <p className="text-sm font-extrabold text-amber-900 dark:text-amber-200 mt-1">
+                  <p className="text-sm font-semibold text-amber-900 dark:text-amber-200 mt-1">
                     No {categoryFilter ? `${categoryFilter} ` : ''}gigs nearby
                   </p>
                   <ul className="text-xs font-semibold text-amber-700 dark:text-amber-300 text-left space-y-1.5 mt-2">

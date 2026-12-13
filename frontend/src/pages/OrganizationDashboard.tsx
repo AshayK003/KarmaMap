@@ -80,7 +80,7 @@ export function OrganizationDashboard() {
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center justify-center min-h-[50vh] text-center">
           <Building2Icon className="h-12 w-12 text-slate-300 dark:text-slate-600 mb-4" />
-          <h2 className="text-xl font-black text-slate-700 dark:text-slate-200 mb-2">
+          <h2 className="text-xl font-semibold text-slate-700 dark:text-slate-200 mb-2">
             Dashboard Unavailable
           </h2>
           <p className="text-sm text-slate-500 dark:text-slate-400 max-w-md mb-6">{error}</p>
@@ -96,7 +96,7 @@ export function OrganizationDashboard() {
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-black tracking-tight text-slate-800 dark:text-slate-100 flex items-center gap-3">
+          <h1 className="text-3xl font-semibold tracking-tight text-slate-800 dark:text-slate-100 flex items-center gap-3">
             <Building2Icon className="h-7 w-7 text-emerald-600" />
             {orgName ? `${orgName} Impact Dashboard` : 'Organization Dashboard'}
           </h1>
@@ -129,34 +129,34 @@ export function OrganizationDashboard() {
           value={`${analytics.total_hours}h`}
           subtitle={`Across ${analytics.completed_count} completed activities`}
           icon={<AwardIcon className="h-5 w-5" />}
-          gradient="from-emerald-500 to-teal-400"
+          gradient="bg-emerald-500"
         />
         <DashboardCard
           title="Active Volunteers"
           value={analytics.active_members}
           subtitle={`Out of ${analytics.total_members} total team members`}
           icon={<UsersIcon className="h-5 w-5" />}
-          gradient="from-blue-500 to-cyan-400"
+          gradient="bg-blue-500"
         />
         <DashboardCard
           title="Completed Activities"
           value={analytics.completed_count}
           subtitle="Verified participations"
           icon={<ClockIcon className="h-5 w-5" />}
-          gradient="from-amber-500 to-orange-400"
+          gradient="bg-amber-500"
         />
         <DashboardCard
           title="Team Members"
           value={analytics.total_members}
           subtitle="Registered in the organization"
           icon={<Building2Icon className="h-5 w-5" />}
-          gradient="from-emerald-500 to-teal-400"
+          gradient="bg-emerald-500"
         />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2 mb-8">
         <Card>
-          <h2 className="text-lg font-black text-slate-800 dark:text-slate-100 mb-1">
+          <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">
             Hours by Department
           </h2>
           <p className="text-xs font-semibold text-slate-400 mb-4">
@@ -197,7 +197,7 @@ export function OrganizationDashboard() {
         </Card>
 
         <Card>
-          <h2 className="text-lg font-black text-slate-800 dark:text-slate-100 mb-1">
+          <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">
             Hours Over Time
           </h2>
           <p className="text-xs font-semibold text-slate-400 mb-4">Monthly volunteer hours trend</p>
@@ -250,7 +250,7 @@ export function OrganizationDashboard() {
       </div>
 
       <Card>
-        <h2 className="text-lg font-black text-slate-800 dark:text-slate-100 mb-1">
+        <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">
           Recent Activities
         </h2>
         <p className="text-xs font-semibold text-slate-400 mb-4">
@@ -268,16 +268,14 @@ export function OrganizationDashboard() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-slate-100 dark:border-slate-700">
-                  <th className="text-left py-3 px-2 text-xs font-black uppercase tracking-widest text-slate-400">
+                  <th className="text-left py-3 px-2 text-xs font-semibold text-slate-400">
                     Volunteer
                   </th>
-                  <th className="text-left py-3 px-2 text-xs font-black uppercase tracking-widest text-slate-400">
-                    Gig
-                  </th>
-                  <th className="text-right py-3 px-2 text-xs font-black uppercase tracking-widest text-slate-400">
+                  <th className="text-left py-3 px-2 text-xs font-semibold text-slate-400">Gig</th>
+                  <th className="text-right py-3 px-2 text-xs font-semibold text-slate-400">
                     Hours
                   </th>
-                  <th className="text-right py-3 px-2 text-xs font-black uppercase tracking-widest text-slate-400">
+                  <th className="text-right py-3 px-2 text-xs font-semibold text-slate-400">
                     Date
                   </th>
                 </tr>

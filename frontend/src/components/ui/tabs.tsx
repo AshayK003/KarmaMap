@@ -57,7 +57,7 @@ export function TabsTrigger({ value, children, className }: TabsTriggerProps) {
       type="button"
       onClick={() => ctx.onValueChange(value)}
       className={cn(
-        'inline-flex items-center justify-center rounded-lg px-3.5 py-2 text-xs font-bold transition-all duration-200 cursor-pointer snap-start select-none shrink-0',
+        'inline-flex items-center justify-center rounded-lg px-3.5 py-2 text-xs font-bold transition-[color,background-color,border-color,opacity,transform] duration-200 cursor-pointer snap-start select-none shrink-0',
         isActive
           ? 'bg-white text-emerald-700 shadow-xs dark:bg-slate-700 dark:text-emerald-400'
           : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200',

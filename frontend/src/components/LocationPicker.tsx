@@ -42,7 +42,7 @@ export function LocationPicker({
   };
 
   return (
-    <div className="p-4 border rounded-lg bg-white/30 backdrop-blur-lg border-white/20 shadow-lg dark:bg-slate-800/30 dark:border-slate-700/50 dark:shadow-none dark:shadow-slate-900/50 backdrop-filter">
+    <div className="p-4 border rounded-lg bg-white dark:bg-slate-800 border-slate-200 shadow-sm dark:border-slate-700 dark:shadow-none">
       <h2 className="text-lg font-bold mb-2">Location Picker</h2>
       {placeLabel && source === 'search' ? (
         <p className="mt-1 text-xs text-gray-700 dark:text-slate-200">{placeLabel}</p>

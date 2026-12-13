@@ -206,13 +206,13 @@ export const MapView = memo(function MapView({
               aria-label={`Travel mode: ${mode === 'foot' ? 'walking' : mode === 'bicycle' ? 'cycling' : 'driving'}`}
               aria-pressed={isActive}
               onClick={() => setTravelMode(mode)}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-black transition-all duration-200 cursor-pointer select-none ${
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition-[color,background-color,border-color,opacity,transform] duration-200 cursor-pointer select-none ${
                 isActive
                   ? mode === 'foot'
-                    ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-500/20'
+                    ? 'bg-emerald-600 text-white shadow-sm'
                     : mode === 'bicycle'
-                      ? 'bg-cyan-600 text-white shadow-sm shadow-cyan-500/20'
-                      : 'bg-indigo-600 text-white shadow-sm shadow-indigo-500/20'
+                      ? 'bg-cyan-600 text-white shadow-sm'
+                      : 'bg-indigo-600 text-white shadow-sm'
                   : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700'
               }`}
             >
@@ -283,7 +283,7 @@ export const MapView = memo(function MapView({
         <Marker position={[lat, lng]} icon={youIcon}>
           <Popup className="leaflet-popup-custom">
             <div className="min-w-[120px] text-center py-1">
-              <p className="flex items-center justify-center gap-1 font-extrabold text-sm text-gray-900 dark:text-slate-100">
+              <p className="flex items-center justify-center gap-1 font-semibold text-sm text-gray-900 dark:text-slate-100">
                 <MapPin className="h-4 w-4 text-emerald-600" aria-hidden="true" /> You are here
               </p>
             </div>
@@ -320,15 +320,15 @@ export const MapView = memo(function MapView({
                   {/* Title + badge */}
                   <div className="flex items-start gap-1.5">
                     {gig.featured_until && new Date(gig.featured_until) > new Date() && (
-                      <span className="shrink-0 inline-flex items-center gap-1 rounded bg-amber-100 dark:bg-amber-900/40 px-1.5 py-0.5 text-[9px] font-black text-amber-800 dark:text-amber-400">
+                      <span className="shrink-0 inline-flex items-center gap-1 rounded bg-amber-100 dark:bg-amber-900/40 px-1.5 py-0.5 text-[9px] font-semibold text-amber-800 dark:text-amber-400">
                         <Star className="h-3 w-3 fill-current" aria-hidden="true" /> FEATURED
                       </span>
                     )}
-                    <p className="font-extrabold text-sm text-slate-800 dark:text-slate-100 leading-snug">
+                    <p className="font-semibold text-sm text-slate-800 dark:text-slate-100 leading-snug">
                       {gig.title}
                     </p>
                   </div>
-                  <p className="text-xs font-black text-emerald-700 dark:text-emerald-400 -mt-1">
+                  <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 -mt-1">
                     {gig.ngo_name}
                   </p>
 
@@ -358,7 +358,7 @@ export const MapView = memo(function MapView({
                         </svg>
                         Distance
                       </span>
-                      <span className="text-slate-700 font-extrabold dark:text-slate-200">
+                      <span className="text-slate-700 font-semibold dark:text-slate-200">
                         {formatDistance(gig.distance_meters)}
                       </span>
                     </div>
@@ -380,7 +380,7 @@ export const MapView = memo(function MapView({
                         </svg>
                         Spots
                       </span>
-                      <span className="text-slate-700 font-extrabold dark:text-slate-200">
+                      <span className="text-slate-700 font-semibold dark:text-slate-200">
                         {gig.volunteers_joined}/{gig.volunteers_needed}
                       </span>
                     </div>
@@ -403,7 +403,7 @@ export const MapView = memo(function MapView({
                           </svg>
                           Duration
                         </span>
-                        <span className="text-slate-700 font-extrabold dark:text-slate-200">
+                        <span className="text-slate-700 font-semibold dark:text-slate-200">
                           {gig.duration}h
                         </span>
                       </div>
@@ -412,7 +412,7 @@ export const MapView = memo(function MapView({
                     {activeRoute && activeRoute.gigId === gig.id ? (
                       <>
                         <div
-                          className={`flex items-center justify-between font-black text-[10px] ${travelMode === 'foot' ? 'text-emerald-700 dark:text-emerald-400' : travelMode === 'bicycle' ? 'text-cyan-700 dark:text-cyan-400' : 'text-indigo-700 dark:text-indigo-400'}`}
+                          className={`flex items-center justify-between font-semibold text-[10px] ${travelMode === 'foot' ? 'text-emerald-700 dark:text-emerald-400' : travelMode === 'bicycle' ? 'text-cyan-700 dark:text-cyan-400' : 'text-indigo-700 dark:text-indigo-400'}`}
                         >
                           <span className="flex items-center gap-1">
                             {travelMode === 'foot' ? (
@@ -430,7 +430,7 @@ export const MapView = memo(function MapView({
                           </span>
                         </div>
                         <div
-                          className={`flex items-center justify-between text-[10px] font-black ${travelMode !== 'car' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'}`}
+                          className={`flex items-center justify-between text-[10px] font-semibold ${travelMode !== 'car' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'}`}
                         >
                           <span className="flex items-center gap-1">
                             {travelMode !== 'car' ? (
@@ -447,19 +447,17 @@ export const MapView = memo(function MapView({
                         </div>
                       </>
                     ) : loadingRoute ? (
-                      <div className="text-[10px] text-emerald-600 animate-pulse font-extrabold">
+                      <div className="text-[10px] text-emerald-600 animate-pulse font-semibold">
                         Calculating route…
                       </div>
                     ) : (
-                      <div className="text-[10px] text-slate-400 italic">
-                        Click marker for route
-                      </div>
+                      <div className="text-[10px] text-slate-400">Click marker for route</div>
                     )}
                   </div>
 
                   <Link
                     to={`/gigs/${gig.id}`}
-                    className="block w-full rounded-lg bg-emerald-600 hover:bg-emerald-700 py-2 text-center text-xs font-black shadow-sm transition-all active:scale-95 cursor-pointer"
+                    className="block w-full rounded-lg bg-emerald-600 hover:bg-emerald-700 py-2 text-center text-xs font-semibold shadow-sm transition-[color,background-color,border-color,opacity,transform] active:scale-95 cursor-pointer"
                     style={{ color: 'white', textDecoration: 'none' }}
                   >
                     View details →

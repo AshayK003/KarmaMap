@@ -69,7 +69,7 @@ export function Leaderboard() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
       <div className="mb-8">
-        <h1 className="text-3xl font-black tracking-tight text-slate-800 dark:text-slate-100 flex items-center gap-2">
+        <h1 className="text-3xl font-semibold tracking-tight text-slate-800 dark:text-slate-100 flex items-center gap-2">
           Volunteer Leaderboard
         </h1>
         <p className="text-sm font-semibold text-slate-400 mt-1">
@@ -85,7 +85,7 @@ export function Leaderboard() {
         </div>
       ) : loadError ? (
         <div className="rounded-2xl border border-dashed border-slate-200 dark:border-slate-600 p-8 text-center space-y-3">
-          <p className="text-sm font-extrabold text-slate-600 dark:text-slate-300">
+          <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">
             Couldn't load the leaderboard
           </p>
           <p className="text-xs font-semibold text-slate-400">
@@ -97,14 +97,14 @@ export function Leaderboard() {
               setLoading(true);
               setRetryCount((c) => c + 1);
             }}
-            className="text-xs font-black text-emerald-600 hover:text-emerald-700 dark:text-emerald-400"
+            className="text-xs font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400"
           >
             Retry
           </button>
         </div>
       ) : volunteers.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-200 dark:border-slate-600 p-8 text-center">
-          <p className="text-sm font-extrabold text-slate-600 dark:text-slate-300">
+          <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">
             No volunteers ranked yet
           </p>
         </div>
@@ -116,13 +116,13 @@ export function Leaderboard() {
               return (
                 <div
                   key={v.id ?? v.name}
-                  className={`flex items-center gap-4 rounded-2xl border p-4 shadow-xs dark:shadow-none dark:shadow-slate-900/50 transition-all hover:shadow-md ${
+                  className={`flex items-center gap-4 rounded-2xl border p-4 shadow-xs dark:shadow-none dark:shadow-slate-900/50 transition-[color,background-color,border-color,opacity,transform] hover:shadow-md ${
                     isTop3
                       ? 'bg-white dark:bg-slate-800 border-emerald-200 dark:border-slate-700'
                       : 'bg-white dark:bg-slate-800 border-slate-100 dark:border-slate-700'
                   }`}
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg font-black">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg font-semibold">
                     {isTop3 ? (
                       <Trophy
                         className={`h-5 w-5 ${i === 0 ? 'text-amber-500' : i === 1 ? 'text-slate-400' : 'text-amber-700'}`}
@@ -137,7 +137,7 @@ export function Leaderboard() {
                     size="md"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-extrabold text-slate-800 dark:text-slate-100 truncate">
+                    <p className="text-sm font-semibold text-slate-800 dark:text-slate-100 truncate">
                       {v.name}
                     </p>
                     <div className="flex items-center gap-2 mt-0.5">
@@ -156,9 +156,7 @@ export function Leaderboard() {
 
           <div className="lg:col-span-2">
             <div className="sticky top-24 rounded-2xl border border-slate-100 dark:border-slate-700 bg-white dark:bg-slate-800 p-5 shadow-xs dark:shadow-none dark:shadow-slate-900/50">
-              <h2 className="text-xs font-extrabold uppercase tracking-widest text-slate-400 mb-4">
-                Top 10 by Karma
-              </h2>
+              <h2 className="text-xs font-semibold text-slate-400 mb-4">Top 10 by Karma</h2>
               <ResponsiveContainer width="100%" height={400}>
                 <BarChart
                   data={chartData}

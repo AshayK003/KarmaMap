@@ -142,7 +142,9 @@ export function GigDetail() {
       <div className="flex min-h-[50vh] items-center justify-center">
         <div className="text-center space-y-2">
           <MapPin className="h-10 w-10 text-slate-300" />
-          <h2 className="text-lg font-black text-slate-700 dark:text-slate-200">Gig Not Found</h2>
+          <h2 className="text-lg font-semibold text-slate-700 dark:text-slate-200">
+            Gig Not Found
+          </h2>
           <p className="text-xs font-semibold text-slate-400">
             This opportunity may have been removed or the link is incorrect.
           </p>
@@ -156,7 +158,7 @@ export function GigDetail() {
       <div className="flex min-h-[50vh] items-center justify-center">
         <div className="text-center space-y-2">
           <AlertTriangle className="h-10 w-10 text-amber-500" />
-          <h2 className="text-lg font-black text-slate-700 dark:text-slate-200">
+          <h2 className="text-lg font-semibold text-slate-700 dark:text-slate-200">
             Failed to load gig
           </h2>
           <p className="text-xs font-semibold text-slate-400">{gigError}</p>
@@ -189,7 +191,7 @@ export function GigDetail() {
       <button
         type="button"
         onClick={() => navigate(-1)}
-        className="mb-5 inline-flex items-center gap-1 text-xs font-black text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors cursor-pointer"
+        className="mb-5 inline-flex items-center gap-1 text-xs font-semibold text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors cursor-pointer"
       >
         <svg
           aria-hidden="true"
@@ -208,7 +210,7 @@ export function GigDetail() {
         Back
       </button>
 
-      <h1 className="text-3xl font-black tracking-tight text-slate-800 dark:text-slate-100 leading-tight">
+      <h1 className="text-3xl font-semibold tracking-tight text-slate-800 dark:text-slate-100 leading-tight">
         {gig.title}
       </h1>
       <p className="mt-1 text-sm font-bold text-emerald-700 dark:text-emerald-400">
@@ -221,7 +223,7 @@ export function GigDetail() {
 
       {/* Skills requirements */}
       <div className="mt-5">
-        <span className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-slate-400 block mb-2">
+        <span className="text-[10px] font-semibold text-gray-400 dark:text-slate-400 block mb-2">
           Required Skills
         </span>
         <div className="flex flex-wrap gap-2">
@@ -261,11 +263,11 @@ export function GigDetail() {
         {/* Left Column: Spots & Matching */}
         <Card className="p-5 flex flex-col justify-between">
           <div className="space-y-2">
-            <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 block">
+            <span className="text-[10px] font-semibold text-slate-400 block">
               Registration Stats
             </span>
             <div className="flex items-baseline gap-1.5">
-              <span className="text-3xl font-black text-slate-800 dark:text-slate-100">
+              <span className="text-3xl font-semibold text-slate-800 dark:text-slate-100">
                 {volunteerCount || gig.volunteers_joined}
               </span>
               <span className="text-sm font-bold text-slate-400">
@@ -299,10 +301,8 @@ export function GigDetail() {
         {/* Right Column: Date & Live Weather */}
         <Card className="p-5 bg-gradient-to-b from-white to-emerald-50/20 dark:from-slate-800 dark:to-emerald-900/20 flex flex-col justify-between">
           <div className="space-y-1">
-            <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 block">
-              Date & Planning
-            </span>
-            <p className="text-sm font-black text-slate-800 dark:text-slate-100 leading-snug">
+            <span className="text-[10px] font-semibold text-slate-400 block">Date & Planning</span>
+            <p className="text-sm font-semibold text-slate-800 dark:text-slate-100 leading-snug">
               {formatDate(gig.gig_date, {
                 weekday: 'long',
                 month: 'long',
@@ -383,16 +383,16 @@ export function GigDetail() {
                     <WeatherIcon code={weather.weathercode} />
                   </div>
                   <div>
-                    <span className="text-[9px] font-black uppercase text-slate-400 tracking-wider block leading-none">
+                    <span className="text-[9px] font-semibold text-slate-400 block leading-none">
                       {weather.isGigDay ? 'Gig Day Weather' : "Today's Weather"}
                     </span>
-                    <span className="text-xs font-black text-slate-700 dark:text-slate-200">
+                    <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
                       {getWeatherDescription(weather.weathercode)}
                     </span>
                   </div>
                 </div>
                 <div className="text-right shrink-0">
-                  <span className="text-xs font-black text-slate-800 dark:text-slate-100 block">
+                  <span className="text-xs font-semibold text-slate-800 dark:text-slate-100 block">
                     {Math.round(weather.tempMax)}°C
                   </span>
                   <span className="text-[10px] font-bold text-slate-400 block leading-tight">
@@ -401,7 +401,7 @@ export function GigDetail() {
                 </div>
               </div>
             ) : (
-              <span className="text-xs font-semibold text-slate-400 italic">
+              <span className="text-xs font-semibold text-slate-400">
                 Weather forecast details unavailable
               </span>
             )}
@@ -412,13 +412,13 @@ export function GigDetail() {
       {/* Smart Weather Advisory Banner */}
       {advisory && (
         <div
-          className={`mt-4 flex gap-3.5 rounded-2xl border p-4 shadow-2xs backdrop-blur-xs transition-all duration-300 ${advisory.bg}`}
+          className={`mt-4 flex gap-3.5 rounded-2xl border p-4 shadow-2xs backdrop-blur-xs transition-[color,background-color,border-color,opacity,transform] duration-300 ${advisory.bg}`}
         >
-          <span className="shrink-0 animate-float">
+          <span className="shrink-0 ">
             <advisory.icon className="h-6 w-6" />
           </span>
           <div className="space-y-1">
-            <h4 className="text-xs font-black uppercase tracking-wider">{advisory.title}</h4>
+            <h4 className="text-xs font-semibold ">{advisory.title}</h4>
             <p className="text-xs font-semibold leading-relaxed opacity-95">
               {advisory.description}
             </p>

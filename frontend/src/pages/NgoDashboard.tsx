@@ -74,7 +74,7 @@ export function NgoDashboard() {
     if (!profile?.upi_id) return;
     try {
       await navigator.clipboard.writeText(profile.upi_id);
-      toast.success('UPI ID copied!');
+      toast.success('UPI ID copied.');
     } catch {
       toast.error('Failed to copy');
     }
@@ -143,8 +143,8 @@ export function NgoDashboard() {
             />
 
             <div className="space-y-0.5">
-              <h1 className="text-2xl font-black tracking-tight text-slate-800 dark:text-slate-100">
-                Welcome back, {profile?.name || 'NGO'}
+              <h1 className="text-2xl font-semibold tracking-tight text-slate-800 dark:text-slate-100">
+                NGO dashboard
               </h1>
               <p className="text-xs font-bold text-slate-400">
                 Coordinate gigs, track impact, and manage your volunteer community.
@@ -199,7 +199,7 @@ export function NgoDashboard() {
             </svg>
           }
           subtitle="Impact hours generated"
-          gradient="from-emerald-500 to-teal-400"
+          gradient="bg-emerald-500"
         />
         <DashboardCard
           title="Completed gigs"
@@ -221,7 +221,7 @@ export function NgoDashboard() {
             </svg>
           }
           subtitle="Successful events closed"
-          gradient="from-blue-500 to-indigo-400"
+          gradient="bg-blue-500"
         />
         <DashboardCard
           title="Total gigs hosted"
@@ -243,13 +243,13 @@ export function NgoDashboard() {
             </svg>
           }
           subtitle="Active & past opportunities"
-          gradient="from-amber-500 to-orange-400"
+          gradient="bg-amber-500"
         />
       </div>
 
       {/* 3. Analytics Chart Section */}
       <div className="rounded-3xl border border-white/20 dark:border-slate-700 bg-white/70 dark:bg-slate-800/70 backdrop-blur-md p-5 shadow-md dark:shadow-none dark:shadow-slate-900/50">
-        <h2 className="text-base font-black tracking-tight text-slate-800 dark:text-slate-100 mb-4 select-none">
+        <h2 className="text-base font-semibold tracking-tight text-slate-800 dark:text-slate-100 mb-4 select-none">
           Volunteer and Completion Analytics
         </h2>
         <AnalyticsCharts data={analytics?.chart_data ?? []} />
@@ -258,7 +258,7 @@ export function NgoDashboard() {
       {/* 4. Donation Settings */}
       <Card className="no-print space-y-6">
         <div>
-          <h2 className="text-base font-black tracking-tight text-slate-800 dark:text-slate-100">
+          <h2 className="text-base font-semibold tracking-tight text-slate-800 dark:text-slate-100">
             Donation Settings
           </h2>
           <p className="text-xs font-semibold text-slate-400 mt-1">
@@ -271,7 +271,7 @@ export function NgoDashboard() {
           <div className="space-y-3">
             <label
               htmlFor="upi-id"
-              className="text-xs font-extrabold uppercase tracking-widest text-slate-500 dark:text-slate-400"
+              className="text-xs font-semibold text-slate-500 dark:text-slate-400"
             >
               UPI ID
             </label>
@@ -284,7 +284,7 @@ export function NgoDashboard() {
                 placeholder="ngo@upi"
                 inputMode="text"
                 autoComplete="off"
-                className="flex-1 min-w-0 px-3 py-2 text-sm font-bold rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50/50 dark:bg-slate-800/40 text-slate-800 dark:text-slate-100 placeholder-slate-400 transition-all focus:border-emerald-500 focus:outline-hidden"
+                className="flex-1 min-w-0 px-3 py-2 text-sm font-bold rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50/50 dark:bg-slate-800/40 text-slate-800 dark:text-slate-100 placeholder-slate-400 transition-[color,background-color,border-color,opacity,transform] focus:border-emerald-500 focus:outline-hidden"
               />
               <Button
                 onClick={handleSaveUpi}
@@ -313,9 +313,7 @@ export function NgoDashboard() {
           </div>
 
           <div className="space-y-3">
-            <p className="text-xs font-extrabold uppercase tracking-widest text-slate-500 dark:text-slate-400">
-              QR Code
-            </p>
+            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">QR Code</p>
             <div className="flex flex-wrap items-center gap-3">
               <input
                 ref={fileInputRef}
@@ -365,9 +363,7 @@ export function NgoDashboard() {
               />
             )}
             {!profile?.upi_qr_url && (
-              <p className="text-[11px] font-medium text-slate-400 italic">
-                No QR code uploaded yet.
-              </p>
+              <p className="text-[11px] font-medium text-slate-400">No QR code uploaded yet.</p>
             )}
           </div>
         </div>
@@ -403,7 +399,7 @@ export function NgoDashboard() {
         {/* Search & Categories toolbar */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-700 pb-4">
           <div className="space-y-0.5">
-            <h2 className="text-lg font-black tracking-tight text-slate-800 dark:text-slate-100">
+            <h2 className="text-lg font-semibold tracking-tight text-slate-800 dark:text-slate-100">
               Manage Opportunities
             </h2>
             <p className="text-xs font-semibold text-slate-400">
@@ -436,7 +432,7 @@ export function NgoDashboard() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by title or skills..."
                 aria-label="Search gigs"
-                className="w-full pl-9 pr-8 py-2.5 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50/50 dark:bg-slate-800/40 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition-all focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-hidden"
+                className="w-full pl-9 pr-8 py-2.5 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50/50 dark:bg-slate-800/40 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition-[color,background-color,border-color,opacity,transform] focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-hidden"
               />
               {searchQuery && (
                 <button
@@ -445,7 +441,7 @@ export function NgoDashboard() {
                     setSearchQuery('');
                     setDebouncedQuery('');
                   }}
-                  className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600 dark:text-slate-400 dark:hover:text-slate-300 font-black text-xs cursor-pointer"
+                  className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600 dark:text-slate-400 dark:hover:text-slate-300 font-semibold text-xs cursor-pointer"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
@@ -484,7 +480,7 @@ export function NgoDashboard() {
                 />
               </svg>
             </span>
-            <h3 className="text-sm font-black text-slate-700 dark:text-slate-200">
+            <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-200">
               No gigs matched
             </h3>
             <p className="text-xs text-slate-400 mt-1 max-w-xs leading-relaxed font-semibold">

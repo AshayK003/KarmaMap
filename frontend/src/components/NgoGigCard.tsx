@@ -123,7 +123,7 @@ export const NgoGigCard = memo(function NgoGigCard({ gig, onUpdated }: NgoGigCar
   const currentTheme = STATUS_THEME[gig.status];
 
   return (
-    <article className="group relative overflow-hidden rounded-xl border border-gray-100 bg-white p-5 shadow-xs hover:border-emerald-100 hover:shadow-md hover:shadow-emerald-950/2 dark:border-slate-700 dark:bg-slate-800 dark:shadow-none dark:shadow-slate-900/50 dark:hover:border-slate-600 transition-all duration-300 ease-out">
+    <article className="group relative overflow-hidden rounded-xl border border-gray-100 bg-white p-5 shadow-xs hover:border-emerald-100 hover:shadow-md hover:shadow-emerald-950/2 dark:border-slate-700 dark:bg-slate-800 dark:shadow-none dark:shadow-slate-900/50 dark:hover:border-slate-600 transition-[color,background-color,border-color,opacity,transform] duration-300 ease-out">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0 flex-1 space-y-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -236,7 +236,7 @@ export const NgoGigCard = memo(function NgoGigCard({ gig, onUpdated }: NgoGigCar
                 type="button"
                 disabled={busy}
                 onClick={() => setStatus('in_progress')}
-                className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-3.5 py-2.5 text-xs font-bold text-white hover:bg-blue-700 shadow-sm shadow-blue-500/10 hover:shadow-md dark:shadow-none dark:shadow-slate-900/50 transition-all duration-200 disabled:opacity-50"
+                className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-3.5 py-2.5 text-xs font-bold text-white hover:bg-blue-700 shadow-sm shadow-blue-500/10 hover:shadow-md dark:shadow-none dark:shadow-slate-900/50 transition-[color,background-color,border-color,opacity,transform] duration-200 disabled:opacity-50"
               >
                 {busy && (
                   <svg
@@ -269,7 +269,7 @@ export const NgoGigCard = memo(function NgoGigCard({ gig, onUpdated }: NgoGigCar
                 type="button"
                 disabled={busy}
                 onClick={() => setStatus('completed')}
-                className="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-3.5 py-2.5 text-xs font-bold text-white hover:bg-emerald-700 shadow-sm shadow-emerald-500/10 hover:shadow-md dark:shadow-none dark:shadow-slate-900/50 transition-all duration-200 disabled:opacity-50"
+                className="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-3.5 py-2.5 text-xs font-bold text-white hover:bg-emerald-700 shadow-sm shadow-emerald-500/10 hover:shadow-md dark:shadow-none dark:shadow-slate-900/50 transition-[color,background-color,border-color,opacity,transform] duration-200 disabled:opacity-50"
               >
                 {busy && (
                   <svg
@@ -302,7 +302,7 @@ export const NgoGigCard = memo(function NgoGigCard({ gig, onUpdated }: NgoGigCar
                 type="button"
                 disabled={busy}
                 onClick={() => setStatus('cancelled')}
-                className="inline-flex items-center justify-center rounded-lg border border-rose-200 px-3.5 py-2.5 text-xs font-bold text-rose-600 hover:bg-rose-50 hover:border-rose-300 dark:border-rose-900/50 dark:text-rose-400 dark:hover:bg-rose-900/30 dark:hover:border-rose-700 transition-all duration-200 disabled:opacity-50"
+                className="inline-flex items-center justify-center rounded-lg border border-rose-200 px-3.5 py-2.5 text-xs font-bold text-rose-600 hover:bg-rose-50 hover:border-rose-300 dark:border-rose-900/50 dark:text-rose-400 dark:hover:bg-rose-900/30 dark:hover:border-rose-700 transition-[color,background-color,border-color,opacity,transform] duration-200 disabled:opacity-50"
               >
                 Close Gig
               </button>
@@ -314,7 +314,7 @@ export const NgoGigCard = memo(function NgoGigCard({ gig, onUpdated }: NgoGigCar
             type="button"
             disabled={busy}
             onClick={() => setStatus('open')}
-            className="inline-flex items-center justify-center rounded-lg border border-emerald-200 px-3.5 py-2.5 text-xs font-bold text-emerald-600 hover:bg-emerald-50 hover:border-emerald-300 dark:border-slate-700 dark:text-emerald-400 dark:hover:bg-emerald-900/30 dark:hover:border-emerald-700 transition-all duration-200 disabled:opacity-50"
+            className="inline-flex items-center justify-center rounded-lg border border-emerald-200 px-3.5 py-2.5 text-xs font-bold text-emerald-600 hover:bg-emerald-50 hover:border-emerald-300 dark:border-slate-700 dark:text-emerald-400 dark:hover:bg-emerald-900/30 dark:hover:border-emerald-700 transition-[color,background-color,border-color,opacity,transform] duration-200 disabled:opacity-50"
           >
             Reopen Gig
           </button>

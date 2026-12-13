@@ -6,10 +6,7 @@ interface PlaceSearchProps {
   placeholder?: string;
 }
 
-export function PlaceSearch({
-  onSelect,
-  placeholder = 'Search city, area, or address…',
-}: PlaceSearchProps) {
+export function PlaceSearch({ onSelect, placeholder = 'Search' }: PlaceSearchProps) {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<PlaceResult[]>([]);
   const [open, setOpen] = useState(false);

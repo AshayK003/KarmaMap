@@ -75,7 +75,7 @@ export function CertificateModal({
           type="button"
           onClick={onClose}
           aria-label="Close certificate"
-          className="no-print absolute top-4 right-4 rounded-full p-2 text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-slate-600 dark:hover:text-slate-300 transition-all cursor-pointer"
+          className="no-print absolute top-4 right-4 rounded-full p-2 text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-slate-600 dark:hover:text-slate-300 transition-[color,background-color,border-color,opacity,transform] cursor-pointer"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -115,14 +115,14 @@ export function CertificateModal({
                 }),
               );
             }}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-slate-800 dark:bg-slate-900 hover:bg-slate-900 dark:hover:bg-slate-950 px-5 py-2.5 text-xs font-black text-white shadow-md dark:shadow-none dark:shadow-slate-900/50 shadow-slate-800/10 transition-all cursor-pointer active:scale-95"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-slate-800 dark:bg-slate-900 hover:bg-slate-900 dark:hover:bg-slate-950 px-5 py-2.5 text-xs font-semibold text-white shadow-md dark:shadow-none dark:shadow-slate-900/50 shadow-slate-800/10 transition-[color,background-color,border-color,opacity,transform] cursor-pointer active:scale-95"
           >
             <Printer className="h-4 w-4 inline" /> Print Certificate
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-700 hover:bg-slate-50 dark:hover:bg-slate-600 px-5 py-2.5 text-xs font-black text-slate-700 dark:text-slate-200 transition-all cursor-pointer active:scale-95"
+            className="rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-700 hover:bg-slate-50 dark:hover:bg-slate-600 px-5 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-[color,background-color,border-color,opacity,transform] cursor-pointer active:scale-95"
           >
             Close
           </button>

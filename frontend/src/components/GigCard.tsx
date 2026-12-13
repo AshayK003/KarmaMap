@@ -51,17 +51,17 @@ export const GigCard = memo(function GigCard({
   };
 
   return (
-    <article className="group relative flex flex-col rounded-2xl border border-slate-100 dark:border-slate-700 bg-white dark:bg-slate-800 p-5 shadow-xs hover:-translate-y-1 hover:shadow-md hover:shadow-emerald-950/3 dark:hover:border-slate-600 transition-all duration-300 ease-out overflow-hidden">
+    <article className="group relative flex flex-col rounded-2xl border border-slate-100 dark:border-slate-700 bg-white dark:bg-slate-800 p-5 shadow-xs hover:shadow-md dark:hover:border-slate-600 transition-[color,background-color,border-color,opacity,transform] duration-300 ease-out overflow-hidden">
       {/* Top accent */}
       <div
         className={`absolute top-0 left-0 h-[3px] w-full ${
           urgency?.variant === 'destructive'
-            ? 'bg-gradient-to-r from-rose-500 to-pink-400'
+            ? 'bg-rose-500'
             : urgency?.variant === 'amber'
-              ? 'bg-gradient-to-r from-amber-400 to-yellow-300'
+              ? 'bg-amber-400'
               : overlap >= 0.75
-                ? 'bg-gradient-to-r from-emerald-500 to-teal-400'
-                : 'bg-gradient-to-r from-slate-200 to-slate-300 dark:from-slate-600 dark:to-slate-500'
+                ? 'bg-emerald-500'
+                : 'bg-slate-200 dark:bg-slate-600'
         }`}
       />
 
@@ -76,7 +76,7 @@ export const GigCard = memo(function GigCard({
           <span className="text-[10px] sm:text-xs font-bold text-slate-400 dark:text-slate-500 whitespace-nowrap">
             {formatDistance(gig.distance_meters)}
           </span>
-          <span className="text-[10px] sm:text-xs font-black text-emerald-600 dark:text-emerald-400">
+          <span className="text-[10px] sm:text-xs font-semibold text-emerald-600 dark:text-emerald-400">
             {travelTime}
           </span>
           {gig.duration && (
@@ -88,10 +88,10 @@ export const GigCard = memo(function GigCard({
       </div>
 
       {/* Title + NGO */}
-      <h3 className="font-extrabold text-slate-800 dark:text-slate-100 leading-snug group-hover:text-emerald-900 transition-colors line-clamp-2">
+      <h3 className="font-semibold text-slate-800 dark:text-slate-100 leading-snug group-hover:text-emerald-900 transition-colors line-clamp-2">
         {gig.title}
       </h3>
-      <p className="text-xs sm:text-sm font-black text-emerald-700 dark:text-emerald-400 mt-0.5">
+      <p className="text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5">
         {gig.ngo_name}
       </p>
 
@@ -138,10 +138,10 @@ export const GigCard = memo(function GigCard({
       <div className="mt-3.5 space-y-1.5">
         <div className="flex items-center justify-between text-[10px] sm:text-xs font-bold">
           <span className="text-slate-400 dark:text-slate-500">Spots filled</span>
-          <span className="text-slate-600 font-extrabold dark:text-slate-300">
+          <span className="text-slate-600 font-semibold dark:text-slate-300">
             {gig.volunteers_joined}/{gig.volunteers_needed}
             {spotsLeft > 0 && (
-              <span className="ml-1 text-emerald-600 dark:text-emerald-400 font-black">
+              <span className="ml-1 text-emerald-600 dark:text-emerald-400 font-semibold">
                 · {spotsLeft} left
               </span>
             )}

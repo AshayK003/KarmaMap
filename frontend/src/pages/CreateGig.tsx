@@ -95,7 +95,7 @@ export function CreateGig() {
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       {/* ── Page Header ── */}
       <div className="mb-8 border-b border-emerald-100/60 dark:border-slate-700 pb-6">
-        <h1 className="text-3xl font-black tracking-tight text-slate-800 dark:text-slate-100">
+        <h1 className="text-3xl font-semibold tracking-tight text-slate-800 dark:text-slate-100">
           Create Volunteer Opportunity
         </h1>
         <p className="text-sm font-semibold text-slate-400 mt-1">
@@ -108,7 +108,7 @@ export function CreateGig() {
         <div className="lg:col-span-5 space-y-4 lg:sticky lg:top-[76px]">
           <Card className="p-5 space-y-4">
             <div>
-              <h2 className="text-base font-black text-slate-800 dark:text-slate-100">
+              <h2 className="text-base font-semibold text-slate-800 dark:text-slate-100">
                 Geospatial Center
               </h2>
               <p className="text-[11px] font-bold text-slate-400 mt-0.5">
@@ -161,7 +161,7 @@ export function CreateGig() {
           <Card className="p-6">
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" noValidate>
               <div>
-                <h2 className="text-base font-black text-slate-800 dark:text-slate-100">
+                <h2 className="text-base font-semibold text-slate-800 dark:text-slate-100">
                   Opportunity Details
                 </h2>
                 <p className="text-[11px] font-bold text-slate-400 mt-0.5">
@@ -173,7 +173,7 @@ export function CreateGig() {
               <div>
                 <label
                   htmlFor="create-gig-title"
-                  className="block text-xs font-extrabold uppercase tracking-widest text-slate-400"
+                  className="block text-xs font-semibold text-slate-400"
                 >
                   Gig Title
                 </label>
@@ -191,7 +191,7 @@ export function CreateGig() {
               <div>
                 <label
                   htmlFor="create-gig-desc"
-                  className="block text-xs font-extrabold uppercase tracking-widest text-slate-400"
+                  className="block text-xs font-semibold text-slate-400"
                 >
                   Description & Impact Context
                 </label>
@@ -209,7 +209,7 @@ export function CreateGig() {
               <div>
                 <label
                   htmlFor="create-gig-skills"
-                  className="block text-xs font-extrabold uppercase tracking-widest text-slate-400"
+                  className="block text-xs font-semibold text-slate-400"
                 >
                   Required Skills
                 </label>
@@ -232,7 +232,7 @@ export function CreateGig() {
                 <div>
                   <label
                     htmlFor="create-gig-spots"
-                    className="block text-xs font-extrabold uppercase tracking-widest text-slate-400"
+                    className="block text-xs font-semibold text-slate-400"
                   >
                     Spots Available
                   </label>
@@ -254,7 +254,7 @@ export function CreateGig() {
                 <div>
                   <label
                     htmlFor="create-gig-date"
-                    className="block text-xs font-extrabold uppercase tracking-widest text-slate-400 mb-2"
+                    className="block text-xs font-semibold text-slate-400 mb-2"
                   >
                     Gig Date
                   </label>
@@ -290,7 +290,7 @@ export function CreateGig() {
                 <div>
                   <label
                     htmlFor="create-gig-duration"
-                    className="block text-xs font-extrabold uppercase tracking-widest text-slate-400"
+                    className="block text-xs font-semibold text-slate-400"
                   >
                     Duration (hours)
                   </label>
@@ -313,7 +313,7 @@ export function CreateGig() {
                 <div>
                   <label
                     htmlFor="create-gig-time"
-                    className="block text-xs font-extrabold uppercase tracking-widest text-slate-400 mb-2"
+                    className="block text-xs font-semibold text-slate-400 mb-2"
                   >
                     Gig Time
                   </label>

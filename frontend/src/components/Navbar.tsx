@@ -72,13 +72,13 @@ export function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center px-4 sm:px-6 py-3">
         <Link
           to="/"
-          className="flex items-center gap-2 group transition-all shrink-0"
+          className="flex items-center gap-2 group transition-[color,background-color,border-color,opacity,transform] shrink-0"
           onClick={closeMobile}
         >
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-600 text-white shadow-md shadow-emerald-600/10 group-hover:scale-105 transition-transform duration-200">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
             <MapPinIcon className="h-5 w-5" />
           </div>
-          <span className="text-lg font-black tracking-tight text-slate-800 dark:text-slate-100">
+          <span className="text-lg font-semibold tracking-tight text-slate-800 dark:text-slate-100">
             Karma<span className="text-emerald-600">Map</span>
           </span>
         </Link>
@@ -91,31 +91,31 @@ export function Navbar() {
                 <>
                   <Link
                     to="/map"
-                    className="flex items-center gap-1.5 ml-8 px-2.5 py-2 text-slate-500 hover:text-emerald-600 rounded-xl hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800 transition-all duration-200"
+                    className="flex items-center gap-1.5 ml-8 px-2.5 py-2 text-slate-500 hover:text-emerald-600 rounded-xl hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800 transition-[color,background-color,border-color,opacity,transform] duration-200"
                   >
                     <MapPinIcon className="h-4 w-4" /> Discovery Map
                   </Link>
                   <Link
                     to="/portfolio"
-                    className="flex items-center gap-1.5 px-2.5 py-2 text-slate-500 hover:text-emerald-600 rounded-xl hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800 transition-all duration-200"
+                    className="flex items-center gap-1.5 px-2.5 py-2 text-slate-500 hover:text-emerald-600 rounded-xl hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800 transition-[color,background-color,border-color,opacity,transform] duration-200"
                   >
                     <UserCircleIcon className="h-4 w-4" /> My Portfolio
                   </Link>
                   <Link
                     to="/leaderboard"
-                    className="flex items-center gap-1.5 px-2.5 py-2 text-slate-500 hover:text-emerald-600 rounded-xl hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800 transition-all duration-200"
+                    className="flex items-center gap-1.5 px-2.5 py-2 text-slate-500 hover:text-emerald-600 rounded-xl hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800 transition-[color,background-color,border-color,opacity,transform] duration-200"
                   >
                     <AwardIcon className="h-4 w-4" /> Leaderboard
                   </Link>
                   <Link
                     to="/organization/dashboard"
-                    className="flex items-center gap-1.5 px-2.5 py-2 text-slate-500 hover:text-emerald-600 rounded-xl hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800 transition-all duration-200"
+                    className="flex items-center gap-1.5 px-2.5 py-2 text-slate-500 hover:text-emerald-600 rounded-xl hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800 transition-[color,background-color,border-color,opacity,transform] duration-200"
                   >
                     <Building2Icon className="h-4 w-4" /> Organization Dashboard
                   </Link>
                   <Link
                     to="/organization/manage"
-                    className="flex items-center gap-1.5 px-2.5 py-2 text-slate-500 hover:text-emerald-600 rounded-xl hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800 transition-all duration-200"
+                    className="flex items-center gap-1.5 px-2.5 py-2 text-slate-500 hover:text-emerald-600 rounded-xl hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800 transition-[color,background-color,border-color,opacity,transform] duration-200"
                   >
                     <UsersIcon className="h-4 w-4" /> Manage Team
                   </Link>
@@ -146,7 +146,7 @@ export function Navbar() {
                 <>
                   <Link
                     to="/ngo/dashboard"
-                    className="flex items-center gap-1.5 ml-8 px-2.5 py-2 text-slate-500 hover:text-emerald-600 rounded-xl hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800 transition-all duration-200"
+                    className="flex items-center gap-1.5 ml-8 px-2.5 py-2 text-slate-500 hover:text-emerald-600 rounded-xl hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800 transition-[color,background-color,border-color,opacity,transform] duration-200"
                   >
                     <LayoutDashboardIcon className="h-4 w-4" /> NGO Dashboard
                   </Link>

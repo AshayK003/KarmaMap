@@ -31,7 +31,7 @@ export function NgoProfile() {
     try {
       await navigator.clipboard.writeText(profile.upi_id);
       setCopied(true);
-      toast.success('UPI ID copied to clipboard!');
+      toast.success('UPI ID copied to clipboard.');
       setTimeout(() => setCopied(false), 2000);
     } catch {
       toast.error('Failed to copy UPI ID');
@@ -53,7 +53,7 @@ export function NgoProfile() {
     return (
       <div className="flex min-h-[calc(100vh-64px)] items-center justify-center px-4">
         <div className="text-center space-y-4">
-          <h2 className="text-lg font-black text-slate-700">NGO Not Found</h2>
+          <h2 className="text-lg font-semibold text-slate-700">NGO Not Found</h2>
           <p className="text-xs font-semibold text-slate-400">
             This NGO profile doesn't exist or may have been removed.
           </p>
@@ -86,7 +86,7 @@ export function NgoProfile() {
                 />
               </svg>
             </div>
-            <h1 className="text-2xl font-black text-slate-800 dark:text-slate-100">
+            <h1 className="text-2xl font-semibold text-slate-800 dark:text-slate-100">
               {profile.name}
             </h1>
             {profile.bio && (
@@ -102,7 +102,7 @@ export function NgoProfile() {
 
         {profile.upi_id ? (
           <Card className="bg-white dark:bg-slate-800 p-6 sm:p-8">
-            <h2 className="text-base font-black text-slate-800 dark:text-slate-100 mb-2">
+            <h2 className="text-base font-semibold text-slate-800 dark:text-slate-100 mb-2">
               Support {profile.name}
             </h2>
             <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-6">

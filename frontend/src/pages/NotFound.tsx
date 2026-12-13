@@ -7,8 +7,10 @@ export function NotFound() {
   return (
     <div className="flex min-h-[50vh] items-center justify-center px-4">
       <div className="text-center space-y-4">
-        <p className="text-5xl font-black tracking-tight text-slate-200 dark:text-slate-700">404</p>
-        <h1 className="text-lg font-black text-slate-700 dark:text-slate-200">Page not found</h1>
+        <p className="text-5xl font-semibold tracking-tight text-slate-200 dark:text-slate-700">
+          404
+        </p>
+        <h1 className="text-lg font-semibold text-slate-700 dark:text-slate-200">Page not found</h1>
         <p className="text-xs font-semibold text-slate-400">
           This link may be mistyped, or the page was moved or removed.
         </p>

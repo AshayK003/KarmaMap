@@ -135,7 +135,7 @@ export function OrganizationManage() {
           <Building2Icon className="h-6 w-6" />
         </div>
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-800 dark:text-slate-100">{orgName}</h1>
+          <h1 className="text-2xl font-semibold text-slate-800 dark:text-slate-100">{orgName}</h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">Manage your team members</p>
         </div>
       </div>

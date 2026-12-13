@@ -124,7 +124,7 @@ export function ParticipateGig() {
       }
 
       setCompleted(true);
-      toast.success(`You earned ${result.karma_earned ?? '?'} karma points!`);
+      toast.success(`You earned ${result.karma_earned ?? '?'} karma points`);
       await refreshProfile();
 
       try {

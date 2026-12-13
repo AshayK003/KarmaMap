@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { useAuth } from '../context/AuthContext';
@@ -55,25 +54,19 @@ export function Home() {
   }, []);
 
   return (
-    <div className="relative min-h-[calc(100vh-64px)] overflow-hidden bg-gradient-to-b from-emerald-50/20 via-slate-50 to-white dark:from-slate-900 dark:via-slate-900 dark:to-slate-900">
-      {/* Glow Blur Blobs */}
-      <div className="absolute top-1/4 left-1/10 h-72 w-72 rounded-full bg-emerald-400/10 blur-3xl pointer-events-none" />
-      <div className="absolute top-1/3 right-1/10 h-96 w-96 rounded-full bg-teal-400/10 blur-3xl pointer-events-none animate-float" />
-
+    <div className="relative min-h-[calc(100vh-64px)] overflow-hidden bg-slate-50 dark:bg-slate-900">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28 relative z-10">
         {/* ─── Hero Section ─── */}
         <section className="text-center space-y-6">
-          <Badge variant="default" className="px-3.5 py-1 text-xs gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
             Real gigs near you
-          </Badge>
+          </span>
 
-          <h1 className="text-3xl font-black tracking-tight text-slate-800 dark:text-slate-100 sm:text-6xl max-w-4xl mx-auto leading-[1.1] text-balance">
+          <h1 className="text-3xl font-semibold tracking-tight text-slate-800 dark:text-slate-100 sm:text-6xl max-w-4xl mx-auto leading-[1.1] text-balance">
             Volunteer Locally.
             <br />
-            <span className="bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
-              Impact Globally.
-            </span>
+            <span className="text-emerald-600 dark:text-emerald-400">Impact Globally.</span>
           </h1>
 
           <p className="mx-auto max-w-2xl text-base sm:text-lg font-medium text-slate-500 dark:text-slate-400 leading-relaxed">
@@ -113,28 +106,22 @@ export function Home() {
         {(statsFailed || stats.totalHours + stats.openGigs + stats.ngoCount > 0) && (
           <section className="mt-20 border-y border-slate-100 dark:border-slate-700 py-10 bg-white/40 dark:bg-slate-800/40 backdrop-blur-xs rounded-3xl px-6 grid gap-8 sm:grid-cols-3 text-center">
             <div>
-              <p className="text-3xl sm:text-4xl font-black text-slate-800 dark:text-slate-100">
+              <p className="text-3xl sm:text-4xl font-semibold tabular-nums text-slate-800 dark:text-slate-100">
                 {statsFailed ? '—' : `${stats.totalHours.toLocaleString()}+`}
               </p>
-              <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-1">
-                Hours Logged
-              </p>
+              <p className="text-xs font-bold text-slate-400 mt-1">Hours Logged</p>
             </div>
             <div className="border-y sm:border-y-0 sm:border-x border-slate-100 dark:border-slate-700 py-6 sm:py-0">
-              <p className="text-3xl sm:text-4xl font-black text-emerald-600 dark:text-emerald-400">
+              <p className="text-3xl sm:text-4xl font-semibold tabular-nums text-emerald-600 dark:text-emerald-400">
                 {statsFailed ? '—' : `${stats.openGigs}+`}
               </p>
-              <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-1">
-                Open Opportunities
-              </p>
+              <p className="text-xs font-bold text-slate-400 mt-1">Open Opportunities</p>
             </div>
             <div>
-              <p className="text-3xl sm:text-4xl font-black text-slate-800 dark:text-slate-100">
+              <p className="text-3xl sm:text-4xl font-semibold tabular-nums text-slate-800 dark:text-slate-100">
                 {statsFailed ? '—' : `${stats.ngoCount}+`}
               </p>
-              <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-1">
-                Verified Partners
-              </p>
+              <p className="text-xs font-bold text-slate-400 mt-1">Verified Partners</p>
             </div>
           </section>
         )}
@@ -142,7 +129,7 @@ export function Home() {
         {/* ─── Features Grid ─── */}
         <section className="mt-20">
           <div className="text-center max-w-xl mx-auto mb-12">
-            <h2 className="text-2xl font-black text-slate-800 dark:text-slate-100 sm:text-3xl">
+            <h2 className="text-2xl font-semibold text-slate-800 dark:text-slate-100 sm:text-3xl">
               How KarmaMap works
             </h2>
           </div>
@@ -212,12 +199,12 @@ export function Home() {
             ].map((f) => (
               <Card
                 key={f.title}
-                className="group p-6 hover:shadow-md dark:shadow-none dark:shadow-slate-900/50 hover:border-emerald-100/50 transition-all duration-200"
+                className="group p-6 hover:shadow-md dark:shadow-none dark:shadow-slate-900/50 hover:border-emerald-100/50 transition-[color,background-color,border-color,opacity,transform] duration-200"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 group-hover:scale-105 transition-transform duration-200">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 transition-transform duration-200">
                   {f.svg}
                 </div>
-                <h3 className="mt-4 text-base font-extrabold text-slate-800 dark:text-slate-100">
+                <h3 className="mt-4 text-base font-semibold text-slate-800 dark:text-slate-100">
                   {f.title}
                 </h3>
                 <p className="mt-2 text-xs font-semibold text-slate-500 dark:text-slate-400 leading-normal">

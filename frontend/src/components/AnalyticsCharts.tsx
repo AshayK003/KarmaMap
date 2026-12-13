@@ -48,14 +48,14 @@ export function AnalyticsCharts({ data }: AnalyticsChartsProps) {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-end gap-1.5 border-b border-gray-50 dark:border-slate-700 pb-3">
-        <span className="text-xs font-semibold text-gray-400 dark:text-slate-400 mr-auto uppercase tracking-wider">
+        <span className="text-xs font-semibold text-gray-400 dark:text-slate-400 mr-auto ">
           Visual mode
         </span>
         <button
           type="button"
           aria-pressed={chartType === 'bar'}
           onClick={() => setChartType('bar')}
-          className={`rounded-lg px-3 py-2 text-xs font-semibold tracking-wide transition-all duration-200 ${
+          className={`rounded-lg px-3 py-2 text-xs font-semibold tracking-wide transition-[color,background-color,border-color,opacity,transform] duration-200 ${
             chartType === 'bar'
               ? 'bg-emerald-600 text-white shadow-sm'
               : 'bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-slate-700 dark:text-slate-300 dark:hover:bg-slate-600'
@@ -67,7 +67,7 @@ export function AnalyticsCharts({ data }: AnalyticsChartsProps) {
           type="button"
           aria-pressed={chartType === 'area'}
           onClick={() => setChartType('area')}
-          className={`rounded-lg px-3 py-2 text-xs font-semibold tracking-wide transition-all duration-200 ${
+          className={`rounded-lg px-3 py-2 text-xs font-semibold tracking-wide transition-[color,background-color,border-color,opacity,transform] duration-200 ${
             chartType === 'area'
               ? 'bg-emerald-600 text-white shadow-sm'
               : 'bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-slate-700 dark:text-slate-300 dark:hover:bg-slate-600'
@@ -77,7 +77,7 @@ export function AnalyticsCharts({ data }: AnalyticsChartsProps) {
         </button>
       </div>
 
-      <div className="h-64 sm:h-72 w-full transition-all duration-500">
+      <div className="h-64 sm:h-72 w-full transition-[color,background-color,border-color,opacity,transform] duration-500">
         <ChartContainer config={chartConfig} height={256}>
           {chartType === 'bar' ? (
             <BarChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 8 }}>
