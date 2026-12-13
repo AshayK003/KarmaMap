@@ -1,6 +1,7 @@
 import {
   Award,
   Calendar,
+  Check,
   ClipboardList,
   Clock,
   Flame,
@@ -102,8 +103,8 @@ export function PublicPortfolio() {
       {/* Verified Status Banner */}
       <div className="mx-auto max-w-5xl mb-6 flex items-center justify-between rounded-2xl bg-slate-900 px-4 py-3 shadow-md text-white">
         <div className="flex items-center gap-2">
-          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-[10px] text-slate-900 font-extrabold animate-pulse">
-            ✓
+          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 animate-pulse">
+            <Check className="h-3 w-3 text-slate-900" aria-hidden="true" />
           </span>
           <span className="text-[11px] font-black uppercase tracking-wider text-emerald-400">
             Verified KarmaMap Profile

@@ -1,4 +1,4 @@
-import { Camera } from 'lucide-react';
+import { Camera, Check } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import type { PhotoUploadStatus } from '../services/storage';
@@ -128,8 +128,8 @@ export function PhotoUpload({ label, onUploadComplete }: PhotoUploadProps) {
           </span>
         )}
         {status === 'done' && (
-          <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400">
-            Photo uploaded ✓
+          <span className="flex items-center gap-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+            <Check className="h-3.5 w-3.5" aria-hidden="true" /> Photo uploaded
           </span>
         )}
         {status === 'error' && (

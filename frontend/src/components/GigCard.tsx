@@ -1,3 +1,4 @@
+import { Check } from 'lucide-react';
 import { memo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
@@ -152,7 +153,15 @@ export const GigCard = memo(function GigCard({
       {/* CTA row */}
       <div className="mt-4 flex items-center gap-2">
         <Button size="sm" onClick={handleJoin} disabled={joining || joined} className="flex-1">
-          {joining ? 'Joining...' : joined ? '✓ Joined' : 'Join Now'}
+          {joining ? (
+            'Joining...'
+          ) : joined ? (
+            <>
+              <Check className="h-3.5 w-3.5" aria-hidden="true" /> Joined
+            </>
+          ) : (
+            'Join Now'
+          )}
         </Button>
         <Link to={`/gigs/${gig.id}`} className="shrink-0">
           <Button size="sm" variant="outline">

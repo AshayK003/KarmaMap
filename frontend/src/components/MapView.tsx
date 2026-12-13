@@ -16,6 +16,7 @@ import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
 import markerIcon from 'leaflet/dist/images/marker-icon.png';
 import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
 import markerShadow from 'leaflet/dist/images/marker-shadow.png';
+import { Bike, Car, Footprints, Leaf, MapPin, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { NearbyGig } from '../types/database';
 import { formatDistance } from '../utils/geo';
@@ -63,6 +64,9 @@ const osrmProfile: Record<string, string> = {
   bicycle: 'cycling',
   car: 'driving',
 };
+
+const TRAVEL_ICONS = { foot: Footprints, bicycle: Bike, car: Car } as const;
+const TRAVEL_LABELS = { foot: 'Walk', bicycle: 'Cycle', car: 'Drive' } as const;
 
 function RecenterMap({ lat, lng }: { lat: number; lng: number }) {
   const map = useMap();
@@ -194,7 +198,7 @@ export const MapView = memo(function MapView({
       <div className="absolute top-3 right-3 z-[1000] flex items-center gap-1 rounded-2xl border border-white/20 bg-white/80 p-1.5 shadow-md backdrop-blur-md dark:border-slate-700/50 dark:bg-slate-800/80 dark:shadow-none dark:shadow-slate-900/50 select-none">
         {(['foot', 'bicycle', 'car'] as const).map((mode) => {
           const isActive = travelMode === mode;
-          const label = mode === 'foot' ? '🚶 Walk' : mode === 'bicycle' ? '🚲 Cycle' : '🚗 Drive';
+          const Icon = TRAVEL_ICONS[mode];
           return (
             <button
               key={mode}
@@ -202,7 +206,7 @@ export const MapView = memo(function MapView({
               aria-label={`Travel mode: ${mode === 'foot' ? 'walking' : mode === 'bicycle' ? 'cycling' : 'driving'}`}
               aria-pressed={isActive}
               onClick={() => setTravelMode(mode)}
-              className={`rounded-xl px-3 py-2 text-xs font-black transition-all duration-200 cursor-pointer select-none ${
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-black transition-all duration-200 cursor-pointer select-none ${
                 isActive
                   ? mode === 'foot'
                     ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-500/20'
@@ -212,7 +216,8 @@ export const MapView = memo(function MapView({
                   : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700'
               }`}
             >
-              {label}
+              <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+              {TRAVEL_LABELS[mode]}
             </button>
           );
         })}
@@ -278,8 +283,8 @@ export const MapView = memo(function MapView({
         <Marker position={[lat, lng]} icon={youIcon}>
           <Popup className="leaflet-popup-custom">
             <div className="min-w-[120px] text-center py-1">
-              <p className="font-extrabold text-sm text-gray-900 dark:text-slate-100">
-                📍 You are here
+              <p className="flex items-center justify-center gap-1 font-extrabold text-sm text-gray-900 dark:text-slate-100">
+                <MapPin className="h-4 w-4 text-emerald-600" aria-hidden="true" /> You are here
               </p>
             </div>
           </Popup>
@@ -315,8 +320,8 @@ export const MapView = memo(function MapView({
                   {/* Title + badge */}
                   <div className="flex items-start gap-1.5">
                     {gig.featured_until && new Date(gig.featured_until) > new Date() && (
-                      <span className="shrink-0 inline-flex items-center rounded bg-amber-100 dark:bg-amber-900/40 px-1.5 py-0.5 text-[9px] font-black text-amber-800 dark:text-amber-400">
-                        ★ FEATURED
+                      <span className="shrink-0 inline-flex items-center gap-1 rounded bg-amber-100 dark:bg-amber-900/40 px-1.5 py-0.5 text-[9px] font-black text-amber-800 dark:text-amber-400">
+                        <Star className="h-3 w-3 fill-current" aria-hidden="true" /> FEATURED
                       </span>
                     )}
                     <p className="font-extrabold text-sm text-slate-800 dark:text-slate-100 leading-snug">
@@ -410,7 +415,13 @@ export const MapView = memo(function MapView({
                           className={`flex items-center justify-between font-black text-[10px] ${travelMode === 'foot' ? 'text-emerald-700 dark:text-emerald-400' : travelMode === 'bicycle' ? 'text-cyan-700 dark:text-cyan-400' : 'text-indigo-700 dark:text-indigo-400'}`}
                         >
                           <span className="flex items-center gap-1">
-                            {travelMode === 'foot' ? '🚶' : travelMode === 'bicycle' ? '🚲' : '🚗'}{' '}
+                            {travelMode === 'foot' ? (
+                              <Footprints className="h-3.5 w-3.5" aria-hidden="true" />
+                            ) : travelMode === 'bicycle' ? (
+                              <Bike className="h-3.5 w-3.5" aria-hidden="true" />
+                            ) : (
+                              <Car className="h-3.5 w-3.5" aria-hidden="true" />
+                            )}{' '}
                             Travel
                           </span>
                           <span>
@@ -421,7 +432,17 @@ export const MapView = memo(function MapView({
                         <div
                           className={`flex items-center justify-between text-[10px] font-black ${travelMode !== 'car' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'}`}
                         >
-                          <span>{travelMode !== 'car' ? '🌱 CO₂ Saved' : '🚗 CO₂ Emitted'}</span>
+                          <span className="flex items-center gap-1">
+                            {travelMode !== 'car' ? (
+                              <>
+                                <Leaf className="h-3.5 w-3.5" aria-hidden="true" /> CO₂ Saved
+                              </>
+                            ) : (
+                              <>
+                                <Car className="h-3.5 w-3.5" aria-hidden="true" /> CO₂ Emitted
+                              </>
+                            )}
+                          </span>
                           <span>{calculateCo2(activeRoute.distance)}</span>
                         </div>
                       </>

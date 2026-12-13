@@ -150,7 +150,7 @@ export function OrganizationDashboard() {
           value={analytics.total_members}
           subtitle="Registered in the organization"
           icon={<Building2Icon className="h-5 w-5" />}
-          gradient="from-purple-500 to-pink-400"
+          gradient="from-emerald-500 to-teal-400"
         />
       </div>
 

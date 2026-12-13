@@ -28,7 +28,9 @@ function renderSignup(initialEntry: string) {
 }
 
 async function fillValidForm() {
-  fireEvent.change(screen.getByPlaceholderText('John Doe'), { target: { value: 'Test User' } });
+  fireEvent.change(screen.getByPlaceholderText('Your full name'), {
+    target: { value: 'Test User' },
+  });
   fireEvent.change(screen.getByPlaceholderText('name@example.com'), {
     target: { value: 't@example.com' },
   });
