@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 
 export function NotFound() {
   const navigate = useNavigate();
@@ -16,8 +16,8 @@ export function NotFound() {
           <Button size="sm" variant="outline" onClick={() => navigate(-1)}>
             Go back
           </Button>
-          <Link to="/">
-            <Button size="sm">Go home</Button>
+          <Link to="/" className={buttonVariants({ size: 'sm' })}>
+            Go home
           </Link>
         </div>
       </div>

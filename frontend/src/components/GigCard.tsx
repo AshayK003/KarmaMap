@@ -3,7 +3,7 @@ import { memo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { joinGigViaApi } from '../services/gigs';
 import type { NearbyGig } from '../types/database';
@@ -163,10 +163,11 @@ export const GigCard = memo(function GigCard({
             'Join Now'
           )}
         </Button>
-        <Link to={`/gigs/${gig.id}`} className="shrink-0">
-          <Button size="sm" variant="outline">
-            Details
-          </Button>
+        <Link
+          to={`/gigs/${gig.id}`}
+          className={`${buttonVariants({ variant: 'outline', size: 'sm' })} shrink-0`}
+        >
+          Details
         </Link>
       </div>
     </article>

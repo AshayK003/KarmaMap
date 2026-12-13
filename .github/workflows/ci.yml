@@ -49,7 +49,12 @@ jobs:
           JWT_SECRET: ${{ secrets.JWT_SECRET }}
 
       - name: E2E lifecycle + matching (cloud, self-cleaning)
-        run: npm run test:e2e && npm run test:e2e:matching
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            echo "E2E skipped: Supabase secrets unavailable (fork PR?)"
+            exit 0
+          fi
+          npm run test:e2e && npm run test:e2e:matching
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

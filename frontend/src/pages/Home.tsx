@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { buttonVariants } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { useAuth } from '../context/AuthContext';
 import { supabase } from '../lib/supabase';
@@ -83,18 +83,20 @@ export function Home() {
 
           {user && profile ? (
             <div className="pt-4">
-              <Link to={profile.role === 'ngo' ? '/ngo/dashboard' : '/map'}>
-                <Button size="lg">
-                  Go to {profile.role === 'ngo' ? 'NGO Dashboard' : 'Discovery Map'}
-                </Button>
+              <Link
+                to={profile.role === 'ngo' ? '/ngo/dashboard' : '/map'}
+                className={buttonVariants({ size: 'lg' })}
+              >
+                Go to {profile.role === 'ngo' ? 'NGO Dashboard' : 'Discovery Map'}
               </Link>
             </div>
           ) : (
             <div className="pt-4 flex flex-col justify-center items-center gap-3">
-              <Link to="/signup?role=volunteer">
-                <Button variant="secondary" size="lg" className="w-full sm:w-auto">
-                  Join as Volunteer
-                </Button>
+              <Link
+                to="/signup?role=volunteer"
+                className={`${buttonVariants({ variant: 'secondary', size: 'lg' })} w-full sm:w-auto`}
+              >
+                Join as Volunteer
               </Link>
               <Link
                 to="/signup?role=ngo"

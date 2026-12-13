@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { toast } from 'sonner';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { fetchPublicNgoProfile } from '../services/ngo';
 import type { Profile } from '../types/database';
@@ -57,10 +57,8 @@ export function NgoProfile() {
           <p className="text-xs font-semibold text-slate-400">
             This NGO profile doesn't exist or may have been removed.
           </p>
-          <Link to="/">
-            <Button size="sm" variant="outline">
-              Go Home
-            </Button>
+          <Link to="/" className={buttonVariants({ variant: 'outline', size: 'sm' })}>
+            Go Home
           </Link>
         </div>
       </div>

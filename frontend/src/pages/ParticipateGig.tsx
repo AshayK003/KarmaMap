@@ -7,7 +7,7 @@ import { useForm } from 'react-hook-form';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { z } from 'zod';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { FieldError } from '@/components/ui/field-error';
 import { Input } from '@/components/ui/input';
 import { Certificate } from '../components/Certificate';
@@ -176,8 +176,8 @@ export function ParticipateGig() {
           <Button onClick={handleJoin} disabled={submitting}>
             Join gig
           </Button>
-          <Link to={`/gigs/${gigId}`}>
-            <Button variant="outline">Back to gig</Button>
+          <Link to={`/gigs/${gigId}`} className={buttonVariants({ variant: 'outline' })}>
+            Back to gig
           </Link>
         </div>
       </div>

@@ -51,7 +51,7 @@ export function LocationPicker({
         {lat.toFixed(5)}, {lng.toFixed(5)}{' '}
         <span className="text-emerald-600 dark:text-emerald-400">({source})</span>
       </p>
-      {geoError && source === 'gps' && (
+      {geoError && (source === 'gps' || source === 'cache' || source === 'preset') && (
         <p className="mt-1 text-xs text-amber-600 dark:text-amber-400">GPS: {geoError}</p>
       )}
 

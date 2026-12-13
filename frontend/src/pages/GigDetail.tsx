@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
@@ -454,10 +454,11 @@ export function GigDetail() {
       ) : (
         !user && (
           <div className="mt-6">
-            <Link to={`/login?next=${encodeURIComponent(`/gigs/${id}`)}`}>
-              <Button className="w-full" size="lg" variant="outline">
-                Sign in to join this gig
-              </Button>
+            <Link
+              to={`/login?next=${encodeURIComponent(`/gigs/${id}`)}`}
+              className={`${buttonVariants({ variant: 'outline', size: 'lg' })} w-full`}
+            >
+              Sign in to join this gig
             </Link>
           </div>
         )

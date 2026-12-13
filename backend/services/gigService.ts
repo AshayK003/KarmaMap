@@ -252,18 +252,24 @@ export async function getNgoAnalytics(ngoId: string): Promise<AnalyticsResult> {
   const gigIds = (gigsData ?? []).map((g) => g.id as string);
 
   if (gigIds.length > 0) {
-    const { data: p, error: partError } = await supabaseAdmin
-      .from('participations')
-      .select('hours, status, gig_id')
-      .in('gig_id', gigIds);
-    if (partError) {
-      logger.error(
-        { ngoId, error: partError.message },
-        'Failed to fetch participations for analytics',
-      );
-      throw Object.assign(new Error('Failed to fetch analytics'), { statusCode: 500 });
+    // Chunk the id list: one giant .in() overflows PostgREST URL limits (and
+    // the 1000-row response cap) for NGOs with many gigs.
+    const allParticipations: Array<Record<string, unknown>> = [];
+    for (let i = 0; i < gigIds.length; i += 200) {
+      const { data: p, error: partError } = await supabaseAdmin
+        .from('participations')
+        .select('hours, status, gig_id')
+        .in('gig_id', gigIds.slice(i, i + 200));
+      if (partError) {
+        logger.error(
+          { ngoId, error: partError.message },
+          'Failed to fetch participations for analytics',
+        );
+        throw Object.assign(new Error('Failed to fetch analytics'), { statusCode: 500 });
+      }
+      allParticipations.push(...((p ?? []) as Array<Record<string, unknown>>));
     }
-    participationsData = p as Array<Record<string, unknown>>;
+    participationsData = allParticipations;
   }
 
   const totalHours = (participationsData ?? [])

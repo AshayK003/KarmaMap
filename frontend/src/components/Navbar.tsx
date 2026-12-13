@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { logger } from '../utils/logger';
@@ -150,10 +150,8 @@ export function Navbar() {
                   >
                     <LayoutDashboardIcon className="h-4 w-4" /> NGO Dashboard
                   </Link>
-                  <Link to="/ngo/create-gig" className="ml-2">
-                    <Button size="sm">
-                      <PlusCircleIcon className="h-4 w-4 mr-1" /> Create Opportunity
-                    </Button>
+                  <Link to="/ngo/create-gig" className={`${buttonVariants({ size: 'sm' })} ml-2`}>
+                    <PlusCircleIcon className="h-4 w-4 mr-1" /> Create Opportunity
                   </Link>
                   <div className="flex items-center gap-1.5 ml-auto">
                     <button
@@ -187,13 +185,11 @@ export function Navbar() {
           ) : (
             <div className="flex items-center gap-2 ml-auto">
               {themeToggle}
-              <Link to="/login">
-                <Button variant="ghost" size="sm">
-                  <LogInIcon className="h-4 w-4 mr-1" /> Sign In
-                </Button>
+              <Link to="/login" className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
+                <LogInIcon className="h-4 w-4 mr-1" /> Sign In
               </Link>
-              <Link to="/signup">
-                <Button size="sm">Get Started</Button>
+              <Link to="/signup" className={buttonVariants({ size: 'sm' })}>
+                Get Started
               </Link>
             </div>
           )}

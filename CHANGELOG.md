@@ -98,6 +98,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   (`Footprints`/`Bike`/`Car`, `Leaf` for CO₂ saved, `MapPin`, `Star`,
   `Check`, `X`) instead of emoji/unicode glyphs; org chart aligned to the
   emerald/teal brand gradient; signup placeholder neutralized.
+- GPS-denied map loads no longer overwrite the volunteer's saved profile
+  location with the New Delhi default center: `useGeolocation` now reports a
+  fix kind (`gps`/`cache`/`default`) and the picker derives `preset` for the
+  fallback, so only real GPS/manual/search picks sync to the profile
+  (regression tests added). Also: nested Link>Button interactives converted
+  to single semantic links via `buttonVariants`, certificate modal gains
+  Escape-to-close + focus trap/initial focus, `apiFetch` tries the
+  same-origin proxy before the direct localhost URL, NGO analytics fallback
+  chunks its `.in()` lists, and the CI E2E step skips gracefully when secrets
+  are unavailable (fork PRs).
 
 ### Fixed
 

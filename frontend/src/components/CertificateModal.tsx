@@ -1,4 +1,5 @@
 import { Printer, X } from 'lucide-react';
+import { useEffect, useRef } from 'react';
 import type { Participation } from '../types/database';
 import { formatDate } from '../utils/format';
 import { Certificate } from './Certificate';
@@ -24,10 +25,44 @@ export function CertificateModal({
   verifyUrl,
   onClose,
 }: CertificateModalProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  // Move focus into the dialog on open and close on Escape.
+  useEffect(() => {
+    if (!cert) return;
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [cert, onClose]);
+
+  // Keep Tab cycling inside the dialog while it is open.
+  const trapTab = (e: React.KeyboardEvent) => {
+    if (e.key !== 'Tab') return;
+    const els = containerRef.current?.querySelectorAll<HTMLElement>(
+      'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    );
+    if (!els?.length) return;
+    const first = els[0];
+    const last = els[els.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
+
   if (!cert) return null;
 
   return (
     <div
+      ref={containerRef}
+      onKeyDown={trapTab}
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-xs p-4 no-print animate-in fade-in duration-200"
       role="dialog"
       aria-modal="true"
@@ -36,6 +71,7 @@ export function CertificateModal({
       <div className="relative w-full max-w-lg rounded-3xl bg-white dark:bg-slate-800 p-6 shadow-2xl dark:shadow-none dark:shadow-slate-900/50 animate-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto">
         {/* Close button */}
         <button
+          ref={closeRef}
           type="button"
           onClick={onClose}
           aria-label="Close certificate"

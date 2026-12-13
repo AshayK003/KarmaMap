@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
 import { Avatar } from '@/components/ui/avatar';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { AnalyticsCharts } from '../components/AnalyticsCharts';
@@ -154,10 +154,11 @@ export function NgoDashboard() {
 
           {/* Quick Action Buttons */}
           <div className="flex flex-wrap items-center gap-2">
-            <Link to="/ngo/create-gig">
-              <Button size="sm" className="sm:size-default">
-                Create a Gig
-              </Button>
+            <Link
+              to="/ngo/create-gig"
+              className={`${buttonVariants({ size: 'sm' })} sm:size-default`}
+            >
+              Create a Gig
             </Link>
             <Button variant="outline" size="sm" className="sm:size-default" onClick={handlePrint}>
               Export Report
