@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { buttonVariants } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
+import { HeroMapPreview } from '../components/HeroMapPreview';
+
 import { useAuth } from '../context/AuthContext';
 import { supabase } from '../lib/supabase';
 import { logger } from '../utils/logger';
@@ -55,50 +56,54 @@ export function Home() {
 
   return (
     <div className="relative min-h-[calc(100vh-64px)] overflow-hidden bg-slate-50 dark:bg-slate-900">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28 relative z-10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
         {/* ─── Hero Section ─── */}
-        <section className="text-center space-y-6">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            Real gigs near you
-          </span>
+        <section className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="space-y-6 text-left">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              Real gigs near you
+            </span>
 
-          <h1 className="text-3xl font-semibold tracking-tight text-slate-800 dark:text-slate-100 sm:text-6xl max-w-4xl mx-auto leading-[1.1] text-balance">
-            Volunteer Locally.
-            <br />
-            <span className="text-emerald-600 dark:text-emerald-400">Impact Globally.</span>
-          </h1>
+            <h1 className="text-3xl font-semibold tracking-tight text-slate-800 dark:text-slate-100 sm:text-6xl leading-[1.1] text-balance">
+              Volunteer Locally.
+              <br />
+              <span className="text-emerald-600 dark:text-emerald-400">Impact Globally.</span>
+            </h1>
 
-          <p className="mx-auto max-w-2xl text-base sm:text-lg font-medium text-slate-500 dark:text-slate-400 leading-relaxed">
-            Find volunteer gigs near you, matched to your skills. Give a few hours, build real
-            experience, and earn a verified record of your impact.
-          </p>
+            <p className="max-w-xl text-base sm:text-lg font-medium text-slate-500 dark:text-slate-400 leading-relaxed">
+              Find volunteer gigs near you, matched to your skills. Give a few hours, build real
+              experience, and earn a verified record of your impact.
+            </p>
 
-          {user && profile ? (
-            <div className="pt-4">
-              <Link
-                to={profile.role === 'ngo' ? '/ngo/dashboard' : '/map'}
-                className={buttonVariants({ size: 'lg' })}
-              >
-                Go to {profile.role === 'ngo' ? 'NGO Dashboard' : 'Discovery Map'}
-              </Link>
-            </div>
-          ) : (
-            <div className="pt-4 flex flex-col justify-center items-center gap-3">
-              <Link
-                to="/signup?role=volunteer"
-                className={`${buttonVariants({ variant: 'secondary', size: 'lg' })} w-full sm:w-auto`}
-              >
-                Join as Volunteer
-              </Link>
-              <Link
-                to="/signup?role=ngo"
-                className="text-xs font-bold text-slate-500 hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400 transition-colors"
-              >
-                Are you an NGO? List your organization
-              </Link>
-            </div>
-          )}
+            {user && profile ? (
+              <div className="pt-2">
+                <Link
+                  to={profile.role === 'ngo' ? '/ngo/dashboard' : '/map'}
+                  className={buttonVariants({ size: 'lg' })}
+                >
+                  Go to {profile.role === 'ngo' ? 'NGO Dashboard' : 'Discovery Map'}
+                </Link>
+              </div>
+            ) : (
+              <div className="pt-2 flex flex-col items-start gap-3">
+                <Link
+                  to="/signup?role=volunteer"
+                  className={`${buttonVariants({ variant: 'secondary', size: 'lg' })} w-full sm:w-auto`}
+                >
+                  Join as Volunteer
+                </Link>
+                <Link
+                  to="/signup?role=ngo"
+                  className="text-xs font-bold text-slate-500 hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400 transition-colors"
+                >
+                  Are you an NGO? List your organization
+                </Link>
+              </div>
+            )}
+          </div>
+
+          <HeroMapPreview />
         </section>
 
         {/* ─── Stats Grid Section ─── */}
@@ -134,7 +139,7 @@ export function Home() {
             </h2>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-3">
+          <div className="mx-auto max-w-3xl divide-y divide-slate-200 dark:divide-slate-700 border-y border-slate-200 dark:border-slate-700">
             {[
               {
                 title: 'Map Discovery',
@@ -197,20 +202,19 @@ export function Home() {
                 ),
               },
             ].map((f) => (
-              <Card
-                key={f.title}
-                className="group p-6 hover:shadow-md dark:shadow-none dark:shadow-slate-900/50 hover:border-emerald-100/50 transition-[color,background-color,border-color,opacity,transform] duration-200"
-              >
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 transition-transform duration-200">
+              <div key={f.title} className="flex items-start gap-5 py-7">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400">
                   {f.svg}
                 </div>
-                <h3 className="mt-4 text-base font-semibold text-slate-800 dark:text-slate-100">
-                  {f.title}
-                </h3>
-                <p className="mt-2 text-xs font-semibold text-slate-500 dark:text-slate-400 leading-normal">
-                  {f.desc}
-                </p>
-              </Card>
+                <div>
+                  <h3 className="text-base font-semibold text-slate-800 dark:text-slate-100">
+                    {f.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm font-medium text-slate-500 dark:text-slate-400 leading-relaxed">
+                    {f.desc}
+                  </p>
+                </div>
+              </div>
             ))}
           </div>
         </section>

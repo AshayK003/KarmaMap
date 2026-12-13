@@ -98,6 +98,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   (`Footprints`/`Bike`/`Car`, `Leaf` for CO₂ saved, `MapPin`, `Star`,
   `Check`, `X`) instead of emoji/unicode glyphs; org chart aligned to the
   emerald/teal brand gradient; signup placeholder neutralized.
+- Home hero restructured (unslop): asymmetric split with a live Leaflet map
+  preview (gig pins + dashed route line, non-interactive) beside
+  left-aligned copy, replacing the centered stack; features de-templated
+  from three equal cards to editorial rows. Sections/copy order preserved.
 - Avatars are now local initials (DiceBear external API removed, CSP
   `img-src` host dropped with it); OG/Twitter meta tags and PWA 192/512 PNG
   icons added; CSP `script-src` is env-split via `VITE_CSP_SCRIPT`
