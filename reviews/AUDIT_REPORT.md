@@ -163,3 +163,75 @@ Invalid nested interactives hurt keyboard/SR behavior. *Fix:* shadcn `Button asC
 - Prod `VITE_API_URL` value on Vercel (L9): not observable from repo.
 - Duplicate-skill overlap >1.0 in matching (`skillOverlap` counts duplicate volunteer skills): signup dedupe not verified — low likelihood.
 - License audit per package (M13 full table): mainstream MIT/Apache stack assumed; run `npm ls` license pass during H1 fix.
+
+---
+
+## Addendum — Remediation Status (2026-12-13, same day, post-audit)
+
+All Phase-1/2/3 code items landed in commits `466f4de`, `2948b25`, `5f805de`,
+`c05607b`, `9582936` (pushed). Per-finding status:
+
+- **H1 (deps) — RESOLVED.** `npm audit fix` within majors, then Phase-3 majors
+  (backend express 5/helmet 9/zod 4/rate-limit 8 → **0 findings**; frontend
+  zod 4/resolvers 7 → 5 remaining, all dev/build-only). Dependabot enabled
+  (first PR branches observed on remote). CI audit *gate* not added — Dependabot
+  covers freshness; revisit if desired.
+- **H2 (release integrity) — PARTIAL.** Fixes committed + pushed. Cloud DB
+  migrations **25–29 still unapplied** at last live probe (leave_participation
+  missing entirely — the leave endpoint 400s in prod; get_my_location missing;
+  nearby_gigs anon-callable; payments present; profile location exposed).
+  Applying 25–29 in the SQL Editor closes this fully.
+- **H3 (lint gate) — RESOLVED.** One-time Biome format pass + all error-level
+  fixes (54 SVG aria-hidden, button types, label association, exhaustive-deps,
+  stable keys, Tailwind CSS parser config, test-mock thenable suppressions);
+  lint exits 0 in both packages (22 + 55 warnings remain, non-blocking) and
+  runs in CI. `.gitattributes` added (renormalize of existing tree deferred).
+- **M1 (location exposure) — code DONE, apply pending.** Migration 28 revokes
+  `SELECT (location)` from anon/authenticated + owner-only `get_my_location()`
+  RPC; Portfolio distance migrated to it with graceful pre-migration fallback.
+  Verified locally (anon/authenticated denied, owner RPC returns coords).
+- **M2 (CSP) — PARTIAL.** `unsafe-eval` removed (browser-verified, zero console
+  errors). `unsafe-inline` kept: Vite dev HMR/React Refresh inject inline
+  scripts in dev; production builds don't need inline scripts but share this
+  meta tag — revisit with a nonce/per-env policy if desired.
+- **M3 (E2E/behavior tests) — DONE (script form).** Lifecycle (23) + matching
+  (9) self-cleaning E2E committed under `backend/scripts/`, wired into CI
+  backend job. CI db-check remains existence-only; behavior is covered by E2E.
+- **M4 (org analytics) — DONE (pagination).** Member + participation scans page
+  with `.range()` past the 1000-row PostgREST cap; NGO fallback propagates DB
+  errors. SQL-side aggregation remains a future optimization.
+- **M5 (god components/layout) — PARTIAL.** Certificate modal extracted from
+  VolunteerPortfolio (verified in browser). Remaining large pages and the
+  backend root-vs-`src/` split accepted as tracked debt (high churn/benefit).
+- **M6 (docs drift) — DONE.** README test counts (159+69), docker section
+  (no compose file exists), migration count (30), structure diagram, matching
+  fallback description corrected.
+- **M7 (`nearby_gigs` PUBLIC) — code DONE, apply pending** (migration 27;
+  anon-denied/authenticated-allowed verified locally).
+- **M8 (backend dist tests) — DONE** (`tsconfig.build.json`; 0 test files in dist).
+- **M9 (nested interactives) — DONE** for NotificationBell (semantic button
+  restructure, verified live). Remaining `<Link><Button>` patterns elsewhere
+  (GigCard/VolunteerMap Details) noted as LOW follow-up.
+- **L2 (payments) — code DONE, apply pending** (migration 29 drops table).
+- **L3/L4/L5 — DONE** (strays deleted, dead signup update removed,
+  `.env.production` deleted).
+- **L6 (DB types) — OPEN (blocked):** generation needs Supabase Management API
+  access not available in this environment.
+- **L7 (photo URL host) — DONE** (schema restricts to participation-photos
+  bucket + localhost for local dev; test updated).
+- **L8 — PARTIAL:** Login `.single()` → `.maybeSingle()` done; remaining
+  `.single()` sites reviewed — error-ignored best-effort reads (AuthContext
+  profile, realtime enrich) acceptable as-is.
+- **L9 — OPEN:** verify `VITE_API_URL` on Vercel (not observable from repo).
+
+**New findings during remediation (all fixed in code):**
+- Hex-WKB parser regex misaligned by one character — weather always
+  "unavailable", Portfolio distance always 0 m. Fixed + regression tests with
+  real DB payloads; verified live (Mainly Clear 21°C).
+- `leave_participation` (migration 25) missing on cloud — leave endpoint
+  broken in prod until applied (see H2).
+- Local-only: double `tsx watch` processes collided on port 3001 during manual
+  restarts (EADDRINUSE in dev logs only; production Docker path unaffected).
+
+**Post-remediation scores (estimates):** Security ~88 · CI/CD ~78 · Testing ~80 ·
+Overall health **~83/100** excluding the cloud-apply gap (H2). Trend: ↑ from 74 baseline.

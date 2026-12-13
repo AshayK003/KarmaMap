@@ -87,6 +87,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   @hookform/resolvers 7 (audit high cleared; remaining frontend findings
   are dev/build-only). Certificate modal extracted from VolunteerPortfolio
   into `components/CertificateModal.tsx` (behavior verified in browser).
+- Discovery-map travel modes and status glyphs now use Lucide icons
+  (`Footprints`/`Bike`/`Car`, `Leaf` for CO₂ saved, `MapPin`, `Star`,
+  `Check`, `X`) instead of emoji/unicode glyphs; org chart aligned to the
+  emerald/teal brand gradient; signup placeholder neutralized.
 
 ### Fixed
 
