@@ -13,7 +13,6 @@ import {
   Hourglass,
   Leaf,
   Link,
-  Printer,
   Shield,
   Sparkles,
 } from 'lucide-react';
@@ -23,7 +22,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
-import { Certificate } from '../components/Certificate';
+import { CertificateModal, type SelectedCertificate } from '../components/CertificateModal';
 import { useAuth } from '../context/AuthContext';
 import { supabase } from '../lib/supabase';
 import type { Participation } from '../types/database';
@@ -44,11 +43,7 @@ export function VolunteerPortfolio() {
   const [isEditingSkills, setIsEditingSkills] = useState(false);
   const [workingSkills, setWorkingSkills] = useState<string[]>([]);
   const [newSkill, setNewSkill] = useState('');
-  const [selectedCert, setSelectedCert] = useState<{
-    participation: Participation;
-    title: string;
-    date: string;
-  } | null>(null);
+  const [selectedCert, setSelectedCert] = useState<SelectedCertificate | null>(null);
   const [orgInfo, setOrgInfo] = useState<{
     name: string;
     role: string;
@@ -760,74 +755,12 @@ export function VolunteerPortfolio() {
       </div>
 
       {/* ─── Printable Certificate Modal ─── */}
-      {selectedCert && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-xs p-4 no-print animate-in fade-in duration-200"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Certificate of Impact"
-        >
-          <div className="relative w-full max-w-lg rounded-3xl bg-white dark:bg-slate-800 p-6 shadow-2xl dark:shadow-none dark:shadow-slate-900/50 animate-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto">
-            {/* Close button */}
-            <button
-              type="button"
-              onClick={() => setSelectedCert(null)}
-              aria-label="Close certificate"
-              className="no-print absolute top-4 right-4 rounded-full p-2 text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-slate-600 dark:hover:text-slate-300 transition-all cursor-pointer"
-            >
-              ✕
-            </button>
-
-            <div className="mt-3">
-              <Certificate
-                volunteerName={profile?.name || ''}
-                participation={selectedCert.participation}
-                gigTitle={selectedCert.title}
-                orgName={
-                  (
-                    selectedCert.participation as Participation & {
-                      gigs?: { profiles?: { name: string } };
-                    }
-                  ).gigs?.profiles?.name
-                }
-                completedDate={formatDate(selectedCert.date, {
-                  month: 'long',
-                  day: 'numeric',
-                  year: 'numeric',
-                })}
-                verifyUrl={shareUrl || undefined}
-              />
-            </div>
-
-            <div className="no-print mt-6 flex justify-center gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  window.print();
-                  void confetti().then((f) =>
-                    f({
-                      particleCount: 80,
-                      spread: 60,
-                      origin: { y: 0.7 },
-                      colors: ['#10b981', '#059669', '#34d399', '#6366f1', '#a855f7'],
-                    }),
-                  );
-                }}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-slate-800 dark:bg-slate-900 hover:bg-slate-900 dark:hover:bg-slate-950 px-5 py-2.5 text-xs font-black text-white shadow-md dark:shadow-none dark:shadow-slate-900/50 shadow-slate-800/10 transition-all cursor-pointer active:scale-95"
-              >
-                <Printer className="h-4 w-4 inline" /> Print Certificate
-              </button>
-              <button
-                type="button"
-                onClick={() => setSelectedCert(null)}
-                className="rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-700 hover:bg-slate-50 dark:hover:bg-slate-600 px-5 py-2.5 text-xs font-black text-slate-700 dark:text-slate-200 transition-all cursor-pointer active:scale-95"
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <CertificateModal
+        cert={selectedCert}
+        volunteerName={profile?.name || ''}
+        verifyUrl={shareUrl || undefined}
+        onClose={() => setSelectedCert(null)}
+      />
     </div>
   );
 }

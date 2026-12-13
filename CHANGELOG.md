@@ -82,6 +82,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   participation-photos storage bucket at the schema layer. E2E lifecycle +
   matching scripts committed under `backend/scripts/` and run in CI
   (self-cleaning test users).
+- Phase-3: dependency majors upgraded — backend express 5 / helmet 9 /
+  zod 4 / express-rate-limit 8 (audit now 0 findings), frontend zod 4 +
+  @hookform/resolvers 7 (audit high cleared; remaining frontend findings
+  are dev/build-only). Certificate modal extracted from VolunteerPortfolio
+  into `components/CertificateModal.tsx` (behavior verified in browser).
 
 ### Fixed
 
