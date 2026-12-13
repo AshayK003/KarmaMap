@@ -97,7 +97,7 @@ export function useRealtimeGigs(ngoId?: string) {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [fetchGigs]);
+  }, [fetchGigs, channelName]);
 
   return { gigs, refetch: fetchGigs };
 }
@@ -107,7 +107,9 @@ export function useRealtimeNotifications(userId?: string) {
   // Unique per mount: the navbar renders one bell on desktop and another in
   // the mobile drawer. Sharing the channel name makes supabase throw on
   // .on() after subscribe, unmounting the whole app (mobile blank screen).
-  const channelName = useRef(`notifications-realtime-${Math.random().toString(36).slice(2)}`).current;
+  const channelName = useRef(
+    `notifications-realtime-${Math.random().toString(36).slice(2)}`,
+  ).current;
 
   const fetchNotifications = useCallback(async () => {
     if (!userId) return;
@@ -169,7 +171,7 @@ export function useRealtimeNotifications(userId?: string) {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [fetchNotifications, userId]);
+  }, [fetchNotifications, userId, channelName]);
 
   const unreadCount = notifications.filter((n) => !n.read_status).length;
 
@@ -240,7 +242,7 @@ export function useRealtimeParticipations(gigId?: string) {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [gigId]);
+  }, [gigId, channelName]);
 
   return count;
 }

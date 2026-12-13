@@ -84,7 +84,9 @@ export function VolunteerMap() {
       const explicitPick = source === 'gps' || source === 'manual' || source === 'search';
       if (
         explicitPick &&
-        (!lastSavedLoc.current || lastSavedLoc.current.lat !== lat || lastSavedLoc.current.lng !== lng)
+        (!lastSavedLoc.current ||
+          lastSavedLoc.current.lat !== lat ||
+          lastSavedLoc.current.lng !== lng)
       ) {
         try {
           await updateProfileLocation(lat, lng);
@@ -112,7 +114,11 @@ export function VolunteerMap() {
 
   const allSkills = useMemo(() => {
     const set = new Set<string>();
-    gigs.forEach((g) => (g.required_skills ?? []).forEach((s) => set.add(s)));
+    gigs.forEach((g) => {
+      (g.required_skills ?? []).forEach((s) => {
+        set.add(s);
+      });
+    });
     return Array.from(set).sort();
   }, [gigs]);
 
@@ -174,6 +180,7 @@ export function VolunteerMap() {
             <h1 className="text-xl font-black tracking-tight text-gray-900 dark:text-slate-100 flex items-center gap-1.5">
               Discover Opportunities
               <svg
+                aria-hidden="true"
                 className="h-5 w-5 text-emerald-600 dark:text-emerald-400 animate-float"
                 fill="none"
                 stroke="currentColor"
@@ -358,6 +365,7 @@ export function VolunteerMap() {
               ) : loadError ? (
                 <div className="rounded-2xl border border-rose-100 dark:border-rose-900/50 bg-rose-50 dark:bg-rose-900/30 p-4 text-xs font-bold text-rose-700 dark:text-rose-300 flex items-center gap-2">
                   <svg
+                    aria-hidden="true"
                     className="h-4 w-4 shrink-0 text-rose-500"
                     fill="none"
                     stroke="currentColor"
@@ -375,7 +383,13 @@ export function VolunteerMap() {
               ) : sortedGigs.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-amber-200 dark:border-slate-700 bg-amber-50/50 dark:bg-amber-900/30 p-5 text-center space-y-2 flex flex-col items-center">
                   <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200">
-                    <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg
+                      aria-hidden="true"
+                      className="h-5 w-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
                       <path
                         strokeLinecap="round"
                         strokeLinejoin="round"

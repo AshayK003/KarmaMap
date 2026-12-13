@@ -37,19 +37,17 @@ export function Home() {
     }
 
     Promise.resolve(
-      supabase
-        .rpc('get_public_stats')
-        .then(({ data, error }) => {
-          if (error || !data) throw new Error(error?.message ?? 'stats unavailable');
-          const newStats: Stats = {
-            // Postgres numerics arrive as strings through the REST layer.
-            totalHours: Number(data.total_hours ?? 0),
-            ngoCount: Number(data.ngo_count ?? 0),
-            openGigs: Number(data.open_gigs ?? 0),
-          };
-          setStats(newStats);
-          sessionStorage.setItem(CACHE_KEY, JSON.stringify({ data: newStats, ts: Date.now() }));
-        }),
+      supabase.rpc('get_public_stats').then(({ data, error }) => {
+        if (error || !data) throw new Error(error?.message ?? 'stats unavailable');
+        const newStats: Stats = {
+          // Postgres numerics arrive as strings through the REST layer.
+          totalHours: Number(data.total_hours ?? 0),
+          ngoCount: Number(data.ngo_count ?? 0),
+          openGigs: Number(data.open_gigs ?? 0),
+        };
+        setStats(newStats);
+        sessionStorage.setItem(CACHE_KEY, JSON.stringify({ data: newStats, ts: Date.now() }));
+      }),
     ).catch((err: unknown) => {
       logger.error('Failed to fetch home stats:', err);
       setStatsFailed(true);
@@ -79,8 +77,8 @@ export function Home() {
           </h1>
 
           <p className="mx-auto max-w-2xl text-base sm:text-lg font-medium text-slate-500 dark:text-slate-400 leading-relaxed">
-            Find volunteer gigs near you, matched to your skills. Give a few hours,
-            build real experience, and earn a verified record of your impact.
+            Find volunteer gigs near you, matched to your skills. Give a few hours, build real
+            experience, and earn a verified record of your impact.
           </p>
 
           {user && profile ? (
@@ -110,33 +108,32 @@ export function Home() {
 
         {/* ─── Stats Grid Section ─── */}
         {/* Hidden on all-zero data: zeros signal emptiness and hurt trust. */}
-        {(statsFailed ||
-          stats.totalHours + stats.openGigs + stats.ngoCount > 0) && (
+        {(statsFailed || stats.totalHours + stats.openGigs + stats.ngoCount > 0) && (
           <section className="mt-20 border-y border-slate-100 dark:border-slate-700 py-10 bg-white/40 dark:bg-slate-800/40 backdrop-blur-xs rounded-3xl px-6 grid gap-8 sm:grid-cols-3 text-center">
-          <div>
-            <p className="text-3xl sm:text-4xl font-black text-slate-800 dark:text-slate-100">
-              {statsFailed ? '—' : `${stats.totalHours.toLocaleString()}+`}
-            </p>
-            <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-1">
-              Hours Logged
-            </p>
-          </div>
-          <div className="border-y sm:border-y-0 sm:border-x border-slate-100 dark:border-slate-700 py-6 sm:py-0">
-            <p className="text-3xl sm:text-4xl font-black text-emerald-600 dark:text-emerald-400">
-              {statsFailed ? '—' : `${stats.openGigs}+`}
-            </p>
-            <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-1">
-              Open Opportunities
-            </p>
-          </div>
-          <div>
-            <p className="text-3xl sm:text-4xl font-black text-slate-800 dark:text-slate-100">
-              {statsFailed ? '—' : `${stats.ngoCount}+`}
-            </p>
-            <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-1">
-              Verified Partners
-            </p>
-          </div>
+            <div>
+              <p className="text-3xl sm:text-4xl font-black text-slate-800 dark:text-slate-100">
+                {statsFailed ? '—' : `${stats.totalHours.toLocaleString()}+`}
+              </p>
+              <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-1">
+                Hours Logged
+              </p>
+            </div>
+            <div className="border-y sm:border-y-0 sm:border-x border-slate-100 dark:border-slate-700 py-6 sm:py-0">
+              <p className="text-3xl sm:text-4xl font-black text-emerald-600 dark:text-emerald-400">
+                {statsFailed ? '—' : `${stats.openGigs}+`}
+              </p>
+              <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-1">
+                Open Opportunities
+              </p>
+            </div>
+            <div>
+              <p className="text-3xl sm:text-4xl font-black text-slate-800 dark:text-slate-100">
+                {statsFailed ? '—' : `${stats.ngoCount}+`}
+              </p>
+              <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-1">
+                Verified Partners
+              </p>
+            </div>
           </section>
         )}
 

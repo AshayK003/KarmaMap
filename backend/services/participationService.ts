@@ -112,11 +112,7 @@ async function fetchGigTitleForParticipation(
 ): Promise<string> {
   const gigId = participation.gig_id;
   if (typeof gigId !== 'string') return 'Gig';
-  const { data: gig } = await supabaseAdmin
-    .from('gigs')
-    .select('title')
-    .eq('id', gigId)
-    .single();
+  const { data: gig } = await supabaseAdmin.from('gigs').select('title').eq('id', gigId).single();
   return gig?.title ?? 'Gig';
 }
 

@@ -39,8 +39,7 @@ describe('transitionGigStatus legal moves', () => {
     ['in_progress', 'cancelled'],
     ['cancelled', 'open'],
   ])('%s → %s succeeds', async (from, to) => {
-    mockSingle
-      .mockResolvedValueOnce({ data: { ngo_id: 'ngo-1', status: from }, error: null });
+    mockSingle.mockResolvedValueOnce({ data: { ngo_id: 'ngo-1', status: from }, error: null });
     mockUpdateSingle.mockResolvedValueOnce(UPDATED(to));
 
     const result = await transition('gig-1', 'ngo-1', to);
@@ -67,7 +66,10 @@ describe('transitionGigStatus illegal moves', () => {
 
 describe('transitionGigStatus auth and failures', () => {
   it('throws 403 when the gig belongs to a different ngo', async () => {
-    mockSingle.mockResolvedValueOnce({ data: { ngo_id: 'ngo-other', status: 'open' }, error: null });
+    mockSingle.mockResolvedValueOnce({
+      data: { ngo_id: 'ngo-other', status: 'open' },
+      error: null,
+    });
 
     await expect(transition('gig-1', 'ngo-1', 'in_progress')).rejects.toMatchObject({
       message: 'Not authorized',
@@ -105,7 +107,10 @@ describe('transitionGigStatus auth and failures', () => {
 
   it('throws 409 when a concurrent move already changed the state', async () => {
     mockSingle.mockResolvedValueOnce(OWNED);
-    mockUpdateSingle.mockResolvedValueOnce({ data: null, error: { message: '0 rows', code: 'PGRST116' } });
+    mockUpdateSingle.mockResolvedValueOnce({
+      data: null,
+      error: { message: '0 rows', code: 'PGRST116' },
+    });
 
     await expect(transition('gig-1', 'ngo-1', 'in_progress')).rejects.toMatchObject({
       message: 'Cannot move gig from open to in_progress',

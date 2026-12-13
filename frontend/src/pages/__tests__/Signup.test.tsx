@@ -44,7 +44,7 @@ beforeEach(() => {
 });
 
 describe('Signup role param', () => {
-  it("ignores ?role=admin and signs up as volunteer", async () => {
+  it('ignores ?role=admin and signs up as volunteer', async () => {
     mockGetSession.mockResolvedValue({ data: { session: { user: { id: 'u1' } } } });
     renderSignup('/signup?role=admin');
 

@@ -26,6 +26,7 @@ function chain(): any {
   c.single = vi.fn().mockResolvedValue({ data: null, error: null });
   c.maybeSingle = vi.fn().mockReturnValue(c);
   c.maybeSingle = vi.fn().mockResolvedValue({ data: null, error: null });
+  // biome-ignore lint/suspicious/noThenProperty: intentional thenable mimicking the Supabase query builder
   c.then = (resolve: (v: unknown) => void) =>
     resolve(c._resolveValue ?? { data: null, error: null });
   c.catch = () => c;
@@ -419,7 +420,10 @@ describe('getOrgAnalytics member scan', () => {
       } else if (callCount === 2) {
         c.setResolve({ data: members, error: null });
       } else if (callCount === 3) {
-        c.setResolve({ data: members.map((m) => ({ profile_id: m.profile_id, role: 'member' })), error: null });
+        c.setResolve({
+          data: members.map((m) => ({ profile_id: m.profile_id, role: 'member' })),
+          error: null,
+        });
       } else {
         c.setResolve({ data: [], error: null });
       }

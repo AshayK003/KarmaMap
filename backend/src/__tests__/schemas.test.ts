@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  createGigSchema,
-  featureGigSchema,
-} from '../../controllers/gigController.js';
+import { createGigSchema, featureGigSchema } from '../../controllers/gigController.js';
 import { completeGigSchema } from '../../controllers/participationController.js';
 
 describe('createGigSchema', () => {

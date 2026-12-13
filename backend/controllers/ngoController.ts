@@ -11,20 +11,16 @@ export const updateUpiSchema = z.object({
   upi_qr_url: z
     .string()
     .url()
-    .refine(
-      (url) => {
-        try {
-          const parsed = new URL(url);
-          return (
-            parsed.hostname.endsWith('.supabase.co') &&
-            parsed.pathname.includes('/ngo-qr-codes/')
-          );
-        } catch {
-          return false;
-        }
-      },
-      'QR code URL must be from the ngo-qr-codes storage bucket',
-    )
+    .refine((url) => {
+      try {
+        const parsed = new URL(url);
+        return (
+          parsed.hostname.endsWith('.supabase.co') && parsed.pathname.includes('/ngo-qr-codes/')
+        );
+      } catch {
+        return false;
+      }
+    }, 'QR code URL must be from the ngo-qr-codes storage bucket')
     .optional(),
 });
 

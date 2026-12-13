@@ -68,8 +68,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [user, fetchProfile]);
 
   useEffect(() => {
-    supabase
-      .auth.getSession()
+    supabase.auth
+      .getSession()
       .then(({ data }) => {
         setSession(data.session);
         setUser(data.session?.user ?? null);
@@ -91,7 +91,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
 
     return () => sub.subscription.unsubscribe();
-  }, []);
+  }, [fetchProfile]);
 
   const signUp = useCallback(
     async (
@@ -101,7 +101,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       role: UserRole,
       skills: string[] = [],
     ) => {
-      const { data, error } = await supabase.auth.signUp({
+      const { error } = await supabase.auth.signUp({
         email,
         password,
         options: {
@@ -109,13 +109,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         },
       });
 
-      if (!error && data.user) {
-        try {
-          await supabase.from('profiles').update({ role, name, skills }).eq('id', data.user.id);
-        } catch (profileErr) {
-          logger.error('Failed to update profile after signup:', profileErr);
-        }
-      }
+      // No follow-up profile write: the handle_new_user trigger creates the
+      // profile from signup metadata (name/role/skills). A client-side update
+      // of `role` would be rejected by the privileged-column guard anyway.
 
       return { error: error as Error | null };
     },

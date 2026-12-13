@@ -172,12 +172,10 @@ describe('completeParticipation', async () => {
       error: { message: 'This gig has not started yet', code: '23514' },
     });
 
-    await expect(completeParticipation('part-1', 'vol-1', { hours: 2.5 })).rejects.toMatchObject(
-      {
-        message: 'This gig has not started yet — ask the organizer to start it',
-        statusCode: 409,
-      },
-    );
+    await expect(completeParticipation('part-1', 'vol-1', { hours: 2.5 })).rejects.toMatchObject({
+      message: 'This gig has not started yet — ask the organizer to start it',
+      statusCode: 409,
+    });
   });
 
   it('passes photo URLs through to the RPC', async () => {

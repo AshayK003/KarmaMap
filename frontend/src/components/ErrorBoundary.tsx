@@ -33,6 +33,7 @@ export class ErrorBoundary extends Component<Props, State> {
         <div className="flex min-h-[50vh] flex-col items-center justify-center gap-4 px-4 text-center">
           <div className="rounded-full bg-red-50 dark:bg-red-900/30 p-4">
             <svg
+              aria-hidden="true"
               className="h-8 w-8 text-red-500"
               fill="none"
               stroke="currentColor"

@@ -10,6 +10,7 @@ export function WeatherIcon({ code }: { code: number }) {
   if (code === 0 || code === 1) {
     return (
       <svg
+        aria-hidden="true"
         className="h-8 w-8 text-amber-500 animate-spin"
         style={{ animationDuration: '10s' }}
         fill="none"
@@ -29,6 +30,7 @@ export function WeatherIcon({ code }: { code: number }) {
   if (code === 2) {
     return (
       <svg
+        aria-hidden="true"
         className="h-8 w-8 text-slate-400"
         fill="none"
         viewBox="0 0 24 24"
@@ -54,6 +56,7 @@ export function WeatherIcon({ code }: { code: number }) {
   if (code === 3 || code === 45 || code === 48) {
     return (
       <svg
+        aria-hidden="true"
         className="h-8 w-8 text-slate-400"
         fill="none"
         viewBox="0 0 24 24"
@@ -73,6 +76,7 @@ export function WeatherIcon({ code }: { code: number }) {
   if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(code)) {
     return (
       <svg
+        aria-hidden="true"
         className="h-8 w-8 text-blue-400"
         fill="none"
         viewBox="0 0 24 24"
@@ -93,6 +97,7 @@ export function WeatherIcon({ code }: { code: number }) {
   if ([71, 73, 75, 77, 85, 86].includes(code)) {
     return (
       <svg
+        aria-hidden="true"
         className="h-8 w-8 text-sky-300"
         fill="none"
         viewBox="0 0 24 24"
@@ -113,6 +118,7 @@ export function WeatherIcon({ code }: { code: number }) {
   if (code >= 95) {
     return (
       <svg
+        aria-hidden="true"
         className="h-8 w-8 fill-none text-violet-500"
         viewBox="0 0 24 24"
         stroke="currentColor"
@@ -136,6 +142,7 @@ export function WeatherIcon({ code }: { code: number }) {
   }
   return (
     <svg
+      aria-hidden="true"
       className="h-8 w-8 text-slate-400"
       fill="none"
       viewBox="0 0 24 24"

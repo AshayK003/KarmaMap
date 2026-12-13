@@ -105,7 +105,13 @@ export function OrganizationDashboard() {
           </p>
         </div>
         <Button onClick={exportCSV}>
-          <svg className="h-4 w-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg
+            aria-hidden="true"
+            className="h-4 w-4 mr-1.5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
             <path
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -277,9 +283,9 @@ export function OrganizationDashboard() {
                 </tr>
               </thead>
               <tbody>
-                {analytics.recent_activities.map((a, i) => (
+                {analytics.recent_activities.map((a) => (
                   <tr
-                    key={i}
+                    key={`${a.volunteer_name}|${a.gig_title}|${a.date}|${a.hours}`}
                     className="border-b border-slate-50 dark:border-slate-700/50 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
                   >
                     <td className="py-3 px-2 font-bold text-slate-700 dark:text-slate-200">

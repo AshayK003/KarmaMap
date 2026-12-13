@@ -8,12 +8,14 @@ import { supabase } from '../lib/supabase';
 import { logger } from '../utils/logger';
 
 interface LeaderboardEntry {
+  id: string;
   name: string;
   karma_points: number;
   streak: number;
 }
 
 const TIER_COLORS = ['#059669', '#10b981', '#34d399', '#6ee7b7', '#a7f3d0'];
+const SKELETON_KEYS = Array.from({ length: 8 }, (_, i) => `skeleton-${i}`);
 
 export function Leaderboard() {
   const [volunteers, setVolunteers] = useState<LeaderboardEntry[]>([]);
@@ -22,6 +24,7 @@ export function Leaderboard() {
   const [loadError, setLoadError] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: retryCount is an intentional re-run trigger
   useEffect(() => {
     const CACHE_KEY = 'karmamap-leaderboard';
     const cached = sessionStorage.getItem(CACHE_KEY);
@@ -42,7 +45,7 @@ export function Leaderboard() {
     Promise.resolve(
       supabase
         .from('profiles')
-        .select('name, karma_points, streak')
+        .select('id, name, karma_points, streak')
         .eq('role', 'volunteer')
         .not('karma_points', 'is', null)
         .order('karma_points', { ascending: false })
@@ -76,8 +79,8 @@ export function Leaderboard() {
 
       {loading ? (
         <div className="space-y-3">
-          {Array.from({ length: 8 }).map((_, i) => (
-            <Skeleton key={i} className="h-16 rounded-2xl" />
+          {SKELETON_KEYS.map((key) => (
+            <Skeleton key={key} className="h-16 rounded-2xl" />
           ))}
         </div>
       ) : loadError ? (
@@ -112,7 +115,7 @@ export function Leaderboard() {
               const isTop3 = i < 3;
               return (
                 <div
-                  key={v.name + i}
+                  key={v.id ?? v.name}
                   className={`flex items-center gap-4 rounded-2xl border p-4 shadow-xs dark:shadow-none dark:shadow-slate-900/50 transition-all hover:shadow-md ${
                     isTop3
                       ? 'bg-white dark:bg-slate-800 border-emerald-200 dark:border-slate-700'
@@ -180,8 +183,11 @@ export function Leaderboard() {
                     formatter={(value) => [`${value} Karma`, 'Points']}
                   />
                   <Bar dataKey="karma_points" radius={[0, 8, 8, 0]} barSize={20}>
-                    {chartData.map((_, i) => (
-                      <Cell key={i} fill={TIER_COLORS[Math.min(i, TIER_COLORS.length - 1)]} />
+                    {chartData.map((entry, i) => (
+                      <Cell
+                        key={entry.name}
+                        fill={TIER_COLORS[Math.min(i, TIER_COLORS.length - 1)]}
+                      />
                     ))}
                   </Bar>
                 </BarChart>

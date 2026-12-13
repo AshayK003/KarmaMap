@@ -112,6 +112,7 @@ export const GigCard = memo(function GigCard({
               >
                 {hasSkill && (
                   <svg
+                    aria-hidden="true"
                     className="h-2.5 w-2.5 mr-0.5 shrink-0"
                     fill="none"
                     stroke="currentColor"

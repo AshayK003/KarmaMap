@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
+import { logger } from '../utils/logger';
 import {
   AwardIcon,
   Building2Icon,
@@ -21,7 +22,6 @@ import {
   XIcon,
 } from './NavIcons';
 import { NotificationBell } from './NotificationBell';
-import { logger } from '../utils/logger';
 
 export function Navbar() {
   const { profile, signOut, user, loading } = useAuth();
@@ -61,7 +61,7 @@ export function Navbar() {
   useEffect(() => {
     if (!mobileOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeMobile();
+      if (e.key === 'Escape') setMobileOpen(false);
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
@@ -315,6 +315,7 @@ export function Navbar() {
                 </div>
                 <div className="pt-2 border-t border-slate-100 dark:border-slate-700">
                   <button
+                    type="button"
                     onClick={handleSignOut}
                     className="w-full px-3 py-3 text-sm font-bold text-red-600 rounded-xl hover:bg-red-50 dark:hover:bg-red-900/30 transition-colors text-left"
                   >
@@ -344,6 +345,7 @@ export function Navbar() {
                 </div>
                 <div className="pt-2 border-t border-slate-100 dark:border-slate-700">
                   <button
+                    type="button"
                     onClick={handleSignOut}
                     className="w-full px-3 py-3 text-sm font-bold text-red-600 rounded-xl hover:bg-red-50 dark:hover:bg-red-900/30 transition-colors text-left"
                   >

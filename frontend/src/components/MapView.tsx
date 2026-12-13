@@ -58,6 +58,12 @@ const youIcon = L.divIcon({
   popupAnchor: [0, -14],
 });
 
+const osrmProfile: Record<string, string> = {
+  foot: 'walking',
+  bicycle: 'cycling',
+  car: 'driving',
+};
+
 function RecenterMap({ lat, lng }: { lat: number; lng: number }) {
   const map = useMap();
   useEffect(() => {
@@ -115,16 +121,11 @@ export const MapView = memo(function MapView({
     Map<string, { coords: [number, number][]; distance: number; duration: number }>
   >(new Map());
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: lat/lng/gigs/refreshCounter are intentional reset triggers (values not read in body)
   useEffect(() => {
     setSelectedGig(null);
     setActiveRoute(null);
   }, [lat, lng, gigs, refreshCounter]);
-
-  const osrmProfile: Record<string, string> = {
-    foot: 'walking',
-    bicycle: 'cycling',
-    car: 'driving',
-  };
 
   useEffect(() => {
     if (!selectedGig) {
@@ -331,6 +332,7 @@ export const MapView = memo(function MapView({
                     <div className="flex items-center justify-between">
                       <span className="flex items-center gap-1">
                         <svg
+                          aria-hidden="true"
                           className="h-3 w-3"
                           fill="none"
                           stroke="currentColor"
@@ -358,6 +360,7 @@ export const MapView = memo(function MapView({
                     <div className="flex items-center justify-between">
                       <span className="flex items-center gap-1">
                         <svg
+                          aria-hidden="true"
                           className="h-3 w-3"
                           fill="none"
                           stroke="currentColor"
@@ -380,6 +383,7 @@ export const MapView = memo(function MapView({
                       <div className="flex items-center justify-between">
                         <span className="flex items-center gap-1">
                           <svg
+                            aria-hidden="true"
                             className="h-3 w-3"
                             fill="none"
                             stroke="currentColor"

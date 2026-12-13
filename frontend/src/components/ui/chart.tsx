@@ -67,11 +67,14 @@ export function ChartTooltipContent({
         <p className="text-xs font-bold text-gray-800 dark:text-slate-200 mb-1.5">{label}</p>
       )}
       <div className="space-y-1">
-        {payload.map((entry, i) => {
+        {payload.map((entry) => {
           const cfg = config[entry.name];
           const color = entry.color ?? entry.fill ?? cfg?.color ?? '#059669';
           return (
-            <div key={i} className="flex items-center justify-between gap-4 text-xs font-medium">
+            <div
+              key={entry.name}
+              className="flex items-center justify-between gap-4 text-xs font-medium"
+            >
               <div className="flex items-center gap-1.5">
                 {indicator === 'dot' ? (
                   <span className="h-2 w-2 rounded-full" style={{ backgroundColor: color }} />
@@ -103,12 +106,12 @@ export function ChartLegendContent({ payload }: ChartLegendContentProps) {
 
   return (
     <div className="flex flex-wrap items-center gap-4 pt-2">
-      {payload?.map((entry, i) => {
+      {payload?.map((entry) => {
         const cfg = config[entry.value];
         const color = entry.color ?? cfg?.color ?? '#059669';
         return (
           <div
-            key={i}
+            key={entry.value}
             className="flex items-center gap-1.5 text-xs font-medium text-gray-500 dark:text-slate-400"
           >
             <span className="h-2 w-2 rounded-full" style={{ backgroundColor: color }} />

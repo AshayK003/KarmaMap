@@ -87,6 +87,7 @@ export function NgoDashboard() {
   } | null>(null);
   const analyticsTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: gigs is an intentional trigger for the debounced analytics refetch
   useEffect(() => {
     if (analyticsTimer.current) clearTimeout(analyticsTimer.current);
     analyticsTimer.current = setTimeout(() => {
@@ -180,7 +181,13 @@ export function NgoDashboard() {
           title="Total volunteer hours"
           value={analytics?.total_hours ?? 0}
           icon={
-            <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg
+              aria-hidden="true"
+              className="h-5 w-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -196,7 +203,13 @@ export function NgoDashboard() {
           title="Completed gigs"
           value={analytics?.completed_gigs ?? 0}
           icon={
-            <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg
+              aria-hidden="true"
+              className="h-5 w-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -212,7 +225,13 @@ export function NgoDashboard() {
           title="Total gigs hosted"
           value={analytics?.total_gigs ?? gigs.length}
           icon={
-            <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg
+              aria-hidden="true"
+              className="h-5 w-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -292,9 +311,9 @@ export function NgoDashboard() {
           </div>
 
           <div className="space-y-3">
-            <label className="text-xs font-extrabold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+            <p className="text-xs font-extrabold uppercase tracking-widest text-slate-500 dark:text-slate-400">
               QR Code
-            </label>
+            </p>
             <div className="flex flex-wrap items-center gap-3">
               <input
                 ref={fileInputRef}
@@ -394,7 +413,13 @@ export function NgoDashboard() {
             {/* Search Input Field */}
             <div className="relative w-full sm:w-64">
               <span className="absolute inset-y-0 left-3 flex items-center text-slate-400 select-none">
-                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg
+                  aria-hidden="true"
+                  className="h-4 w-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -442,7 +467,13 @@ export function NgoDashboard() {
         {filteredGigs.length === 0 ? (
           <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-200 dark:border-slate-600 bg-white/40 dark:bg-slate-800/40 p-12 text-center">
             <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-50 dark:bg-slate-700 text-slate-400 mb-3">
-              <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg
+                aria-hidden="true"
+                className="h-6 w-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"

@@ -55,9 +55,7 @@ describe('GET /health', () => {
     (supabaseAdmin.from as ReturnType<typeof vi.fn>).mockImplementationOnce(
       () =>
         ({
-          select: vi
-            .fn()
-            .mockResolvedValue({ count: null, error: { message: 'db down' } }),
+          select: vi.fn().mockResolvedValue({ count: null, error: { message: 'db down' } }),
         }) as unknown as ReturnType<typeof supabaseAdmin.from>,
     );
 
@@ -410,6 +408,7 @@ describe('GET /api/organizations/analytics', () => {
         update: vi.fn(),
         order: vi.fn(),
       };
+      // biome-ignore lint/suspicious/noThenProperty: intentional thenable mimicking the Supabase query builder
       c.then = (resolve: (v: unknown) => void) => resolve(c._val ?? { data: null, error: null });
       c.catch = () => c;
       c.setVal = (v: unknown) => {

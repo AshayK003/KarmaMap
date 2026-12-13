@@ -23,7 +23,10 @@ export function Certificate({
   orgName,
   verifyUrl,
 }: CertificateProps) {
-  const certificateId = `KM-${String(participation.id ?? '').replace(/-/g, '').slice(0, 8).toUpperCase()}`;
+  const certificateId = `KM-${String(participation.id ?? '')
+    .replace(/-/g, '')
+    .slice(0, 8)
+    .toUpperCase()}`;
   const hours = Number(participation.hours ?? 0);
 
   return (

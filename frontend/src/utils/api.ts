@@ -32,8 +32,7 @@ export const FRIENDLY_NETWORK_ERROR = 'Network error — check your connection a
  * Remap them once, at the boundary — status-carrying HTTP errors pass through.
  */
 function toFriendlyError(err: unknown): Error {
-  if (typeof err === 'object' && err !== null && 'status' in err)
-    return err as unknown as Error;
+  if (typeof err === 'object' && err !== null && 'status' in err) return err as unknown as Error;
   const message = err instanceof Error ? err.message : String(err);
   if (
     message === 'Failed to fetch' ||

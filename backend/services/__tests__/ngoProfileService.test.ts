@@ -40,7 +40,12 @@ describe('updateUpiInfo', () => {
     const { updateUpiInfo } = await import('../ngoService.js');
     const c = makeChain();
     c.single.mockResolvedValue({
-      data: { id: 'ngo-1', name: 'Test NGO', upi_id: 'ngo@upi', upi_qr_url: 'https://example.com/qr.png' },
+      data: {
+        id: 'ngo-1',
+        name: 'Test NGO',
+        upi_id: 'ngo@upi',
+        upi_qr_url: 'https://example.com/qr.png',
+      },
       error: null,
     });
     mockFrom.mockReturnValue(c);
@@ -48,7 +53,10 @@ describe('updateUpiInfo', () => {
     const result = await updateUpiInfo('ngo-1', 'ngo@upi', 'https://example.com/qr.png');
 
     expect(mockFrom).toHaveBeenCalledWith('profiles');
-    expect(c.update).toHaveBeenCalledWith({ upi_id: 'ngo@upi', upi_qr_url: 'https://example.com/qr.png' });
+    expect(c.update).toHaveBeenCalledWith({
+      upi_id: 'ngo@upi',
+      upi_qr_url: 'https://example.com/qr.png',
+    });
     expect(result.upi_id).toBe('ngo@upi');
   });
 
@@ -56,12 +64,17 @@ describe('updateUpiInfo', () => {
     const { updateUpiInfo } = await import('../ngoService.js');
     const c = makeChain();
     c.single.mockResolvedValue({
-      data: { id: 'ngo-1', name: 'Test NGO', upi_id: null, upi_qr_url: 'https://example.com/qr.png' },
+      data: {
+        id: 'ngo-1',
+        name: 'Test NGO',
+        upi_id: null,
+        upi_qr_url: 'https://example.com/qr.png',
+      },
       error: null,
     });
     mockFrom.mockReturnValue(c);
 
-    const result = await updateUpiInfo('ngo-1', null, undefined);
+    await updateUpiInfo('ngo-1', null, undefined);
 
     expect(c.update).toHaveBeenCalledWith({ upi_id: null });
   });

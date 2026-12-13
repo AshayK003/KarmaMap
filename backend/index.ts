@@ -5,14 +5,14 @@ import compression from 'compression';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import express from 'express';
-import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
+import helmet from 'helmet';
 import gigRoutes from './routes/gigs.js';
 import ngoRoutes from './routes/ngo.js';
 import organizationRoutes from './routes/organizations.js';
 import participationRoutes from './routes/participations.js';
-import { logger } from './src/lib/logger.js';
 import { supabaseAdmin } from './services/supabase.js';
+import { logger } from './src/lib/logger.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: resolve(__dirname, '.env') });
@@ -98,7 +98,9 @@ export function createApp() {
         return;
       }
     } catch {
-      res.status(503).json({ status: 'degraded', service: 'karmamap-api', database: 'unreachable' });
+      res
+        .status(503)
+        .json({ status: 'degraded', service: 'karmamap-api', database: 'unreachable' });
       return;
     }
     res.json({ status: 'ok', service: 'karmamap-api' });

@@ -261,6 +261,7 @@ export function CreateGig() {
                   <div className="relative">
                     <span className="absolute inset-y-0 left-3 flex items-center text-slate-400 pointer-events-none">
                       <svg
+                        aria-hidden="true"
                         className="h-4 w-4"
                         fill="none"
                         stroke="currentColor"
@@ -319,6 +320,7 @@ export function CreateGig() {
                   <div className="relative">
                     <span className="absolute inset-y-0 left-3 flex items-center text-slate-400 pointer-events-none">
                       <svg
+                        aria-hidden="true"
                         className="h-4 w-4"
                         fill="none"
                         stroke="currentColor"
@@ -349,6 +351,7 @@ export function CreateGig() {
                   role="alert"
                 >
                   <svg
+                    aria-hidden="true"
                     className="h-4 w-4 inline mr-1.5 -mt-0.5 shrink-0"
                     fill="none"
                     stroke="currentColor"

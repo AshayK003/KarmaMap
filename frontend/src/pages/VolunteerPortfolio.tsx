@@ -1,4 +1,5 @@
 const confetti = () => import('canvas-confetti').then((m) => m.default);
+
 import {
   Award,
   Building2,
@@ -205,21 +206,25 @@ export function VolunteerPortfolio() {
 
     try {
       // Cannon from left
-      void confetti().then((f) => f({
-        particleCount: 50,
-        angle: 60,
-        spread: 60,
-        origin: { x: 0, y: 0.8 },
-        colors: ['#10b981', '#059669', '#34d399', '#6366f1', '#a855f7'],
-      }))
+      void confetti().then((f) =>
+        f({
+          particleCount: 50,
+          angle: 60,
+          spread: 60,
+          origin: { x: 0, y: 0.8 },
+          colors: ['#10b981', '#059669', '#34d399', '#6366f1', '#a855f7'],
+        }),
+      );
       // Cannon from right
-      void confetti().then((f) => f({
-        particleCount: 50,
-        angle: 120,
-        spread: 60,
-        origin: { x: 1, y: 0.8 },
-        colors: ['#10b981', '#059669', '#34d399', '#6366f1', '#a855f7'],
-      }))
+      void confetti().then((f) =>
+        f({
+          particleCount: 50,
+          angle: 120,
+          spread: 60,
+          origin: { x: 1, y: 0.8 },
+          colors: ['#10b981', '#059669', '#34d399', '#6366f1', '#a855f7'],
+        }),
+      );
     } catch (e) {
       logger.error('Failed to launch confetti:', e);
     }
@@ -294,6 +299,7 @@ export function VolunteerPortfolio() {
                 {typeof navigator.share === 'function' && (
                   <Button onClick={handleNativeShare}>
                     <svg
+                      aria-hidden="true"
                       className="h-3.5 w-3.5"
                       fill="none"
                       stroke="currentColor"
@@ -450,7 +456,7 @@ export function VolunteerPortfolio() {
                   <div className="flex flex-wrap gap-1.5">
                     {workingSkills.map((s, i) => (
                       <span
-                        key={i}
+                        key={s}
                         className="inline-flex items-center gap-1 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-slate-700 px-3 py-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400 group"
                       >
                         <Leaf className="h-3 w-3 inline" /> {s}
@@ -460,6 +466,7 @@ export function VolunteerPortfolio() {
                           className="ml-0.5 rounded-full p-0.5 text-emerald-400 hover:bg-emerald-200 dark:hover:bg-emerald-700 hover:text-emerald-700 dark:hover:text-emerald-200 transition-colors cursor-pointer"
                         >
                           <svg
+                            aria-hidden="true"
                             className="h-3 w-3"
                             fill="none"
                             stroke="currentColor"
@@ -602,7 +609,9 @@ export function VolunteerPortfolio() {
                 <Leaf className="h-5 w-5 text-emerald-500 animate-bounce" />
               </div>
               <p className="mt-2 text-3xl font-black text-emerald-700 dark:text-emerald-400">
-                {distanceKm >= 1 ? `${distanceKm.toFixed(1)} km` : `${Math.round(distanceKm * 1000)} m`}
+                {distanceKm >= 1
+                  ? `${distanceKm.toFixed(1)} km`
+                  : `${Math.round(distanceKm * 1000)} m`}
               </p>
               <p className="mt-4 text-[10px] font-bold text-slate-400 leading-normal">
                 Total travel across {measuredGigs} location-tracked gig
@@ -748,6 +757,7 @@ export function VolunteerPortfolio() {
           <div className="relative w-full max-w-lg rounded-3xl bg-white dark:bg-slate-800 p-6 shadow-2xl dark:shadow-none dark:shadow-slate-900/50 animate-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto">
             {/* Close button */}
             <button
+              type="button"
               onClick={() => setSelectedCert(null)}
               aria-label="Close certificate"
               className="no-print absolute top-4 right-4 rounded-full p-2 text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-slate-600 dark:hover:text-slate-300 transition-all cursor-pointer"
@@ -778,20 +788,24 @@ export function VolunteerPortfolio() {
 
             <div className="no-print mt-6 flex justify-center gap-3">
               <button
+                type="button"
                 onClick={() => {
                   window.print();
-                  void confetti().then((f) => f({
-                    particleCount: 80,
-                    spread: 60,
-                    origin: { y: 0.7 },
-                    colors: ['#10b981', '#059669', '#34d399', '#6366f1', '#a855f7'],
-                  }))
+                  void confetti().then((f) =>
+                    f({
+                      particleCount: 80,
+                      spread: 60,
+                      origin: { y: 0.7 },
+                      colors: ['#10b981', '#059669', '#34d399', '#6366f1', '#a855f7'],
+                    }),
+                  );
                 }}
                 className="inline-flex items-center gap-1.5 rounded-xl bg-slate-800 dark:bg-slate-900 hover:bg-slate-900 dark:hover:bg-slate-950 px-5 py-2.5 text-xs font-black text-white shadow-md dark:shadow-none dark:shadow-slate-900/50 shadow-slate-800/10 transition-all cursor-pointer active:scale-95"
               >
                 <Printer className="h-4 w-4 inline" /> Print Certificate
               </button>
               <button
+                type="button"
                 onClick={() => setSelectedCert(null)}
                 className="rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-700 hover:bg-slate-50 dark:hover:bg-slate-600 px-5 py-2.5 text-xs font-black text-slate-700 dark:text-slate-200 transition-all cursor-pointer active:scale-95"
               >

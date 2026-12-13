@@ -85,7 +85,9 @@ export function PhotoUpload({ label, onUploadComplete }: PhotoUploadProps) {
 
   return (
     <div className="flex flex-col gap-2">
-      <label className="text-sm font-medium text-gray-700 dark:text-slate-200">{label}</label>
+      <label htmlFor={inputId} className="text-sm font-medium text-gray-700 dark:text-slate-200">
+        {label}
+      </label>
       <button
         type="button"
         aria-label={label ? `Upload ${label.toLowerCase()}` : 'Upload photo'}
@@ -148,7 +150,6 @@ export function PhotoUpload({ label, onUploadComplete }: PhotoUploadProps) {
         capture="environment"
         className="hidden"
         onChange={handleChange}
-        aria-hidden="true"
       />
     </div>
   );

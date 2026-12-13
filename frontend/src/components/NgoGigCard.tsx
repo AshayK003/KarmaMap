@@ -53,6 +53,7 @@ function LocationDisplay({ gig }: { gig: Gig }) {
       title={`${parsed.lat.toFixed(6)}, ${parsed.lng.toFixed(6)}`}
     >
       <svg
+        aria-hidden="true"
         className="h-4 w-4 shrink-0 text-slate-400"
         fill="none"
         stroke="currentColor"
@@ -144,6 +145,7 @@ export const NgoGigCard = memo(function NgoGigCard({ gig, onUpdated }: NgoGigCar
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-400 dark:text-slate-400 font-semibold pt-1">
             <span className="flex items-center gap-1 select-none">
               <svg
+                aria-hidden="true"
                 className="h-4 w-4 text-slate-400"
                 fill="none"
                 stroke="currentColor"
@@ -160,6 +162,7 @@ export const NgoGigCard = memo(function NgoGigCard({ gig, onUpdated }: NgoGigCar
             </span>
             <span className="flex items-center gap-1 select-none">
               <svg
+                aria-hidden="true"
                 className="h-4 w-4 text-slate-400"
                 fill="none"
                 stroke="currentColor"
@@ -208,6 +211,7 @@ export const NgoGigCard = memo(function NgoGigCard({ gig, onUpdated }: NgoGigCar
           role="alert"
         >
           <svg
+            aria-hidden="true"
             className="h-4 w-4 shrink-0 text-rose-500"
             fill="none"
             stroke="currentColor"
@@ -236,6 +240,7 @@ export const NgoGigCard = memo(function NgoGigCard({ gig, onUpdated }: NgoGigCar
               >
                 {busy && (
                   <svg
+                    aria-hidden="true"
                     className="animate-spin -ml-1 mr-1.5 h-3 w-3 text-white inline"
                     xmlns="http://www.w3.org/2000/svg"
                     fill="none"
@@ -268,6 +273,7 @@ export const NgoGigCard = memo(function NgoGigCard({ gig, onUpdated }: NgoGigCar
               >
                 {busy && (
                   <svg
+                    aria-hidden="true"
                     className="animate-spin -ml-1 mr-1.5 h-3 w-3 text-white inline"
                     xmlns="http://www.w3.org/2000/svg"
                     fill="none"

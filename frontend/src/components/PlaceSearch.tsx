@@ -88,15 +88,11 @@ export function PlaceSearch({
       {loading && <p className="mt-1 text-xs text-gray-400 dark:text-slate-500">Searching…</p>}
       {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
       {open && results.length > 0 && (
-        <ul
-          className="absolute z-50 mt-1 max-h-56 w-full overflow-auto rounded-lg border border-gray-200 bg-white py-1 shadow-lg dark:border-slate-700 dark:bg-slate-800 dark:shadow-none dark:shadow-slate-900/50"
-          role="listbox"
-        >
+        <ul className="absolute z-50 mt-1 max-h-56 w-full overflow-auto rounded-lg border border-gray-200 bg-white py-1 shadow-lg dark:border-slate-700 dark:bg-slate-800 dark:shadow-none dark:shadow-slate-900/50">
           {results.map((place) => (
             <li key={`${place.lat}-${place.lng}-${place.label}`}>
               <button
                 type="button"
-                role="option"
                 onClick={() => handleSelect(place)}
                 className="w-full px-3 py-3 text-left text-sm text-gray-800 hover:bg-emerald-50 border-b border-slate-50 last:border-0 dark:text-slate-100 dark:hover:bg-emerald-900/30 dark:border-slate-700"
               >

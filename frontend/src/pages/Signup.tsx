@@ -105,9 +105,9 @@ export function Signup() {
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
           {/* Beautiful Segmented Role Toggles */}
           <div className="space-y-1.5">
-            <label className="text-xs font-bold text-gray-500 dark:text-slate-300 uppercase tracking-wider block">
+            <p className="text-xs font-bold text-gray-500 dark:text-slate-300 uppercase tracking-wider block">
               I am joining as a
-            </label>
+            </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <button
                 type="button"
@@ -155,7 +155,13 @@ export function Signup() {
                 className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 select-none pointer-events-none"
                 aria-hidden="true"
               >
-                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg
+                  aria-hidden="true"
+                  className="h-4 w-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -179,6 +185,7 @@ export function Signup() {
                 role="alert"
               >
                 <svg
+                  aria-hidden="true"
                   className="h-3.5 w-3.5 shrink-0"
                   fill="none"
                   stroke="currentColor"
@@ -209,7 +216,13 @@ export function Signup() {
                 className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 select-none pointer-events-none"
                 aria-hidden="true"
               >
-                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg
+                  aria-hidden="true"
+                  className="h-4 w-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -234,6 +247,7 @@ export function Signup() {
                 role="alert"
               >
                 <svg
+                  aria-hidden="true"
                   className="h-3.5 w-3.5 shrink-0"
                   fill="none"
                   stroke="currentColor"
@@ -264,7 +278,13 @@ export function Signup() {
                 className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 select-none pointer-events-none"
                 aria-hidden="true"
               >
-                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg
+                  aria-hidden="true"
+                  className="h-4 w-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -288,7 +308,13 @@ export function Signup() {
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
                 {showPassword ? (
-                  <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg
+                    aria-hidden="true"
+                    className="h-4 w-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
                     <path
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -297,7 +323,13 @@ export function Signup() {
                     />
                   </svg>
                 ) : (
-                  <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg
+                    aria-hidden="true"
+                    className="h-4 w-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
                     <path
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -320,6 +352,7 @@ export function Signup() {
                 role="alert"
               >
                 <svg
+                  aria-hidden="true"
                   className="h-3.5 w-3.5 shrink-0"
                   fill="none"
                   stroke="currentColor"
@@ -351,7 +384,13 @@ export function Signup() {
                   className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 select-none pointer-events-none"
                   aria-hidden="true"
                 >
-                  <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg
+                    aria-hidden="true"
+                    className="h-4 w-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
                     <path
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -376,6 +415,7 @@ export function Signup() {
               role="alert"
             >
               <svg
+                aria-hidden="true"
                 className="h-4 w-4 shrink-0"
                 fill="none"
                 stroke="currentColor"

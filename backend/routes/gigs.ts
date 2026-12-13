@@ -6,8 +6,8 @@ import {
   featureGig,
   featureGigSchema,
   getNgoAnalytics,
-  transitionGigStatus,
   gigStatusSchema,
+  transitionGigStatus,
   triggerMatching,
 } from '../controllers/gigController.js';
 import { requireRole, verifyJwt } from '../middleware/auth.js';
