@@ -451,7 +451,7 @@ export const MapView = memo(function MapView({
                         Calculating route…
                       </div>
                     ) : (
-                      <div className="text-[10px] text-slate-400">Click marker for route</div>
+                      <div className="text-[10px] text-slate-500">Click marker for route</div>
                     )}
                   </div>
 

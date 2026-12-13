@@ -145,7 +145,7 @@ export function GigDetail() {
           <h2 className="text-lg font-semibold text-slate-700 dark:text-slate-200">
             Gig Not Found
           </h2>
-          <p className="text-xs font-semibold text-slate-400">
+          <p className="text-xs font-semibold text-slate-500">
             This opportunity may have been removed or the link is incorrect.
           </p>
         </div>
@@ -161,7 +161,7 @@ export function GigDetail() {
           <h2 className="text-lg font-semibold text-slate-700 dark:text-slate-200">
             Failed to load gig
           </h2>
-          <p className="text-xs font-semibold text-slate-400">{gigError}</p>
+          <p className="text-xs font-semibold text-slate-500">{gigError}</p>
         </div>
       </div>
     );
@@ -172,7 +172,7 @@ export function GigDetail() {
       <div className="flex min-h-[50vh] items-center justify-center">
         <div className="flex flex-col items-center gap-3">
           <div className="h-8 w-8 animate-spin rounded-full border-4 border-emerald-600 border-t-transparent" />
-          <p className="text-xs font-bold text-slate-400">Loading gig details…</p>
+          <p className="text-xs font-bold text-slate-500">Loading gig details…</p>
         </div>
       </div>
     );
@@ -191,7 +191,7 @@ export function GigDetail() {
       <button
         type="button"
         onClick={() => navigate(-1)}
-        className="mb-5 inline-flex items-center gap-1 text-xs font-semibold text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors cursor-pointer"
+        className="mb-5 inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors cursor-pointer"
       >
         <svg
           aria-hidden="true"
@@ -223,7 +223,7 @@ export function GigDetail() {
 
       {/* Skills requirements */}
       <div className="mt-5">
-        <span className="text-[10px] font-semibold text-gray-400 dark:text-slate-400 block mb-2">
+        <span className="text-[10px] font-semibold text-gray-500 dark:text-slate-400 block mb-2">
           Required Skills
         </span>
         <div className="flex flex-wrap gap-2">
@@ -263,14 +263,14 @@ export function GigDetail() {
         {/* Left Column: Spots & Matching */}
         <Card className="p-5 flex flex-col justify-between">
           <div className="space-y-2">
-            <span className="text-[10px] font-semibold text-slate-400 block">
+            <span className="text-[10px] font-semibold text-slate-500 block">
               Registration Stats
             </span>
             <div className="flex items-baseline gap-1.5">
               <span className="text-3xl font-semibold text-slate-800 dark:text-slate-100">
                 {volunteerCount || gig.volunteers_joined}
               </span>
-              <span className="text-sm font-bold text-slate-400">
+              <span className="text-sm font-bold text-slate-500">
                 / {gig.volunteers_needed} spots joined
               </span>
             </div>
@@ -301,7 +301,7 @@ export function GigDetail() {
         {/* Right Column: Date & Live Weather */}
         <Card className="p-5 bg-gradient-to-b from-white to-emerald-50/20 dark:from-slate-800 dark:to-emerald-900/20 flex flex-col justify-between">
           <div className="space-y-1">
-            <span className="text-[10px] font-semibold text-slate-400 block">Date & Planning</span>
+            <span className="text-[10px] font-semibold text-slate-500 block">Date & Planning</span>
             <p className="text-sm font-semibold text-slate-800 dark:text-slate-100 leading-snug">
               {formatDate(gig.gig_date, {
                 weekday: 'long',
@@ -383,7 +383,7 @@ export function GigDetail() {
                     <WeatherIcon code={weather.weathercode} />
                   </div>
                   <div>
-                    <span className="text-[9px] font-semibold text-slate-400 block leading-none">
+                    <span className="text-[9px] font-semibold text-slate-500 block leading-none">
                       {weather.isGigDay ? 'Gig Day Weather' : "Today's Weather"}
                     </span>
                     <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
@@ -395,13 +395,13 @@ export function GigDetail() {
                   <span className="text-xs font-semibold text-slate-800 dark:text-slate-100 block">
                     {Math.round(weather.tempMax)}°C
                   </span>
-                  <span className="text-[10px] font-bold text-slate-400 block leading-tight">
+                  <span className="text-[10px] font-bold text-slate-500 block leading-tight">
                     Low {Math.round(weather.tempMin)}°C
                   </span>
                 </div>
               </div>
             ) : (
-              <span className="text-xs font-semibold text-slate-400">
+              <span className="text-xs font-semibold text-slate-500">
                 Weather forecast details unavailable
               </span>
             )}

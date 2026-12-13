@@ -146,7 +146,7 @@ export function NgoDashboard() {
               <h1 className="text-2xl font-semibold tracking-tight text-slate-800 dark:text-slate-100">
                 NGO dashboard
               </h1>
-              <p className="text-xs font-bold text-slate-400">
+              <p className="text-xs font-bold text-slate-500">
                 Coordinate gigs, track impact, and manage your volunteer community.
               </p>
             </div>
@@ -261,7 +261,7 @@ export function NgoDashboard() {
           <h2 className="text-base font-semibold tracking-tight text-slate-800 dark:text-slate-100">
             Donation Settings
           </h2>
-          <p className="text-xs font-semibold text-slate-400 mt-1">
+          <p className="text-xs font-semibold text-slate-500 mt-1">
             Set up UPI ID so supporters can donate directly to your NGO. The platform never
             processes or holds money.
           </p>
@@ -297,7 +297,7 @@ export function NgoDashboard() {
             </div>
             {profile?.upi_id && (
               <div className="flex items-center gap-2 text-xs font-semibold">
-                <span className="text-slate-400">Current:</span>
+                <span className="text-slate-500">Current:</span>
                 <code className="text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/20 px-2 py-0.5 rounded-md">
                   {profile.upi_id}
                 </code>
@@ -363,7 +363,7 @@ export function NgoDashboard() {
               />
             )}
             {!profile?.upi_qr_url && (
-              <p className="text-[11px] font-medium text-slate-400">No QR code uploaded yet.</p>
+              <p className="text-[11px] font-medium text-slate-500">No QR code uploaded yet.</p>
             )}
           </div>
         </div>
@@ -402,7 +402,7 @@ export function NgoDashboard() {
             <h2 className="text-lg font-semibold tracking-tight text-slate-800 dark:text-slate-100">
               Manage Opportunities
             </h2>
-            <p className="text-xs font-semibold text-slate-400">
+            <p className="text-xs font-semibold text-slate-500">
               Search, monitor, and transition status checkpoints.
             </p>
           </div>
@@ -410,7 +410,7 @@ export function NgoDashboard() {
           <div className="flex flex-wrap items-center gap-3">
             {/* Search Input Field */}
             <div className="relative w-full sm:w-64">
-              <span className="absolute inset-y-0 left-3 flex items-center text-slate-400 select-none">
+              <span className="absolute inset-y-0 left-3 flex items-center text-slate-500 select-none">
                 <svg
                   aria-hidden="true"
                   className="h-4 w-4"
@@ -441,7 +441,7 @@ export function NgoDashboard() {
                     setSearchQuery('');
                     setDebouncedQuery('');
                   }}
-                  className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600 dark:text-slate-400 dark:hover:text-slate-300 font-semibold text-xs cursor-pointer"
+                  className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-500 hover:text-gray-600 dark:text-slate-400 dark:hover:text-slate-300 font-semibold text-xs cursor-pointer"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
@@ -464,7 +464,7 @@ export function NgoDashboard() {
         {/* 5. Gigs List Display */}
         {filteredGigs.length === 0 ? (
           <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-200 dark:border-slate-600 bg-white/40 dark:bg-slate-800/40 p-12 text-center">
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-50 dark:bg-slate-700 text-slate-400 mb-3">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-50 dark:bg-slate-700 text-slate-500 mb-3">
               <svg
                 aria-hidden="true"
                 className="h-6 w-6"
@@ -483,7 +483,7 @@ export function NgoDashboard() {
             <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-200">
               No gigs matched
             </h3>
-            <p className="text-xs text-slate-400 mt-1 max-w-xs leading-relaxed font-semibold">
+            <p className="text-xs text-slate-500 mt-1 max-w-xs leading-relaxed font-semibold">
               {debouncedQuery || filter !== 'all'
                 ? "We couldn't find any opportunities matching your active query or category filter. Try clearing your filters!"
                 : "You haven't posted any gigs yet. Tap 'Create a Gig' at the top to publish your first opportunity!"}

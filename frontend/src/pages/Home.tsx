@@ -93,7 +93,7 @@ export function Home() {
               </Link>
               <Link
                 to="/signup?role=ngo"
-                className="text-xs font-bold text-slate-400 hover:text-emerald-600 dark:text-slate-500 dark:hover:text-emerald-400 transition-colors"
+                className="text-xs font-bold text-slate-500 hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400 transition-colors"
               >
                 Are you an NGO? List your organization
               </Link>
@@ -104,24 +104,24 @@ export function Home() {
         {/* ─── Stats Grid Section ─── */}
         {/* Hidden on all-zero data: zeros signal emptiness and hurt trust. */}
         {(statsFailed || stats.totalHours + stats.openGigs + stats.ngoCount > 0) && (
-          <section className="mt-20 border-y border-slate-100 dark:border-slate-700 py-10 bg-white/40 dark:bg-slate-800/40 backdrop-blur-xs rounded-3xl px-6 grid gap-8 sm:grid-cols-3 text-center">
+          <section className="mt-20 border-y border-slate-100 dark:border-slate-700 py-10 bg-white dark:bg-slate-800 rounded-2xl px-6 grid gap-8 sm:grid-cols-3 text-center">
             <div>
               <p className="text-3xl sm:text-4xl font-semibold tabular-nums text-slate-800 dark:text-slate-100">
                 {statsFailed ? '—' : `${stats.totalHours.toLocaleString()}+`}
               </p>
-              <p className="text-xs font-bold text-slate-400 mt-1">Hours Logged</p>
+              <p className="text-xs font-bold text-slate-500 mt-1">Hours Logged</p>
             </div>
             <div className="border-y sm:border-y-0 sm:border-x border-slate-100 dark:border-slate-700 py-6 sm:py-0">
               <p className="text-3xl sm:text-4xl font-semibold tabular-nums text-emerald-600 dark:text-emerald-400">
                 {statsFailed ? '—' : `${stats.openGigs}+`}
               </p>
-              <p className="text-xs font-bold text-slate-400 mt-1">Open Opportunities</p>
+              <p className="text-xs font-bold text-slate-500 mt-1">Open Opportunities</p>
             </div>
             <div>
               <p className="text-3xl sm:text-4xl font-semibold tabular-nums text-slate-800 dark:text-slate-100">
                 {statsFailed ? '—' : `${stats.ngoCount}+`}
               </p>
-              <p className="text-xs font-bold text-slate-400 mt-1">Verified Partners</p>
+              <p className="text-xs font-bold text-slate-500 mt-1">Verified Partners</p>
             </div>
           </section>
         )}

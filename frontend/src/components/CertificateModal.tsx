@@ -75,7 +75,7 @@ export function CertificateModal({
           type="button"
           onClick={onClose}
           aria-label="Close certificate"
-          className="no-print absolute top-4 right-4 rounded-full p-2 text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-slate-600 dark:hover:text-slate-300 transition-[color,background-color,border-color,opacity,transform] cursor-pointer"
+          className="no-print absolute top-4 right-4 rounded-full p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-slate-600 dark:hover:text-slate-300 transition-[color,background-color,border-color,opacity,transform] cursor-pointer"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>

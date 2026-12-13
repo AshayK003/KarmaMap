@@ -100,7 +100,7 @@ export function OrganizationDashboard() {
             <Building2Icon className="h-7 w-7 text-emerald-600" />
             {orgName ? `${orgName} Impact Dashboard` : 'Organization Dashboard'}
           </h1>
-          <p className="text-sm font-semibold text-slate-400 mt-1">
+          <p className="text-sm font-semibold text-slate-500 mt-1">
             Track your team's verified volunteer impact, hours, and ESG metrics.
           </p>
         </div>
@@ -159,11 +159,11 @@ export function OrganizationDashboard() {
           <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">
             Hours by Department
           </h2>
-          <p className="text-xs font-semibold text-slate-400 mb-4">
+          <p className="text-xs font-semibold text-slate-500 mb-4">
             Breakdown of volunteer hours across departments
           </p>
           {analytics.hours_by_department.length === 0 ? (
-            <div className="flex items-center justify-center h-48 text-sm text-slate-400">
+            <div className="flex items-center justify-center h-48 text-sm text-slate-500">
               No data yet
             </div>
           ) : (
@@ -200,9 +200,9 @@ export function OrganizationDashboard() {
           <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">
             Hours Over Time
           </h2>
-          <p className="text-xs font-semibold text-slate-400 mb-4">Monthly volunteer hours trend</p>
+          <p className="text-xs font-semibold text-slate-500 mb-4">Monthly volunteer hours trend</p>
           {analytics.hours_by_month.length === 0 ? (
-            <div className="flex items-center justify-center h-48 text-sm text-slate-400">
+            <div className="flex items-center justify-center h-48 text-sm text-slate-500">
               No data yet
             </div>
           ) : (
@@ -253,12 +253,12 @@ export function OrganizationDashboard() {
         <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-1">
           Recent Activities
         </h2>
-        <p className="text-xs font-semibold text-slate-400 mb-4">
+        <p className="text-xs font-semibold text-slate-500 mb-4">
           Latest verified volunteer activities from your team
         </p>
         {analytics.recent_activities.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-12 text-center">
-            <p className="text-sm font-medium text-slate-400">No completed activities yet</p>
+            <p className="text-sm font-medium text-slate-500">No completed activities yet</p>
             <p className="text-xs text-slate-300 dark:text-slate-600 mt-1">
               Activities will appear once team members complete verified gigs.
             </p>
@@ -268,14 +268,14 @@ export function OrganizationDashboard() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-slate-100 dark:border-slate-700">
-                  <th className="text-left py-3 px-2 text-xs font-semibold text-slate-400">
+                  <th className="text-left py-3 px-2 text-xs font-semibold text-slate-500">
                     Volunteer
                   </th>
-                  <th className="text-left py-3 px-2 text-xs font-semibold text-slate-400">Gig</th>
-                  <th className="text-right py-3 px-2 text-xs font-semibold text-slate-400">
+                  <th className="text-left py-3 px-2 text-xs font-semibold text-slate-500">Gig</th>
+                  <th className="text-right py-3 px-2 text-xs font-semibold text-slate-500">
                     Hours
                   </th>
-                  <th className="text-right py-3 px-2 text-xs font-semibold text-slate-400">
+                  <th className="text-right py-3 px-2 text-xs font-semibold text-slate-500">
                     Date
                   </th>
                 </tr>
@@ -291,7 +291,7 @@ export function OrganizationDashboard() {
                     </td>
                     <td className="py-3 px-2 text-slate-500 dark:text-slate-400">{a.gig_title}</td>
                     <td className="py-3 px-2 text-right font-bold text-emerald-600">{a.hours}h</td>
-                    <td className="py-3 px-2 text-right text-slate-400 text-xs">
+                    <td className="py-3 px-2 text-right text-slate-500 text-xs">
                       {a.date?.slice(0, 10)}
                     </td>
                   </tr>

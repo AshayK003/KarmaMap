@@ -39,7 +39,7 @@ export function Navbar() {
       aria-label="Toggle theme"
     >
       {theme === 'dark' ? (
-        <SunIcon className="h-4 w-4 text-slate-400 hover:text-amber-400 transition-colors" />
+        <SunIcon className="h-4 w-4 text-slate-500 hover:text-amber-400 transition-colors" />
       ) : (
         <MoonIcon className="h-4 w-4 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-colors" />
       )}
@@ -130,7 +130,7 @@ export function Navbar() {
                       aria-label="Toggle theme"
                     >
                       {theme === 'dark' ? (
-                        <SunIcon className="h-4 w-4 text-slate-400 hover:text-amber-400 transition-colors" />
+                        <SunIcon className="h-4 w-4 text-slate-500 hover:text-amber-400 transition-colors" />
                       ) : (
                         <MoonIcon className="h-4 w-4 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-colors" />
                       )}
@@ -161,7 +161,7 @@ export function Navbar() {
                       aria-label="Toggle theme"
                     >
                       {theme === 'dark' ? (
-                        <SunIcon className="h-4 w-4 text-slate-400 hover:text-amber-400 transition-colors" />
+                        <SunIcon className="h-4 w-4 text-slate-500 hover:text-amber-400 transition-colors" />
                       ) : (
                         <MoonIcon className="h-4 w-4 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-colors" />
                       )}
@@ -302,7 +302,7 @@ export function Navbar() {
                     aria-label="Toggle theme"
                   >
                     {theme === 'dark' ? (
-                      <SunIcon className="h-5 w-5 text-slate-400 dark:text-slate-300" />
+                      <SunIcon className="h-5 w-5 text-slate-500 dark:text-slate-300" />
                     ) : (
                       <MoonIcon className="h-5 w-5 text-slate-500 dark:text-slate-400" />
                     )}
@@ -321,7 +321,7 @@ export function Navbar() {
               </>
             ) : user ? (
               <>
-                <div className="px-3 py-2 text-xs font-bold text-slate-400 dark:text-slate-500">
+                <div className="px-3 py-2 text-xs font-bold text-slate-500 dark:text-slate-400">
                   {loading ? 'Loading your menu…' : 'Profile unavailable — check your connection'}
                 </div>
                 <div className="flex items-center gap-2 px-3 py-2">
@@ -332,7 +332,7 @@ export function Navbar() {
                     aria-label="Toggle theme"
                   >
                     {theme === 'dark' ? (
-                      <SunIcon className="h-5 w-5 text-slate-400 dark:text-slate-300" />
+                      <SunIcon className="h-5 w-5 text-slate-500 dark:text-slate-300" />
                     ) : (
                       <MoonIcon className="h-5 w-5 text-slate-500 dark:text-slate-400" />
                     )}

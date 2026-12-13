@@ -110,7 +110,7 @@ export function PhotoUpload({ label, onUploadComplete }: PhotoUploadProps) {
             onError={() => logger.error('Photo display failed:', displaySrc)}
           />
         ) : (
-          <Camera className="h-8 w-8 text-slate-400" />
+          <Camera className="h-8 w-8 text-slate-500" />
         )}
       </button>
 

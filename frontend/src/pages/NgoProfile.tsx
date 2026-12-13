@@ -43,7 +43,7 @@ export function NgoProfile() {
       <div className="flex min-h-[calc(100vh-64px)] items-center justify-center">
         <div className="flex flex-col items-center gap-3">
           <div className="h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-emerald-600" />
-          <p className="text-xs font-bold text-slate-400">Loading NGO profile...</p>
+          <p className="text-xs font-bold text-slate-500">Loading NGO profile...</p>
         </div>
       </div>
     );
@@ -54,7 +54,7 @@ export function NgoProfile() {
       <div className="flex min-h-[calc(100vh-64px)] items-center justify-center px-4">
         <div className="text-center space-y-4">
           <h2 className="text-lg font-semibold text-slate-700">NGO Not Found</h2>
-          <p className="text-xs font-semibold text-slate-400">
+          <p className="text-xs font-semibold text-slate-500">
             This NGO profile doesn't exist or may have been removed.
           </p>
           <Link to="/" className={buttonVariants({ variant: 'outline', size: 'sm' })}>
@@ -94,7 +94,7 @@ export function NgoProfile() {
                 {profile.bio}
               </p>
             )}
-            <p className="text-xs font-semibold text-slate-400">
+            <p className="text-xs font-semibold text-slate-500">
               Member since {formatDate(profile.created_at, { month: 'long', year: 'numeric' })}
             </p>
           </div>

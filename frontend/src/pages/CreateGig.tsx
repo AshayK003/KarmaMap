@@ -98,7 +98,7 @@ export function CreateGig() {
         <h1 className="text-3xl font-semibold tracking-tight text-slate-800 dark:text-slate-100">
           Create Volunteer Opportunity
         </h1>
-        <p className="text-sm font-semibold text-slate-400 mt-1">
+        <p className="text-sm font-semibold text-slate-500 mt-1">
           Specify location coordinates and details to matching volunteers near you.
         </p>
       </div>
@@ -111,7 +111,7 @@ export function CreateGig() {
               <h2 className="text-base font-semibold text-slate-800 dark:text-slate-100">
                 Geospatial Center
               </h2>
-              <p className="text-[11px] font-bold text-slate-400 mt-0.5">
+              <p className="text-[11px] font-bold text-slate-500 mt-0.5">
                 Volunteers within search range of this coordinate will see this opportunity.
               </p>
             </div>
@@ -164,7 +164,7 @@ export function CreateGig() {
                 <h2 className="text-base font-semibold text-slate-800 dark:text-slate-100">
                   Opportunity Details
                 </h2>
-                <p className="text-[11px] font-bold text-slate-400 mt-0.5">
+                <p className="text-[11px] font-bold text-slate-500 mt-0.5">
                   Describe the role and target skillsets required for the event.
                 </p>
               </div>
@@ -173,7 +173,7 @@ export function CreateGig() {
               <div>
                 <label
                   htmlFor="create-gig-title"
-                  className="block text-xs font-semibold text-slate-400"
+                  className="block text-xs font-semibold text-slate-500"
                 >
                   Gig Title
                 </label>
@@ -191,7 +191,7 @@ export function CreateGig() {
               <div>
                 <label
                   htmlFor="create-gig-desc"
-                  className="block text-xs font-semibold text-slate-400"
+                  className="block text-xs font-semibold text-slate-500"
                 >
                   Description & Impact Context
                 </label>
@@ -209,7 +209,7 @@ export function CreateGig() {
               <div>
                 <label
                   htmlFor="create-gig-skills"
-                  className="block text-xs font-semibold text-slate-400"
+                  className="block text-xs font-semibold text-slate-500"
                 >
                   Required Skills
                 </label>
@@ -221,7 +221,7 @@ export function CreateGig() {
                   className="mt-2"
                 />
                 <FieldError message={errors.required_skills?.message} />
-                <p className="mt-1.5 text-[10px] font-bold text-slate-400 leading-normal">
+                <p className="mt-1.5 text-[10px] font-bold text-slate-500 leading-normal">
                   Volunteers with matching expertise chips will get score modifiers.
                 </p>
               </div>
@@ -232,7 +232,7 @@ export function CreateGig() {
                 <div>
                   <label
                     htmlFor="create-gig-spots"
-                    className="block text-xs font-semibold text-slate-400"
+                    className="block text-xs font-semibold text-slate-500"
                   >
                     Spots Available
                   </label>
@@ -254,12 +254,12 @@ export function CreateGig() {
                 <div>
                   <label
                     htmlFor="create-gig-date"
-                    className="block text-xs font-semibold text-slate-400 mb-2"
+                    className="block text-xs font-semibold text-slate-500 mb-2"
                   >
                     Gig Date
                   </label>
                   <div className="relative">
-                    <span className="absolute inset-y-0 left-3 flex items-center text-slate-400 pointer-events-none">
+                    <span className="absolute inset-y-0 left-3 flex items-center text-slate-500 pointer-events-none">
                       <svg
                         aria-hidden="true"
                         className="h-4 w-4"
@@ -290,7 +290,7 @@ export function CreateGig() {
                 <div>
                   <label
                     htmlFor="create-gig-duration"
-                    className="block text-xs font-semibold text-slate-400"
+                    className="block text-xs font-semibold text-slate-500"
                   >
                     Duration (hours)
                   </label>
@@ -313,12 +313,12 @@ export function CreateGig() {
                 <div>
                   <label
                     htmlFor="create-gig-time"
-                    className="block text-xs font-semibold text-slate-400 mb-2"
+                    className="block text-xs font-semibold text-slate-500 mb-2"
                   >
                     Gig Time
                   </label>
                   <div className="relative">
-                    <span className="absolute inset-y-0 left-3 flex items-center text-slate-400 pointer-events-none">
+                    <span className="absolute inset-y-0 left-3 flex items-center text-slate-500 pointer-events-none">
                       <svg
                         aria-hidden="true"
                         className="h-4 w-4"

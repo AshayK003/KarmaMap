@@ -74,7 +74,7 @@ export function Login() {
           <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-slate-100">
             Welcome Back
           </h1>
-          <p className="text-xs font-semibold text-gray-400 dark:text-slate-400">
+          <p className="text-xs font-semibold text-gray-500 dark:text-slate-400">
             Enter your credentials to access your KarmaMap hub
           </p>
         </div>
@@ -90,7 +90,7 @@ export function Login() {
             </label>
             <div className="relative">
               <span
-                className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 select-none pointer-events-none"
+                className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 select-none pointer-events-none"
                 aria-hidden="true"
               >
                 <svg
@@ -149,7 +149,7 @@ export function Login() {
             </label>
             <div className="relative">
               <span
-                className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 select-none pointer-events-none"
+                className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 select-none pointer-events-none"
                 aria-hidden="true"
               >
                 <svg
@@ -178,7 +178,7 @@ export function Login() {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 text-sm select-none transition-colors cursor-pointer"
+                className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 text-sm select-none transition-colors cursor-pointer"
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
                 {showPassword ? (
@@ -271,7 +271,7 @@ export function Login() {
         </form>
 
         {/* Signup Navigation Link */}
-        <p className="mt-6 text-center text-xs font-bold text-gray-400">
+        <p className="mt-6 text-center text-xs font-bold text-gray-500">
           New to the community?{' '}
           <Link
             to="/signup"

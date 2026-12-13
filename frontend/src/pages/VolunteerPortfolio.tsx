@@ -284,7 +284,7 @@ export function VolunteerPortfolio() {
           <h1 className="text-3xl font-semibold tracking-tight text-slate-800 dark:text-slate-100 flex items-center gap-2">
             Volunteer Portfolio <Sparkles className="h-6 w-6 text-emerald-500 " />
           </h1>
-          <p className="text-sm font-semibold text-slate-400 mt-1">
+          <p className="text-sm font-semibold text-slate-500 mt-1">
             Showcase your completed gigs, impact statistics, and verified accomplishments.
           </p>
         </div>
@@ -367,7 +367,7 @@ export function VolunteerPortfolio() {
             {/* Inline Bio Section */}
             <div className="mt-6 border-t border-slate-100/80 dark:border-slate-700 pt-5">
               <div className="flex items-center justify-between">
-                <label htmlFor="bio-textarea" className="text-[10px] font-semibold text-slate-400">
+                <label htmlFor="bio-textarea" className="text-[10px] font-semibold text-slate-500">
                   Personal Bio
                 </label>
                 {!isEditingBio ? (
@@ -397,7 +397,7 @@ export function VolunteerPortfolio() {
                     placeholder="Tell us why you love volunteering..."
                     className="w-full rounded-2xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-800 p-3 text-sm font-semibold text-slate-700 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 focus:border-emerald-500 focus:outline-hidden focus:ring-1 focus:ring-emerald-500"
                   />
-                  <div className="flex items-center justify-between text-[11px] font-bold text-slate-400">
+                  <div className="flex items-center justify-between text-[11px] font-bold text-slate-500">
                     <span>{bioInput.length}/200 chars</span>
                     <div className="flex gap-2">
                       <button
@@ -424,7 +424,7 @@ export function VolunteerPortfolio() {
             {/* Skills Badges */}
             <div className="mt-6 border-t border-slate-100/80 dark:border-slate-700 pt-5">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-[10px] font-semibold text-slate-400">Expertise & Skills</span>
+                <span className="text-[10px] font-semibold text-slate-500">Expertise & Skills</span>
                 {!isEditingSkills && (
                   <button
                     type="button"
@@ -450,7 +450,7 @@ export function VolunteerPortfolio() {
                     ))}
                   </div>
                 ) : (
-                  <p className="text-xs font-semibold text-slate-400">No skills registered yet.</p>
+                  <p className="text-xs font-semibold text-slate-500">No skills registered yet.</p>
                 )
               ) : (
                 <div className="space-y-3">
@@ -544,7 +544,7 @@ export function VolunteerPortfolio() {
               </p>
               {/* Level Progress */}
               <div className="mt-4">
-                <div className="flex justify-between text-[9px] font-semibold text-slate-400 mb-1">
+                <div className="flex justify-between text-[9px] font-semibold text-slate-500 mb-1">
                   <span>Progress to next Rank</span>
                   <span>
                     {karma}/{level.max} XP
@@ -569,7 +569,7 @@ export function VolunteerPortfolio() {
               <p className="mt-2 text-3xl font-semibold tabular-nums text-amber-600 dark:text-amber-400">
                 {profile?.streak ?? 0}
               </p>
-              <p className="mt-4 text-[10px] font-bold text-slate-400 leading-normal">
+              <p className="mt-4 text-[10px] font-bold text-slate-500 leading-normal">
                 {profile?.streak && profile.streak > 0
                   ? 'Awesome momentum! Keep making an impact to extend your streak.'
                   : 'Complete nearby gigs to launch your daily streak!'}
@@ -588,13 +588,13 @@ export function VolunteerPortfolio() {
               <p className="mt-2 text-3xl font-semibold tabular-nums text-slate-800 dark:text-slate-100">
                 {totalHours}h
               </p>
-              <p className="mt-4 text-[10px] font-bold text-slate-400 leading-normal">
+              <p className="mt-4 text-[10px] font-bold text-slate-500 leading-normal">
                 {totalHours > 0
                   ? `Incredible contribution! You spent ${totalHours} hours serving local NGOs.`
                   : 'Your volunteer logs and time contributions will display here.'}
               </p>
               {completed.length > 0 && (
-                <p className="mt-1.5 text-[10px] font-bold text-slate-400 leading-normal">
+                <p className="mt-1.5 text-[10px] font-bold text-slate-500 leading-normal">
                   Avg {(totalHours / completed.length).toFixed(1)}h per gig
                 </p>
               )}
@@ -614,7 +614,7 @@ export function VolunteerPortfolio() {
                   ? `${distanceKm.toFixed(1)} km`
                   : `${Math.round(distanceKm * 1000)} m`}
               </p>
-              <p className="mt-4 text-[10px] font-bold text-slate-400 leading-normal">
+              <p className="mt-4 text-[10px] font-bold text-slate-500 leading-normal">
                 Total travel across {measuredGigs} location-tracked gig
                 {measuredGigs === 1 ? '' : 's'}, measured from your saved home area.
               </p>
@@ -623,12 +623,12 @@ export function VolunteerPortfolio() {
                 <div className="mt-6 border-t border-slate-100/80 dark:border-slate-700 pt-5">
                   <div className="flex items-center gap-2 mb-3">
                     <Building2 className="h-4 w-4 text-emerald-600" />
-                    <span className="text-xs font-semibold text-slate-400">Your Organization</span>
+                    <span className="text-xs font-semibold text-slate-500">Your Organization</span>
                   </div>
                   <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
                     {orgInfo.name}
                   </p>
-                  <p className="text-xs font-semibold text-slate-400 mt-0.5 capitalize">
+                  <p className="text-xs font-semibold text-slate-500 mt-0.5 capitalize">
                     Role: {orgInfo.role}
                   </p>
                   <div className="mt-3 flex items-center justify-between">
@@ -657,7 +657,7 @@ export function VolunteerPortfolio() {
                       />
                     </button>
                   </div>
-                  <p className="mt-2 text-[10px] font-medium text-slate-400 leading-relaxed">
+                  <p className="mt-2 text-[10px] font-medium text-slate-500 leading-relaxed">
                     {orgInfo.opted_in
                       ? "Your completed gigs and hours are visible to your organization's dashboard."
                       : 'Toggle on to allow your organization to see aggregate volunteer data.'}
@@ -672,7 +672,7 @@ export function VolunteerPortfolio() {
             <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
               <ClipboardList className="h-5 w-5" /> Completed Gigs & Achievements
             </h2>
-            <p className="text-xs font-bold text-slate-400 mt-0.5">
+            <p className="text-xs font-bold text-slate-500 mt-0.5">
               Verified volunteer history with downloadable impact certificates.
             </p>
 
@@ -683,7 +683,7 @@ export function VolunteerPortfolio() {
                   <p className="mt-2 text-sm font-semibold text-slate-600 dark:text-slate-300">
                     No completed gigs logged yet
                   </p>
-                  <p className="text-xs font-medium text-slate-400 mt-1 max-w-xs mx-auto">
+                  <p className="text-xs font-medium text-slate-500 mt-1 max-w-xs mx-auto">
                     Once you participate in open opportunities and the NGO marks it complete, your
                     certificates will compile here!
                   </p>
@@ -712,7 +712,7 @@ export function VolunteerPortfolio() {
                           <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100 group-hover:text-emerald-800 dark:group-hover:text-emerald-400 transition-colors">
                             {gigTitle}
                           </h3>
-                          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-slate-400">
+                          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-slate-500">
                             <span className="inline-flex items-center gap-1">
                               <Calendar className="h-3 w-3" /> {dateStr}
                             </span>

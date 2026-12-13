@@ -69,7 +69,7 @@ export function PublicPortfolio() {
       <div className="flex min-h-[calc(100vh-64px)] items-center justify-center bg-gradient-to-b from-emerald-50/40 to-white dark:from-slate-900 dark:to-slate-900">
         <div className="flex flex-col items-center gap-3">
           <div className="h-10 w-10 animate-spin rounded-full border-4 border-slate-200 dark:border-slate-700 border-t-emerald-600 dark:border-t-emerald-400" />
-          <p className="text-xs font-bold text-slate-400">Loading verified portfolio...</p>
+          <p className="text-xs font-bold text-slate-500">Loading verified portfolio...</p>
         </div>
       </div>
     );
@@ -83,7 +83,7 @@ export function PublicPortfolio() {
           <h2 className="text-lg font-semibold text-slate-700 dark:text-slate-200">
             Portfolio Not Found
           </h2>
-          <p className="text-xs font-semibold text-slate-400">
+          <p className="text-xs font-semibold text-slate-500">
             The profile link may be incorrect, or the volunteer has disabled sharing.
           </p>
         </div>
@@ -110,7 +110,7 @@ export function PublicPortfolio() {
             Verified KarmaMap Profile
           </span>
         </div>
-        <span className="text-[10px] font-bold text-slate-400 hidden sm:inline">
+        <span className="text-[10px] font-bold text-slate-500 hidden sm:inline">
           Verified Impact Log
         </span>
       </div>
@@ -148,7 +148,7 @@ export function PublicPortfolio() {
             {/* Bio Section */}
             {profile.bio && (
               <div className="mt-6 border-t border-slate-100/80 dark:border-slate-700 pt-5 text-left">
-                <span className="text-[10px] font-semibold text-slate-400 block mb-2">
+                <span className="text-[10px] font-semibold text-slate-500 block mb-2">
                   Biography
                 </span>
                 <p className="text-sm font-medium leading-relaxed text-slate-600 dark:text-slate-300">
@@ -160,7 +160,7 @@ export function PublicPortfolio() {
             {/* Skills Badges */}
             {profile.skills && profile.skills.length > 0 && (
               <div className="mt-6 border-t border-slate-100/80 dark:border-slate-700 pt-5 text-left">
-                <span className="text-[10px] font-semibold text-slate-400 block mb-3">
+                <span className="text-[10px] font-semibold text-slate-500 block mb-3">
                   Registered Skills
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -191,12 +191,12 @@ export function PublicPortfolio() {
                 </span>
                 <Sparkles className="h-5 w-5 text-emerald-500" />
               </div>
-              <p className="mt-2 text-3xl font-semibold text-emerald-700 dark:text-emerald-400">
+              <p className="mt-2 text-3xl font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
                 {profile.karma_points ?? 0}
               </p>
               {/* Level Progress */}
               <div className="mt-4">
-                <div className="flex justify-between text-[9px] font-semibold text-slate-400 mb-1">
+                <div className="flex justify-between text-[9px] font-semibold text-slate-500 mb-1">
                   <span>Next Milestone</span>
                   <span>
                     {karma}/{level.max} XP
@@ -220,10 +220,10 @@ export function PublicPortfolio() {
                 </span>
                 <Flame className="h-5 w-5 text-amber-500 " />
               </div>
-              <p className="mt-2 text-3xl font-semibold text-amber-600 dark:text-amber-400">
+              <p className="mt-2 text-3xl font-semibold tabular-nums text-amber-600 dark:text-amber-400">
                 {profile.streak ?? 0} days
               </p>
-              <p className="mt-4 text-[10px] font-bold text-slate-400 leading-normal">
+              <p className="mt-4 text-[10px] font-bold text-slate-500 leading-normal">
                 Shows active engagement and reliable daily community service.
               </p>
             </Card>
@@ -237,10 +237,10 @@ export function PublicPortfolio() {
                 </span>
                 <Hourglass className="h-5 w-5 text-blue-500" />
               </div>
-              <p className="mt-2 text-3xl font-semibold text-slate-800 dark:text-slate-100">
+              <p className="mt-2 text-3xl font-semibold tabular-nums text-slate-800 dark:text-slate-100">
                 {totalHours}h
               </p>
-              <p className="mt-4 text-[10px] font-bold text-slate-400 leading-normal">
+              <p className="mt-4 text-[10px] font-bold text-slate-500 leading-normal">
                 Total accumulated volunteer time verified across open NGO projects.
               </p>
             </Card>
@@ -251,7 +251,7 @@ export function PublicPortfolio() {
             <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
               <ClipboardList className="h-5 w-5" /> Volunteer History & Accomplishments
             </h2>
-            <p className="text-xs font-bold text-slate-400 mt-0.5">
+            <p className="text-xs font-bold text-slate-500 mt-0.5">
               Chronological log of volunteer participations and impact milestones.
             </p>
 
@@ -262,7 +262,7 @@ export function PublicPortfolio() {
                   <p className="mt-2 text-sm font-semibold text-slate-600 dark:text-slate-300">
                     No verified history found
                   </p>
-                  <p className="text-xs font-medium text-slate-400 mt-1 max-w-xs mx-auto">
+                  <p className="text-xs font-medium text-slate-500 mt-1 max-w-xs mx-auto">
                     This volunteer has not logged any completed events on their public page yet.
                   </p>
                 </div>
@@ -290,7 +290,7 @@ export function PublicPortfolio() {
                           <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
                             {gigTitle}
                           </h3>
-                          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-slate-400">
+                          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-slate-500">
                             <span className="inline-flex items-center gap-1">
                               <Calendar className="h-3 w-3" /> {dateStr}
                             </span>

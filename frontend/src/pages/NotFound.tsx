@@ -11,7 +11,7 @@ export function NotFound() {
           404
         </p>
         <h1 className="text-lg font-semibold text-slate-700 dark:text-slate-200">Page not found</h1>
-        <p className="text-xs font-semibold text-slate-400">
+        <p className="text-xs font-semibold text-slate-500">
           This link may be mistyped, or the page was moved or removed.
         </p>
         <div className="flex items-center justify-center gap-2">

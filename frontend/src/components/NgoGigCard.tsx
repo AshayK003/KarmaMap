@@ -54,7 +54,7 @@ function LocationDisplay({ gig }: { gig: Gig }) {
     >
       <svg
         aria-hidden="true"
-        className="h-4 w-4 shrink-0 text-slate-400"
+        className="h-4 w-4 shrink-0 text-slate-500"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
@@ -142,11 +142,11 @@ export const NgoGigCard = memo(function NgoGigCard({ gig, onUpdated }: NgoGigCar
             {gig.description}
           </p>
 
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-400 dark:text-slate-400 font-semibold pt-1">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500 dark:text-slate-400 font-semibold pt-1">
             <span className="flex items-center gap-1 select-none">
               <svg
                 aria-hidden="true"
-                className="h-4 w-4 text-slate-400"
+                className="h-4 w-4 text-slate-500"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -163,7 +163,7 @@ export const NgoGigCard = memo(function NgoGigCard({ gig, onUpdated }: NgoGigCar
             <span className="flex items-center gap-1 select-none">
               <svg
                 aria-hidden="true"
-                className="h-4 w-4 text-slate-400"
+                className="h-4 w-4 text-slate-500"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"

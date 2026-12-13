@@ -124,7 +124,7 @@ export function LocationPicker({
         </form>
       </details>
 
-      <p className="mt-2 text-xs text-gray-400 dark:text-slate-500">{mapHint}</p>
+      <p className="mt-2 text-xs text-gray-500 dark:text-slate-400">{mapHint}</p>
     </div>
   );
 }

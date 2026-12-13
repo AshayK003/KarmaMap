@@ -97,7 +97,7 @@ export function Signup() {
           <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-slate-100">
             Create Account
           </h1>
-          <p className="text-xs font-semibold text-gray-400 dark:text-slate-400">
+          <p className="text-xs font-semibold text-gray-500 dark:text-slate-400">
             Join KarmaMap to start making a real community impact
           </p>
         </div>
@@ -120,7 +120,7 @@ export function Signup() {
               >
                 <Handshake className="h-5 w-5 mb-1" />
                 <span className="text-xs font-semibold">Volunteer</span>
-                <span className="text-[10px] font-bold text-gray-400 dark:text-slate-400 mt-0.5 leading-tight">
+                <span className="text-[10px] font-bold text-gray-500 dark:text-slate-400 mt-0.5 leading-tight">
                   Help out & earn points
                 </span>
               </button>
@@ -135,7 +135,7 @@ export function Signup() {
               >
                 <Building2 className="h-5 w-5 mb-1" />
                 <span className="text-xs font-semibold">NGO / Cause</span>
-                <span className="text-[10px] font-bold text-gray-400 dark:text-slate-400 mt-0.5 leading-tight">
+                <span className="text-[10px] font-bold text-gray-500 dark:text-slate-400 mt-0.5 leading-tight">
                   Post gigs & find help
                 </span>
               </button>
@@ -152,7 +152,7 @@ export function Signup() {
             </label>
             <div className="relative">
               <span
-                className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 select-none pointer-events-none"
+                className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 select-none pointer-events-none"
                 aria-hidden="true"
               >
                 <svg
@@ -213,7 +213,7 @@ export function Signup() {
             </label>
             <div className="relative">
               <span
-                className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 select-none pointer-events-none"
+                className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 select-none pointer-events-none"
                 aria-hidden="true"
               >
                 <svg
@@ -275,7 +275,7 @@ export function Signup() {
             </label>
             <div className="relative">
               <span
-                className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 select-none pointer-events-none"
+                className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 select-none pointer-events-none"
                 aria-hidden="true"
               >
                 <svg
@@ -304,7 +304,7 @@ export function Signup() {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 text-sm select-none transition-colors cursor-pointer"
+                className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 text-sm select-none transition-colors cursor-pointer"
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
                 {showPassword ? (
@@ -381,7 +381,7 @@ export function Signup() {
               </label>
               <div className="relative">
                 <span
-                  className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 select-none pointer-events-none"
+                  className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 select-none pointer-events-none"
                   aria-hidden="true"
                 >
                   <svg
@@ -439,7 +439,7 @@ export function Signup() {
         </form>
 
         {/* Login Navigation Link */}
-        <p className="mt-6 text-center text-xs font-bold text-gray-400">
+        <p className="mt-6 text-center text-xs font-bold text-gray-500">
           Already have an account?{' '}
           <Link
             to="/login"

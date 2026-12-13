@@ -73,14 +73,14 @@ export const GigCard = memo(function GigCard({
           </Badge>
         )}
         <div className="flex items-center gap-1.5 ml-auto shrink-0">
-          <span className="text-[10px] sm:text-xs font-bold text-slate-400 dark:text-slate-500 whitespace-nowrap">
+          <span className="text-[10px] sm:text-xs font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap">
             {formatDistance(gig.distance_meters)}
           </span>
           <span className="text-[10px] sm:text-xs font-semibold text-emerald-600 dark:text-emerald-400">
             {travelTime}
           </span>
           {gig.duration && (
-            <span className="text-[10px] sm:text-xs font-bold text-slate-400 dark:text-slate-500 whitespace-nowrap">
+            <span className="text-[10px] sm:text-xs font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap">
               {gig.duration}h
             </span>
           )}
@@ -96,7 +96,7 @@ export const GigCard = memo(function GigCard({
       </p>
 
       {/* Description */}
-      <p className="mt-1.5 line-clamp-2 text-xs sm:text-sm font-semibold text-slate-400 dark:text-slate-500 leading-relaxed flex-1">
+      <p className="mt-1.5 line-clamp-2 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 leading-relaxed flex-1">
         {gig.description}
       </p>
 
@@ -137,7 +137,7 @@ export const GigCard = memo(function GigCard({
       {/* Progress */}
       <div className="mt-3.5 space-y-1.5">
         <div className="flex items-center justify-between text-[10px] sm:text-xs font-bold">
-          <span className="text-slate-400 dark:text-slate-500">Spots filled</span>
+          <span className="text-slate-500 dark:text-slate-400">Spots filled</span>
           <span className="text-slate-600 font-semibold dark:text-slate-300">
             {gig.volunteers_joined}/{gig.volunteers_needed}
             {spotsLeft > 0 && (

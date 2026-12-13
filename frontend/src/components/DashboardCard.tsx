@@ -20,7 +20,7 @@ export function DashboardCard({
 
       <div className="flex items-start justify-between">
         <div className="space-y-1">
-          <p className="text-xs font-semibold text-gray-400 dark:text-slate-400">{title}</p>
+          <p className="text-xs font-semibold text-gray-500 dark:text-slate-400">{title}</p>
           <p className="text-3xl font-semibold tracking-tight tabular-nums text-emerald-800 dark:text-emerald-400 transition-colors group-hover:text-emerald-950">
             {value}
           </p>

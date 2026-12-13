@@ -204,7 +204,7 @@ export function OrganizationManage() {
             {members.map((m) => (
               <div key={m.id} className="flex items-center justify-between py-3">
                 <div className="flex items-center gap-3">
-                  <UserCircleIcon className="h-8 w-8 text-slate-400 shrink-0" />
+                  <UserCircleIcon className="h-8 w-8 text-slate-500 shrink-0" />
                   <div>
                     <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
                       {m.profiles?.name ?? m.profile_id.slice(0, 8) + '...'}

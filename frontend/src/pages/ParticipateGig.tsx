@@ -158,7 +158,7 @@ export function ParticipateGig() {
       <div className="mx-auto max-w-2xl px-4 py-12">
         <div className="flex flex-col items-center gap-3">
           <div className="h-8 w-8 animate-spin rounded-full border-4 border-emerald-600 border-t-transparent" />
-          <p className="text-xs font-bold text-slate-400">Loading participation…</p>
+          <p className="text-xs font-bold text-slate-500">Loading participation…</p>
         </div>
       </div>
     );

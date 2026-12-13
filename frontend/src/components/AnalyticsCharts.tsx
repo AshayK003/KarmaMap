@@ -35,7 +35,7 @@ export function AnalyticsCharts({ data }: AnalyticsChartsProps) {
   if (!data.length) {
     return (
       <div className="flex flex-col items-center justify-center py-12 text-center">
-        <p className="text-sm font-medium text-gray-400 dark:text-slate-400">
+        <p className="text-sm font-medium text-gray-500 dark:text-slate-400">
           No active gig analytics recorded yet.
         </p>
         <p className="text-xs text-gray-300 dark:text-slate-600 mt-1">
@@ -48,7 +48,7 @@ export function AnalyticsCharts({ data }: AnalyticsChartsProps) {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-end gap-1.5 border-b border-gray-50 dark:border-slate-700 pb-3">
-        <span className="text-xs font-semibold text-gray-400 dark:text-slate-400 mr-auto ">
+        <span className="text-xs font-semibold text-gray-500 dark:text-slate-400 mr-auto ">
           Visual mode
         </span>
         <button

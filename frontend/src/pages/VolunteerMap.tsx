@@ -200,7 +200,7 @@ export function VolunteerMap() {
                 />
               </svg>
             </h1>
-            <p className="text-xs font-semibold text-gray-400 dark:text-slate-400 mt-0.5">
+            <p className="text-xs font-semibold text-gray-500 dark:text-slate-400 mt-0.5">
               Find volunteer gigs near you and make an impact today
             </p>
           </div>
@@ -256,7 +256,7 @@ export function VolunteerMap() {
 
             {/* Radius pills */}
             <Card className="p-4">
-              <p className="text-[10px] font-semibold text-gray-400 dark:text-slate-400 mb-3">
+              <p className="text-[10px] font-semibold text-gray-500 dark:text-slate-400 mb-3">
                 Search Radius
               </p>
               <div className="flex flex-wrap gap-2">
@@ -275,7 +275,7 @@ export function VolunteerMap() {
 
             {/* Sort mode */}
             <Card className="p-4">
-              <p className="text-[10px] font-semibold text-gray-400 dark:text-slate-400 mb-3">
+              <p className="text-[10px] font-semibold text-gray-500 dark:text-slate-400 mb-3">
                 Sort By
               </p>
               <div className="flex gap-2">
@@ -310,7 +310,7 @@ export function VolunteerMap() {
             {/* Category filters */}
             {allSkills.length > 0 && (
               <Card className="p-3">
-                <p className="text-[10px] font-semibold text-gray-400 dark:text-slate-400 mb-2">
+                <p className="text-[10px] font-semibold text-gray-500 dark:text-slate-400 mb-2">
                   Filter by Category
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -346,11 +346,11 @@ export function VolunteerMap() {
             {/* Gig list in sidebar */}
             <div className="space-y-3">
               <div className="flex items-center justify-between px-0.5">
-                <h2 className="text-xs font-semibold text-gray-400 dark:text-slate-400">
+                <h2 className="text-xs font-semibold text-gray-500 dark:text-slate-400">
                   {categoryFilter ? categoryFilter : 'All'} Opportunities
                 </h2>
                 {!loading && sortedGigs.length > 0 && (
-                  <span className="text-[10px] font-bold text-gray-400 dark:text-slate-400">
+                  <span className="text-[10px] font-bold text-gray-500 dark:text-slate-400">
                     {sortedGigs.length} results
                   </span>
                 )}
