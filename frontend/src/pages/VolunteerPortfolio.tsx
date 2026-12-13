@@ -55,6 +55,7 @@ export function VolunteerPortfolio() {
     opted_in: boolean;
   } | null>(null);
   const [orgLoading, setOrgLoading] = useState(false);
+  const [myLocation, setMyLocation] = useState<{ lat: number; lng: number } | null>(null);
 
   useEffect(() => {
     if (!user) return;
@@ -67,6 +68,18 @@ export function VolunteerPortfolio() {
         .eq('status', 'completed')
         .then(({ data }) => setCompleted((data as Participation[]) ?? [])),
     ).catch((err: unknown) => logger.error('Failed to fetch completed gigs:', err));
+
+    // Own precise location via scoped RPC (column revoked from REST in
+    // migration 28; pre-migration the RPC is missing -> null -> distance 0).
+    void (async () => {
+      try {
+        const { data, error } = await supabase.rpc('get_my_location');
+        if (error || !data?.length) return;
+        setMyLocation(data[0] as unknown as { lat: number; lng: number });
+      } catch {
+        /* ignore: distance stays 0 */
+      }
+    })();
 
     if (profile?.portfolio_slug) {
       setShareUrl(`${window.location.origin}/p/${profile.portfolio_slug}`);
@@ -238,7 +251,7 @@ export function VolunteerPortfolio() {
   // Real, verifiable figure: how far the volunteer traveled to serve,
   // summed one-way from their saved location to each completed gig's location.
   const { distanceKm, measuredGigs } = useMemo(() => {
-    const volParsed = profile?.location ? parseGigLocation(profile.location) : null;
+    const volParsed = myLocation;
 
     let totalMeters = 0;
     let measured = 0;
@@ -259,7 +272,7 @@ export function VolunteerPortfolio() {
       }
     }
     return { distanceKm: totalMeters / 1000, measuredGigs: measured };
-  }, [completed, profile?.location]);
+  }, [completed, myLocation]);
 
   const karma = profile?.karma_points ?? 0;
   const level = useMemo(() => getKarmaLevel(karma), [karma]);

@@ -83,7 +83,7 @@ final_score = 0.5 × proximityScore + 0.5 × skillOverlap
 
 The matching service (`backend/src/lib/matchingService.ts`) uses a **two-tier fallback**:
 1. **Primary** — `nearby_volunteers_for_gig` RPC (PostGIS proximity + skill scoring)
-2. **Fallback** — All profiles scored at a fixed 5000m radius (no redundant RPC retry)
+2. **Fallback** — Profiles scored by real haversine distance from stored coordinates against the requested radius (no redundant RPC retry)
 
 Notifications are delivered in-app (via a `notifications` table) and optionally via email (EmailJS).
 
@@ -200,9 +200,9 @@ cd frontend && npm run build     # → dist/ (static SPA)
 ```
 KarmaMap/
 ├── backend/                    # Express API server
-│   ├── src/
-│   │   ├── lib/                # Services (matching, gigs, email, karma)
-│   │   └── __tests__/          # Vitest + Supertest
+│   ├── routes/ controllers/    # HTTP layer (Zod-validated, role-gated)
+│   ├── services/ middleware/   # Business logic (matching, gigs, karma) + auth
+│   ├── src/lib + src/__tests__ # Logger; Vitest + Supertest suites
 │   ├── index.ts                # Entry point
 │   └── package.json
 ├── frontend/                   # React SPA
@@ -215,7 +215,7 @@ KarmaMap/
 │   │   └── types/              # TypeScript type definitions
 │   └── package.json
 ├── supabase/
-│   └── migrations/             # Database migrations (22 SQL files)
+│   └── migrations/             # Database migrations (30 SQL files)
 ├── CHANGELOG.md                # Release notes
 ├── .env.example                # Environment template
 ├── vercel.json                 # Frontend deployment config (proxies /api to the backend)
@@ -235,17 +235,20 @@ cd frontend && npm test
 npm run test:watch
 ```
 
-Both use **Vitest** as the test runner. Backend API tests use **Supertest** for HTTP assertions. Current suite: **115 backend + 38 frontend tests**, all passing in CI.
+Both use **Vitest** as the test runner. Backend API tests use **Supertest** for HTTP assertions. Current suite: **158 backend + 68 frontend tests**, all passing in CI.
 
 > **Note on migrations:** files 00–12 are numbered historically; applying them in filename order on a fresh project yields the full schema (RLS policies, atomic `join_gig`/`complete_participation` functions, public stats RPC, storage buckets). Files 13–16 harden row-level security and make join/complete flows atomic — apply them after the base schema on any existing database.
 
 ## Deployment
 
-### Docker (Recommended)
+### Docker (backend image)
 
 ```bash
-docker compose up --build
+docker build -t karmamap-backend .
+docker run --env-file backend/.env -p 3001:3001 karmamap-backend
 ```
+
+The frontend is a static SPA (`frontend/dist`) deployed separately (see `vercel.json`); there is no compose file.
 
 ### Static Frontend
 

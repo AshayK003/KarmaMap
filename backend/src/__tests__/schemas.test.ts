@@ -140,10 +140,20 @@ describe('completeGigSchema', () => {
   it('accepts optional photo URLs', () => {
     const result = completeGigSchema.safeParse({
       hours: 2,
-      before_photo_url: 'https://example.com/before.jpg',
-      after_photo_url: 'https://example.com/after.jpg',
+      before_photo_url:
+        'https://bzivzpmlomzficraiuwl.supabase.co/storage/v1/object/public/participation-photos/user1/before.jpg',
+      after_photo_url:
+        'https://bzivzpmlomzficraiuwl.supabase.co/storage/v1/object/public/participation-photos/user1/after.jpg',
     });
     expect(result.success).toBe(true);
+  });
+
+  it('rejects photo URLs outside the participation-photos bucket', () => {
+    const result = completeGigSchema.safeParse({
+      hours: 2,
+      before_photo_url: 'https://example.com/before.jpg',
+    });
+    expect(result.success).toBe(false);
   });
 
   it('rejects empty before_photo_url', () => {

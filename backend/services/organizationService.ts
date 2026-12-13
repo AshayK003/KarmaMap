@@ -76,29 +76,43 @@ async function getMemberOrgId(profileId: string): Promise<string> {
 export async function getOrgAnalytics(profileId: string): Promise<OrgAnalyticsResult> {
   const orgId = await getMemberOrgId(profileId);
 
-  const { data: members, error: mErr } = await supabaseAdmin
-    .from('organization_members')
-    .select('profile_id, department, role, profiles!inner(name)')
-    .eq('organization_id', orgId)
-    .eq('opted_in', true);
-
-  if (mErr) {
-    logger.error({ orgId, error: mErr.message }, 'Failed to fetch org members');
-    throw new Error('Failed to fetch analytics');
+  // PostgREST caps every response (1000 rows by default): page with .range()
+  // or large orgs silently undercount headcount and hours.
+  const members: Array<{
+    profile_id: string;
+    department: string | null;
+    profiles?: { name: string } | null;
+  }> = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await supabaseAdmin
+      .from('organization_members')
+      .select('profile_id, department, role, profiles!inner(name)')
+      .eq('organization_id', orgId)
+      .eq('opted_in', true)
+      .range(from, from + 999);
+    if (error) {
+      logger.error({ orgId, error: error.message }, 'Failed to fetch org members');
+      throw new Error('Failed to fetch analytics');
+    }
+    members.push(...((data ?? []) as unknown as typeof members));
+    if (!data || data.length < 1000) break;
   }
 
   const allMembers: Array<{ profile_id: string; role: string }> = [];
-  const { data: allM, error: allErr } = await supabaseAdmin
-    .from('organization_members')
-    .select('profile_id, role')
-    .eq('organization_id', orgId);
-
-  // A failed member scan must fail the report, not silently zero the headcount.
-  if (allErr || !allM) {
-    logger.error({ orgId, error: allErr?.message }, 'Failed to fetch all org members');
-    throw new Error('Failed to fetch analytics');
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await supabaseAdmin
+      .from('organization_members')
+      .select('profile_id, role')
+      .eq('organization_id', orgId)
+      .range(from, from + 999);
+    // A failed member scan must fail the report, not silently zero the headcount.
+    if (error || !data) {
+      logger.error({ orgId, error: error?.message }, 'Failed to fetch all org members');
+      throw new Error('Failed to fetch analytics');
+    }
+    allMembers.push(...data);
+    if (data.length < 1000) break;
   }
-  allMembers.push(...allM);
 
   const totalMembers = allMembers.length;
   const optedInMemberIds = new Set((members ?? []).map((m) => m.profile_id));
@@ -128,16 +142,22 @@ export async function getOrgAnalytics(profileId: string): Promise<OrgAnalyticsRe
   // PostgREST URLs cap out on giant id lists: page instead of one huge .in().
   const completed: any[] = [];
   for (let i = 0; i < optedInIds.length; i += 200) {
-    const { data: page, error: pageErr } = await supabaseAdmin
-      .from('participations')
-      .select('volunteer_id, hours, created_at, gigs!inner(title, gig_date)')
-      .in('volunteer_id', optedInIds.slice(i, i + 200))
-      .eq('status', 'completed');
-    if (pageErr) {
-      logger.error({ orgId, error: pageErr.message }, 'Failed to fetch participations');
-      throw new Error('Failed to fetch analytics');
+    // Page within each id-chunk too: the 1000-row response cap applies per
+    // request, so a chunk can still truncate busy volunteers' history.
+    for (let from = 0; ; from += 1000) {
+      const { data: page, error: pageErr } = await supabaseAdmin
+        .from('participations')
+        .select('volunteer_id, hours, created_at, gigs!inner(title, gig_date)')
+        .in('volunteer_id', optedInIds.slice(i, i + 200))
+        .eq('status', 'completed')
+        .range(from, from + 999);
+      if (pageErr) {
+        logger.error({ orgId, error: pageErr.message }, 'Failed to fetch participations');
+        throw new Error('Failed to fetch analytics');
+      }
+      completed.push(...(page ?? []));
+      if (!page || page.length < 1000) break;
     }
-    completed.push(...(page ?? []));
   }
   let totalHours = 0;
   const deptHours = new Map<string, number>();

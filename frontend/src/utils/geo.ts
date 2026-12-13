@@ -102,7 +102,7 @@ export function parseGigLocation(location: unknown): { lat: number; lng: number 
       return null;
     }
     // Hex WKB format (from Supabase Realtime): 0101000020E6100000XXXX...YYYY...
-    if (/^01[01]000020e6100000/i.test(location) && location.length >= 50) {
+    if (/^0101000020e6100000/i.test(location) && location.length >= 50) {
       const buf = new Uint8Array(8);
       for (let i = 0; i < 8; i++) buf[i] = parseInt(location.slice(18 + i * 2, 20 + i * 2), 16);
       const lng = new DataView(buf.buffer).getFloat64(0, true);

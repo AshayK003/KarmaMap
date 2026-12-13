@@ -74,6 +74,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   CSS parser config), Dependabot enabled, backend production build excludes
   tests, migration 27 revokes PUBLIC execute on `nearby_gigs`, tracked debug
   strays removed, dead signup profile-update removed.
+- Migration 28 revokes `SELECT (location)` on profiles from anon/authenticated
+  (exact volunteer coordinates were readable via REST); owners use the new
+  `get_my_location()` RPC (Portfolio distance calc migrated to it, graceful
+  null before the migration is applied). Migration 29 drops the never-built
+  `payments` table. Completion photo URLs are restricted to the
+  participation-photos storage bucket at the schema layer. E2E lifecycle +
+  matching scripts committed under `backend/scripts/` and run in CI
+  (self-cleaning test users).
 
 ### Fixed
 
@@ -108,6 +116,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   also full — previously the full-gig error (400) masked it. Genuinely new
   volunteers on a full gig still get the full error. Behaviour otherwise
   identical to migration 19 (cancelled-row reactivation preserved).
+- Hex-WKB location parser regex was misaligned by one character, so every
+  PostgREST geography value parsed to null: gig weather always showed
+  "unavailable" and Portfolio "Distance Volunteered" was permanently 0 m.
+  Fixed, with regression tests using real DB payloads. (Found live:
+  `leave_participation` from migration 25 is also missing on cloud — apply
+  migrations 25–29 together.)
+- Org analytics now paginates member/participation scans with `.range()`
+  windows instead of silently truncating at PostgREST's 1000-row cap, and
+  the NGO analytics fallback surfaces DB errors instead of zeroed stats.
 
 ## [1.1.0] - 2026-08-23
 

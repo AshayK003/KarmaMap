@@ -239,19 +239,30 @@ export async function getNgoAnalytics(ngoId: string): Promise<AnalyticsResult> {
     // RPC not available, fall through to manual query
   }
 
-  const { data: g } = await supabaseAdmin
+  const { data: g, error: gigsError } = await supabaseAdmin
     .from('gigs')
     .select('id, title, status, volunteers_joined, gig_date')
     .eq('ngo_id', ngoId);
+  if (gigsError) {
+    logger.error({ ngoId, error: gigsError.message }, 'Failed to fetch NGO gigs for analytics');
+    throw Object.assign(new Error('Failed to fetch analytics'), { statusCode: 500 });
+  }
   gigsData = g as Array<Record<string, unknown>>;
 
   const gigIds = (gigsData ?? []).map((g) => g.id as string);
 
   if (gigIds.length > 0) {
-    const { data: p } = await supabaseAdmin
+    const { data: p, error: partError } = await supabaseAdmin
       .from('participations')
       .select('hours, status, gig_id')
       .in('gig_id', gigIds);
+    if (partError) {
+      logger.error(
+        { ngoId, error: partError.message },
+        'Failed to fetch participations for analytics',
+      );
+      throw Object.assign(new Error('Failed to fetch analytics'), { statusCode: 500 });
+    }
     participationsData = p as Array<Record<string, unknown>>;
   }
 

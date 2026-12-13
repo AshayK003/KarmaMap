@@ -407,6 +407,7 @@ describe('GET /api/organizations/analytics', () => {
         insert: vi.fn(),
         update: vi.fn(),
         order: vi.fn(),
+        range: vi.fn(),
       };
       // biome-ignore lint/suspicious/noThenProperty: intentional thenable mimicking the Supabase query builder
       c.then = (resolve: (v: unknown) => void) => resolve(c._val ?? { data: null, error: null });
@@ -419,6 +420,7 @@ describe('GET /api/organizations/analytics', () => {
       c.in = vi.fn().mockReturnValue(c);
       c.update = vi.fn().mockReturnValue(c);
       c.order = vi.fn().mockReturnValue(c);
+      c.range = vi.fn().mockReturnValue(c);
       c.single = vi.fn().mockReturnValue(c);
       c.single = vi.fn().mockResolvedValue({ data: null, error: null });
       c.maybeSingle = vi.fn().mockReturnValue(c);

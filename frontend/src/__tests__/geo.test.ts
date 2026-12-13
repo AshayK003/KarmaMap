@@ -112,6 +112,17 @@ describe('parseGigLocation', () => {
     expect(result).toEqual({ lng: 77.2, lat: 28.6 });
   });
 
+  it('parses hex WKB format returned by PostgREST for geography columns', () => {
+    // Real payloads captured from the cloud DB (SRID 4326 point, lng/lat doubles).
+    const park = parseGigLocation('0101000020E6100000EE7C3F355E3A5440CDCCCCCCCCDC3A40');
+    expect(park).not.toBeNull();
+    expect(park?.lng).toBeCloseTo(80.912, 6);
+    expect(park?.lat).toBeCloseTo(26.8625, 6);
+    const library = parseGigLocation('0101000020E6100000986E1283C03A5440CFF753E3A5DB3A40');
+    expect(library?.lng).toBeCloseTo(80.918, 6);
+    expect(library?.lat).toBeCloseTo(26.858, 6);
+  });
+
   it('returns null for null input', () => {
     expect(parseGigLocation(null)).toBeNull();
   });

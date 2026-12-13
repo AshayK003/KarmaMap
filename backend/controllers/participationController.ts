@@ -8,10 +8,27 @@ import {
   leaveParticipation as leaveParticipationService,
 } from '../services/participationService.js';
 
+const participationPhotoUrl = (label: string) =>
+  z
+    .string()
+    .url()
+    .refine((url) => {
+      try {
+        const parsed = new URL(url);
+        const hostOk =
+          parsed.hostname.endsWith('.supabase.co') ||
+          parsed.hostname === 'localhost' ||
+          parsed.hostname === '127.0.0.1';
+        return hostOk && parsed.pathname.includes('/participation-photos/');
+      } catch {
+        return false;
+      }
+    }, `${label} must be uploaded to the participation-photos storage bucket`);
+
 export const completeGigSchema = z.object({
   hours: z.coerce.number().min(0.5).max(24),
-  before_photo_url: z.string().url().optional(),
-  after_photo_url: z.string().url().optional(),
+  before_photo_url: participationPhotoUrl('Before photo').optional(),
+  after_photo_url: participationPhotoUrl('After photo').optional(),
 });
 
 function requireUser(req: AuthRequest, res: Response): string | null {

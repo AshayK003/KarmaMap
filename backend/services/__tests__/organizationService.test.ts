@@ -22,6 +22,7 @@ function chain(): any {
   c.insert = vi.fn().mockReturnValue(c);
   c.update = vi.fn().mockReturnValue(c);
   c.order = vi.fn().mockReturnValue(c);
+  c.range = vi.fn().mockReturnValue(c);
   c.single = vi.fn().mockReturnValue(c);
   c.single = vi.fn().mockResolvedValue({ data: null, error: null });
   c.maybeSingle = vi.fn().mockReturnValue(c);

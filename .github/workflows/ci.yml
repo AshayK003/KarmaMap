@@ -48,6 +48,12 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           JWT_SECRET: ${{ secrets.JWT_SECRET }}
 
+      - name: E2E lifecycle + matching (cloud, self-cleaning)
+        run: npm run test:e2e && npm run test:e2e:matching
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+
   db-check:
     runs-on: ubuntu-latest
     timeout-minutes: 10

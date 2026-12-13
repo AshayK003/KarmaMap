@@ -49,7 +49,7 @@ export function Login() {
           .from('profiles')
           .select('role')
           .eq('id', userId)
-          .single();
+          .maybeSingle();
         navigate(safeNext ?? (prof?.role === 'ngo' ? '/ngo/dashboard' : '/map'));
       } else {
         navigate(safeNext ?? '/map');
