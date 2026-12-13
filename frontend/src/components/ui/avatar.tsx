@@ -34,6 +34,15 @@ export function Avatar({ src, alt = '', className, size = 'md' }: AvatarProps) {
           onError={() => setError(true)}
           loading="lazy"
         />
+      ) : alt.trim() ? (
+        <span aria-hidden="true" className="font-bold select-none">
+          {alt
+            .trim()
+            .split(/\s+/)
+            .slice(0, 2)
+            .map((w) => w[0]?.toUpperCase())
+            .join('')}
+        </span>
       ) : (
         <svg
           className="h-1/2 w-1/2 opacity-70"

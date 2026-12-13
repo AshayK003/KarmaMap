@@ -344,11 +344,7 @@ export function VolunteerPortfolio() {
               <div
                 className={`relative rounded-full bg-gradient-to-tr ${level.color} p-1 shadow-lg`}
               >
-                <Avatar
-                  size="xl"
-                  src={`https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(profile?.name || 'VM')}&backgroundType=gradientLinear&fontSize=42`}
-                  alt={profile?.name ?? 'VM'}
-                />
+                <Avatar size="xl" alt={profile?.name ?? 'VM'} />
                 <span className="absolute -bottom-1.5 -right-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-slate-800 dark:bg-slate-900 text-sm shadow-md dark:shadow-none dark:shadow-slate-900/50 border-2 border-white dark:border-slate-700 select-none">
                   <Shield className="h-4 w-4" />
                 </span>

@@ -8,6 +8,7 @@ dev-dist/
 
 # Deployment
 .env.production
+!frontend/.env.production
 backend/.env
 frontend/.env
 backups/

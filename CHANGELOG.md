@@ -98,6 +98,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   (`Footprints`/`Bike`/`Car`, `Leaf` for CO₂ saved, `MapPin`, `Star`,
   `Check`, `X`) instead of emoji/unicode glyphs; org chart aligned to the
   emerald/teal brand gradient; signup placeholder neutralized.
+- Avatars are now local initials (DiceBear external API removed, CSP
+  `img-src` host dropped with it); OG/Twitter meta tags and PWA 192/512 PNG
+  icons added; CSP `script-src` is env-split via `VITE_CSP_SCRIPT`
+  (`.env.development` keeps `'unsafe-inline'` for Vite HMR, production
+  builds ship `script-src 'self'` only — verified in `dist/index.html`).
 - GPS-denied map loads no longer overwrite the volunteer's saved profile
   location with the New Delhi default center: `useGeolocation` now reports a
   fix kind (`gps`/`cache`/`default`) and the picker derives `preset` for the

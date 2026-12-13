@@ -136,11 +136,7 @@ export function NgoDashboard() {
 
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
           <div className="flex items-center gap-4">
-            <Avatar
-              size="lg"
-              src={`https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(profile?.name || 'NGO')}&backgroundType=gradientLinear&fontSize=42`}
-              alt={profile?.name ?? 'NGO'}
-            />
+            <Avatar size="lg" alt={profile?.name ?? 'NGO'} />
 
             <div className="space-y-0.5">
               <h1 className="text-2xl font-semibold tracking-tight text-slate-800 dark:text-slate-100">

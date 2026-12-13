@@ -130,11 +130,7 @@ export function Leaderboard() {
                       <span className="text-sm font-bold text-slate-500">#{i + 1}</span>
                     )}
                   </span>
-                  <Avatar
-                    src={`https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(v.name)}&backgroundType=gradientLinear&fontSize=42`}
-                    alt={v.name}
-                    size="md"
-                  />
+                  <Avatar alt={v.name} size="md" />
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-semibold text-slate-800 dark:text-slate-100 truncate">
                       {v.name}
