@@ -1,6 +1,7 @@
 import {
   Award,
   Calendar,
+  Check,
   ClipboardList,
   Clock,
   Flame,
@@ -68,7 +69,7 @@ export function PublicPortfolio() {
       <div className="flex min-h-[calc(100vh-64px)] items-center justify-center bg-gradient-to-b from-emerald-50/40 to-white dark:from-slate-900 dark:to-slate-900">
         <div className="flex flex-col items-center gap-3">
           <div className="h-10 w-10 animate-spin rounded-full border-4 border-slate-200 dark:border-slate-700 border-t-emerald-600 dark:border-t-emerald-400" />
-          <p className="text-xs font-bold text-slate-400">Loading verified portfolio...</p>
+          <p className="text-xs font-bold text-slate-500">Loading verified portfolio...</p>
         </div>
       </div>
     );
@@ -79,10 +80,10 @@ export function PublicPortfolio() {
       <div className="flex min-h-[calc(100vh-64px)] items-center justify-center bg-gradient-to-b from-emerald-50/40 to-white dark:from-slate-900 dark:to-slate-900">
         <div className="text-center space-y-2">
           <MapPin className="h-10 w-10 text-slate-300" />
-          <h2 className="text-lg font-black text-slate-700 dark:text-slate-200">
+          <h2 className="text-lg font-semibold text-slate-700 dark:text-slate-200">
             Portfolio Not Found
           </h2>
-          <p className="text-xs font-semibold text-slate-400">
+          <p className="text-xs font-semibold text-slate-500">
             The profile link may be incorrect, or the volunteer has disabled sharing.
           </p>
         </div>
@@ -102,14 +103,14 @@ export function PublicPortfolio() {
       {/* Verified Status Banner */}
       <div className="mx-auto max-w-5xl mb-6 flex items-center justify-between rounded-2xl bg-slate-900 px-4 py-3 shadow-md text-white">
         <div className="flex items-center gap-2">
-          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-[10px] text-slate-900 font-extrabold animate-pulse">
-            ✓
+          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 animate-pulse">
+            <Check className="h-3 w-3 text-slate-900" aria-hidden="true" />
           </span>
-          <span className="text-[11px] font-black uppercase tracking-wider text-emerald-400">
+          <span className="text-[11px] font-semibold text-emerald-400">
             Verified KarmaMap Profile
           </span>
         </div>
-        <span className="text-[10px] font-bold text-slate-400 hidden sm:inline">
+        <span className="text-[10px] font-bold text-slate-500 hidden sm:inline">
           Verified Impact Log
         </span>
       </div>
@@ -124,21 +125,17 @@ export function PublicPortfolio() {
               <div
                 className={`relative rounded-full bg-gradient-to-tr ${level.color} p-1 shadow-lg`}
               >
-                <Avatar
-                  size="xl"
-                  src={`https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(profile.name || 'VM')}&backgroundType=gradientLinear&fontSize=42`}
-                  alt={profile.name}
-                />
+                <Avatar size="xl" alt={profile.name} />
                 <span className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full bg-slate-800 dark:bg-slate-900 text-sm shadow-md dark:shadow-none dark:shadow-slate-900/50 border-2 border-white dark:border-slate-700 select-none">
                   <Shield className="h-4 w-4" />
                 </span>
               </div>
 
-              <h1 className="mt-4 text-2xl font-black text-slate-800 dark:text-slate-100">
+              <h1 className="mt-4 text-2xl font-semibold text-slate-800 dark:text-slate-100">
                 {profile.name}
               </h1>
               <span
-                className={`mt-2 inline-flex items-center gap-1 rounded-full bg-gradient-to-r ${level.color} px-4 py-1 text-xs font-extrabold text-white shadow-xs dark:shadow-none dark:shadow-slate-900/50`}
+                className={`mt-2 inline-flex items-center gap-1 rounded-full bg-gradient-to-r ${level.color} px-4 py-1 text-xs font-semibold text-white shadow-xs dark:shadow-none dark:shadow-slate-900/50`}
               >
                 {level.title}
               </span>
@@ -147,10 +144,10 @@ export function PublicPortfolio() {
             {/* Bio Section */}
             {profile.bio && (
               <div className="mt-6 border-t border-slate-100/80 dark:border-slate-700 pt-5 text-left">
-                <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 block mb-2">
+                <span className="text-[10px] font-semibold text-slate-500 block mb-2">
                   Biography
                 </span>
-                <p className="text-sm font-medium leading-relaxed text-slate-600 dark:text-slate-300 italic">
+                <p className="text-sm font-medium leading-relaxed text-slate-600 dark:text-slate-300">
                   "{profile.bio}"
                 </p>
               </div>
@@ -159,7 +156,7 @@ export function PublicPortfolio() {
             {/* Skills Badges */}
             {profile.skills && profile.skills.length > 0 && (
               <div className="mt-6 border-t border-slate-100/80 dark:border-slate-700 pt-5 text-left">
-                <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 block mb-3">
+                <span className="text-[10px] font-semibold text-slate-500 block mb-3">
                   Registered Skills
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -185,17 +182,17 @@ export function PublicPortfolio() {
             <Card className="relative overflow-hidden bg-white dark:bg-slate-800 p-5 shadow-xs">
               <div className="absolute -top-6 -right-6 h-16 w-16 rounded-full bg-emerald-500/10 blur-xl" />
               <div className="flex items-center justify-between">
-                <span className="text-xs font-black uppercase tracking-widest text-emerald-800 dark:text-emerald-400">
+                <span className="text-xs font-semibold text-emerald-800 dark:text-emerald-400">
                   Karma
                 </span>
                 <Sparkles className="h-5 w-5 text-emerald-500" />
               </div>
-              <p className="mt-2 text-3xl font-black text-emerald-700 dark:text-emerald-400">
+              <p className="mt-2 text-3xl font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
                 {profile.karma_points ?? 0}
               </p>
               {/* Level Progress */}
               <div className="mt-4">
-                <div className="flex justify-between text-[9px] font-black uppercase text-slate-400 mb-1">
+                <div className="flex justify-between text-[9px] font-semibold text-slate-500 mb-1">
                   <span>Next Milestone</span>
                   <span>
                     {karma}/{level.max} XP
@@ -203,7 +200,7 @@ export function PublicPortfolio() {
                 </div>
                 <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-700 border border-slate-200/50 dark:border-slate-600/50">
                   <div
-                    className={`h-full rounded-full bg-gradient-to-r ${level.color} transition-all duration-500`}
+                    className={`h-full rounded-full bg-gradient-to-r ${level.color} transition-[color,background-color,border-color,opacity,transform] duration-500`}
                     style={{ width: `${nextMilestonePercent}%` }}
                   />
                 </div>
@@ -214,15 +211,15 @@ export function PublicPortfolio() {
             <Card className="relative overflow-hidden bg-white dark:bg-slate-800 p-5 shadow-xs">
               <div className="absolute -top-6 -right-6 h-16 w-16 rounded-full bg-amber-500/10 blur-xl" />
               <div className="flex items-center justify-between">
-                <span className="text-xs font-black uppercase tracking-widest text-amber-800 dark:text-amber-200">
+                <span className="text-xs font-semibold text-amber-800 dark:text-amber-200">
                   Active Streak
                 </span>
-                <Flame className="h-5 w-5 text-amber-500 animate-float" />
+                <Flame className="h-5 w-5 text-amber-500 " />
               </div>
-              <p className="mt-2 text-3xl font-black text-amber-600 dark:text-amber-400">
+              <p className="mt-2 text-3xl font-semibold tabular-nums text-amber-600 dark:text-amber-400">
                 {profile.streak ?? 0} days
               </p>
-              <p className="mt-4 text-[10px] font-bold text-slate-400 leading-normal">
+              <p className="mt-4 text-[10px] font-bold text-slate-500 leading-normal">
                 Shows active engagement and reliable daily community service.
               </p>
             </Card>
@@ -231,15 +228,15 @@ export function PublicPortfolio() {
             <Card className="relative overflow-hidden bg-white dark:bg-slate-800 p-5 shadow-xs">
               <div className="absolute -top-6 -right-6 h-16 w-16 rounded-full bg-blue-500/10 blur-xl" />
               <div className="flex items-center justify-between">
-                <span className="text-xs font-black uppercase tracking-widest text-slate-800 dark:text-slate-100">
+                <span className="text-xs font-semibold text-slate-800 dark:text-slate-100">
                   Verified Time
                 </span>
                 <Hourglass className="h-5 w-5 text-blue-500" />
               </div>
-              <p className="mt-2 text-3xl font-black text-slate-800 dark:text-slate-100">
+              <p className="mt-2 text-3xl font-semibold tabular-nums text-slate-800 dark:text-slate-100">
                 {totalHours}h
               </p>
-              <p className="mt-4 text-[10px] font-bold text-slate-400 leading-normal">
+              <p className="mt-4 text-[10px] font-bold text-slate-500 leading-normal">
                 Total accumulated volunteer time verified across open NGO projects.
               </p>
             </Card>
@@ -247,10 +244,10 @@ export function PublicPortfolio() {
 
           {/* Completed Gigs list */}
           <Card className="bg-white dark:bg-slate-800">
-            <h2 className="text-lg font-black text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+            <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
               <ClipboardList className="h-5 w-5" /> Volunteer History & Accomplishments
             </h2>
-            <p className="text-xs font-bold text-slate-400 mt-0.5">
+            <p className="text-xs font-bold text-slate-500 mt-0.5">
               Chronological log of volunteer participations and impact milestones.
             </p>
 
@@ -258,10 +255,10 @@ export function PublicPortfolio() {
               {completed.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-slate-200 dark:border-slate-600 bg-white/50 dark:bg-slate-800/50 p-8 text-center">
                   <Leaf className="h-8 w-8 text-emerald-300" />
-                  <p className="mt-2 text-sm font-extrabold text-slate-600 dark:text-slate-300">
+                  <p className="mt-2 text-sm font-semibold text-slate-600 dark:text-slate-300">
                     No verified history found
                   </p>
-                  <p className="text-xs font-medium text-slate-400 mt-1 max-w-xs mx-auto">
+                  <p className="text-xs font-medium text-slate-500 mt-1 max-w-xs mx-auto">
                     This volunteer has not logged any completed events on their public page yet.
                   </p>
                 </div>
@@ -282,19 +279,19 @@ export function PublicPortfolio() {
                       className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-2xl border border-slate-100 dark:border-slate-700 bg-white dark:bg-slate-800 p-4"
                     >
                       <div className="flex items-start gap-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-xl font-bold text-emerald-600 dark:text-emerald-400 animate-float">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-xl font-bold text-emerald-600 dark:text-emerald-400 ">
                           <Award className="h-5 w-5" />
                         </span>
                         <div>
-                          <h3 className="text-sm font-extrabold text-slate-800 dark:text-slate-100">
+                          <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
                             {gigTitle}
                           </h3>
-                          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-slate-400">
+                          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-slate-500">
                             <span className="inline-flex items-center gap-1">
                               <Calendar className="h-3 w-3" /> {dateStr}
                             </span>
                             <span className="text-slate-300">•</span>
-                            <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-100/50 dark:border-slate-700 px-2 py-0.5 text-[10px] font-black text-emerald-700 dark:text-emerald-400">
+                            <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-100/50 dark:border-slate-700 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
                               Verified Accomplishment
                             </span>
                           </div>
@@ -302,7 +299,7 @@ export function PublicPortfolio() {
                       </div>
 
                       <div className="flex items-center justify-end">
-                        <span className="text-xs font-extrabold text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-700 px-3 py-1.5 rounded-xl border border-slate-200/50 dark:border-slate-600/50">
+                        <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-700 px-3 py-1.5 rounded-xl border border-slate-200/50 dark:border-slate-600/50">
                           <Clock className="h-3.5 w-3.5 inline" /> {p.hours ?? 0} hours contributed
                         </span>
                       </div>

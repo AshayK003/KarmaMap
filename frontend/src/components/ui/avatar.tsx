@@ -21,7 +21,7 @@ export function Avatar({ src, alt = '', className, size = 'md' }: AvatarProps) {
   return (
     <div
       className={cn(
-        'relative flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-teal-500 text-white shadow-md',
+        'relative flex shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white shadow-sm',
         sizeMap[size],
         className,
       )}
@@ -34,6 +34,15 @@ export function Avatar({ src, alt = '', className, size = 'md' }: AvatarProps) {
           onError={() => setError(true)}
           loading="lazy"
         />
+      ) : alt.trim() ? (
+        <span aria-hidden="true" className="font-bold select-none">
+          {alt
+            .trim()
+            .split(/\s+/)
+            .slice(0, 2)
+            .map((w) => w[0]?.toUpperCase())
+            .join('')}
+        </span>
       ) : (
         <svg
           className="h-1/2 w-1/2 opacity-70"
