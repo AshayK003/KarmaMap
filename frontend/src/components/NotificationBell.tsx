@@ -41,7 +41,7 @@ export function NotificationBell() {
           />
         </svg>
         {unreadCount > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 flex min-w-[18px] h-[18px] items-center justify-center rounded-full bg-red-500 text-[10px] font-black text-white px-1 shadow-md">
+          <span className="absolute -top-0.5 -right-0.5 flex min-w-[18px] h-[18px] items-center justify-center rounded-full bg-red-500 text-[10px] font-semibold text-white px-1 shadow-md">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
@@ -50,7 +50,7 @@ export function NotificationBell() {
       {open && (
         <div className="absolute right-0 top-full mt-2 w-80 sm:w-96 rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-900/10 dark:border-slate-700 dark:bg-slate-800 dark:shadow-none dark:shadow-slate-900/50 overflow-hidden z-50 animate-fade-in">
           <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 dark:border-slate-700">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
               Notifications
             </span>
             {unreadCount > 0 && (
@@ -81,7 +81,7 @@ export function NotificationBell() {
                     d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
                   />
                 </svg>
-                <p className="text-xs font-bold text-slate-400 dark:text-slate-500">
+                <p className="text-xs font-bold text-slate-500 dark:text-slate-400">
                   No notifications yet
                 </p>
                 <p className="text-[11px] text-slate-300 dark:text-slate-600 mt-0.5">
@@ -112,7 +112,7 @@ export function NotificationBell() {
                     <p className="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-relaxed">
                       {n.message}
                     </p>
-                    <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 mt-1">
+                    <p className="text-[10px] font-bold text-slate-500 dark:text-slate-400 mt-1">
                       {formatDate(n.created_at, {
                         month: 'short',
                         day: 'numeric',

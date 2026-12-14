@@ -28,6 +28,9 @@ function cacheProfile(cache: Map<string, string>, key: string, value: string) {
 
 export function useRealtimeGigs(ngoId?: string) {
   const [gigs, setGigs] = useState<Gig[]>([]);
+  // True until the first fetch settles, so callers can show a loading state
+  // instead of flashing the empty state for an NGO that does have gigs.
+  const [loading, setLoading] = useState(true);
   const profileCache = useRef<Map<string, string>>(new Map());
   // Unique per mount: a second live instance sharing the channel name makes
   // supabase throw on .on() after subscribe, unmounting the whole app.
@@ -47,6 +50,8 @@ export function useRealtimeGigs(ngoId?: string) {
       setGigs((data as Gig[]) ?? []);
     } catch (err) {
       logger.error('Failed to fetch gigs:', err);
+    } finally {
+      setLoading(false);
     }
   }, [ngoId]);
 
@@ -99,7 +104,7 @@ export function useRealtimeGigs(ngoId?: string) {
     };
   }, [fetchGigs, channelName]);
 
-  return { gigs, refetch: fetchGigs };
+  return { gigs, refetch: fetchGigs, loading };
 }
 
 export function useRealtimeNotifications(userId?: string) {

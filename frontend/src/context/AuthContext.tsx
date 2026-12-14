@@ -50,7 +50,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     }
     try {
-      const { data } = await supabase.from('profiles').select('*').eq('id', userId).single();
+      // Explicit columns (never '*'): migration 30 revokes SELECT(location)
+      // from anon/authenticated, and PostgREST '*' expansion would fail on it.
+      // Own precise location comes from the get_my_location() RPC instead.
+      const { data } = await supabase
+        .from('profiles')
+        .select(
+          'id, role, name, skills, karma_points, streak, bio, portfolio_slug, upi_id, upi_qr_url, created_at, updated_at',
+        )
+        .eq('id', userId)
+        .maybeSingle();
       if (data) {
         setProfile(data);
         sessionStorage.setItem(cacheKey, JSON.stringify(data));

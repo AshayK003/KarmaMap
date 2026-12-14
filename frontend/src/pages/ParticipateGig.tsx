@@ -7,7 +7,7 @@ import { useForm } from 'react-hook-form';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { z } from 'zod';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { FieldError } from '@/components/ui/field-error';
 import { Input } from '@/components/ui/input';
 import { Certificate } from '../components/Certificate';
@@ -124,7 +124,7 @@ export function ParticipateGig() {
       }
 
       setCompleted(true);
-      toast.success(`You earned ${result.karma_earned ?? '?'} karma points!`);
+      toast.success(`You earned ${result.karma_earned ?? '?'} karma points`);
       await refreshProfile();
 
       try {
@@ -158,7 +158,7 @@ export function ParticipateGig() {
       <div className="mx-auto max-w-2xl px-4 py-12">
         <div className="flex flex-col items-center gap-3">
           <div className="h-8 w-8 animate-spin rounded-full border-4 border-emerald-600 border-t-transparent" />
-          <p className="text-xs font-bold text-slate-400">Loading participation…</p>
+          <p className="text-xs font-bold text-slate-500">Loading participation…</p>
         </div>
       </div>
     );
@@ -176,8 +176,8 @@ export function ParticipateGig() {
           <Button onClick={handleJoin} disabled={submitting}>
             Join gig
           </Button>
-          <Link to={`/gigs/${gigId}`}>
-            <Button variant="outline">Back to gig</Button>
+          <Link to={`/gigs/${gigId}`} className={buttonVariants({ variant: 'outline' })}>
+            Back to gig
           </Link>
         </div>
       </div>

@@ -31,7 +31,7 @@ export function WeatherIcon({ code }: { code: number }) {
     return (
       <svg
         aria-hidden="true"
-        className="h-8 w-8 text-slate-400"
+        className="h-8 w-8 text-slate-500"
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
@@ -57,7 +57,7 @@ export function WeatherIcon({ code }: { code: number }) {
     return (
       <svg
         aria-hidden="true"
-        className="h-8 w-8 text-slate-400"
+        className="h-8 w-8 text-slate-500"
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
@@ -143,7 +143,7 @@ export function WeatherIcon({ code }: { code: number }) {
   return (
     <svg
       aria-hidden="true"
-      className="h-8 w-8 text-slate-400"
+      className="h-8 w-8 text-slate-500"
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"
