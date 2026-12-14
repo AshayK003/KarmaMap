@@ -49,15 +49,34 @@ jobs:
           JWT_SECRET: ${{ secrets.JWT_SECRET }}
 
       - name: E2E lifecycle + matching (cloud, self-cleaning)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          PORT: 3001
         run: |
           if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
             echo "E2E skipped: Supabase secrets unavailable (fork PR?)"
             exit 0
           fi
+          # The E2E scripts drive the real API on :3001 — start the built
+          # server first (this step previously ran them with nothing
+          # listening, so every CI run failed fast with "fetch failed").
+          node dist/index.js > backend-ci.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl -fs http://127.0.0.1:3001/health > /dev/null 2>&1; then
+              break
+            fi
+            sleep 1
+          done
+          if ! curl -fs http://127.0.0.1:3001/health > /dev/null 2>&1; then
+            echo "Backend did not become healthy; server log:"
+            cat backend-ci.log
+            exit 1
+          fi
           npm run test:e2e && npm run test:e2e:matching
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
 
   db-check:
     runs-on: ubuntu-latest
