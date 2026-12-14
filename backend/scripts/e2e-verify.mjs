@@ -88,9 +88,11 @@ try {
   check('profiles auto-created by signup trigger', prof.status === 200 && Array.isArray(prof.json) && prof.json.length === 2,
     Array.isArray(prof.json) ? prof.json.map(p => `${p.role}/${p.karma_points}kp`).join(',') : prof.text);
 
-  // 3b. give test volunteer a location so PostGIS matching can find them (informational)
-  const locRes = await req('PATCH', `${SB}/rest/v1/profiles?id=eq.${volId}`, { key: SVC, token: SVC, body: { location: { type: 'Point', coordinates: [80.91, 26.85] } } });
-  console.log(`INFO  set test volunteer location -> HTTP ${locRes.status}`);
+  // 3b. give test volunteer a location so PostGIS matching can find them.
+  // Use the app path (update_profile_location RPC as the volunteer): a raw
+  // GeoJSON PATCH against the geography column 500s in PostgREST.
+  const locRes = await req('POST', `${SB}/rest/v1/rpc/update_profile_location`, { key: ANON, token: volToken, body: { lat: 26.85, lng: 80.91 } });
+  check('test volunteer location set via RPC', locRes.status === 200 || locRes.status === 204, `HTTP ${locRes.status}`);
 
   // 4. NGO creates gig via backend (JWT + role + Zod + insert_gig RPC + matching)
   const gigDate = new Date(Date.now() + 2 * 3600e3).toISOString();

@@ -46,6 +46,10 @@ export async function joinGigViaApi(gigId: string) {
   return apiFetch(`/api/participations/join/${gigId}`, { method: 'POST' });
 }
 
+export async function leaveParticipationViaApi(participationId: string) {
+  return apiFetch(`/api/participations/${participationId}/leave`, { method: 'PATCH' });
+}
+
 export async function completeParticipationViaApi(
   participationId: string,
   payload: {

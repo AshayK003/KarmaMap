@@ -144,6 +144,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Volunteer map now restores the saved profile location on load (via the
+  `get_my_location()` RPC, source shown as "last known location"): explicit
+  picks were persisted but never read back, so a returning volunteer without
+  a GPS fix landed on the New Delhi preset and saw no gigs. The restore
+  never overrides an explicit pick made this session or a fresher GPS fix.
+- Gig detail CTA is participation-aware: it now loads the viewer's own
+  participation and shows "Complete this gig" + "Leave gig" (inline
+  two-step confirm, backed by `PATCH /api/participations/:id/leave`) when
+  joined, a disabled "Completed — nice work" when completed, and disabled
+  "All spots filled" / closed / already-started states instead of offering
+  Join. Previously every volunteer saw an enabled Join button and learned
+  about duplicates from the error toast; there was no way to leave from the
+  UI at all. Logged-out visitors hitting the RLS-hidden gig now get a
+  "Sign in to view this gig" prompt instead of a bare not-found.
+- Lifecycle E2E script sets the test volunteer's location through the
+  `update_profile_location` RPC (the app path) instead of a raw GeoJSON
+  PATCH, which PostgREST rejects with a 500.
+
 - Volunteer discovery map invisible on mobile: the map wrapper's `flex-1`
   in the single-column layout collapsed the percentage-height map to 0px
   (desktop was unaffected). The wrapper now only grows on large screens,

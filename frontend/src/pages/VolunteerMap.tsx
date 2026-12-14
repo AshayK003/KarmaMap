@@ -57,8 +57,8 @@ export function VolunteerMap() {
     geoError,
     geoLoading,
     setLocation,
-    useGps,
-    usePreset,
+    useGps: pickGps,
+    usePreset: pickPreset,
     setFromMap,
     setFromSearch,
     placeLabel,
@@ -73,6 +73,11 @@ export function VolunteerMap() {
   const [refreshCounter, setRefreshCounter] = useState(0);
   const lastSavedLoc = useRef<{ lat: number; lng: number } | null>(null);
   const debounceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // True once the volunteer explicitly picks a spot this session; the
+  // saved-location restore below must not override that choice (or a fresh
+  // GPS fix that beat it back).
+  const userPickedRef = useRef(false);
+  const sourceRef = useRef(source);
 
   const loadGigs = useCallback(async () => {
     setLoading(true);
@@ -149,6 +154,34 @@ export function VolunteerMap() {
       if (debounceTimer.current) clearTimeout(debounceTimer.current);
     };
   }, [debouncedLoadGigs, geoLoading, source]);
+
+  useEffect(() => {
+    sourceRef.current = source;
+  }, [source]);
+
+  // Restore the volunteer's saved location (written on explicit picks) so a
+  // returning session without a GPS fix starts where they left off instead
+  // of the New Delhi preset. Skipped when the user already picked a spot
+  // this session, or when GPS already produced a fresher fix.
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      try {
+        const { data, error } = await supabase.rpc('get_my_location');
+        if (cancelled || error || !data?.length) return;
+        if (userPickedRef.current || sourceRef.current === 'gps') return;
+        const saved = data[0] as unknown as { lat: number; lng: number };
+        if (Number.isFinite(saved.lat) && Number.isFinite(saved.lng)) {
+          setLocation(saved.lat, saved.lng, 'cache');
+        }
+      } catch {
+        /* ignore: picker stays on GPS/preset as before */
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [setLocation]);
 
   useEffect(() => {
     const channel = supabase
@@ -233,7 +266,10 @@ export function VolunteerMap() {
               radiusMeters={radius}
               height="100%"
               pickMode
-              onMapClick={setFromMap}
+              onMapClick={(a, b) => {
+                userPickedRef.current = true;
+                setFromMap(a, b);
+              }}
               refreshCounter={refreshCounter}
             />
           </div>
@@ -247,10 +283,22 @@ export function VolunteerMap() {
               source={source}
               placeLabel={placeLabel}
               geoError={geoError}
-              onUseGps={useGps}
-              onPreset={usePreset}
-              onManualApply={(a, b) => setLocation(a, b, 'manual')}
-              onSearchSelect={setFromSearch}
+              onUseGps={() => {
+                userPickedRef.current = true;
+                pickGps();
+              }}
+              onPreset={(preset) => {
+                userPickedRef.current = true;
+                pickPreset(preset);
+              }}
+              onManualApply={(a, b) => {
+                userPickedRef.current = true;
+                setLocation(a, b, 'manual');
+              }}
+              onSearchSelect={(a, b, label) => {
+                userPickedRef.current = true;
+                setFromSearch(a, b, label);
+              }}
               mapHint="Tap the map to move your pin"
             />
 

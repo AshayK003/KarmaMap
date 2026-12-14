@@ -15,8 +15,8 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { useRealtimeParticipations } from '../hooks/useRealtimeGigs';
 import { supabase } from '../lib/supabase';
-import { joinGigViaApi } from '../services/gigs';
-import type { Gig } from '../types/database';
+import { joinGigViaApi, leaveParticipationViaApi } from '../services/gigs';
+import type { Gig, ParticipationStatus } from '../types/database';
 import { escapeIcsText, formatDate, safeIcsFilename } from '../utils/format';
 import { parseGigLocation, skillOverlapScore } from '../utils/geo';
 import { logger } from '../utils/logger';
@@ -29,6 +29,13 @@ export function GigDetail() {
   const [gigError, setGigError] = useState<string | null>(null);
   const [joining, setJoining] = useState(false);
   const [joinError, setJoinError] = useState<string | null>(null);
+  const [myParticipation, setMyParticipation] = useState<{
+    id: string;
+    status: ParticipationStatus;
+  } | null>(null);
+  const [checkingParticipation, setCheckingParticipation] = useState(true);
+  const [leaving, setLeaving] = useState(false);
+  const [confirmingLeave, setConfirmingLeave] = useState(false);
   const [gigNotFound, setGigNotFound] = useState(false);
   const [weather, setWeather] = useState<WeatherForecast | null>(null);
   const [loadingWeather, setLoadingWeather] = useState(false);
@@ -54,6 +61,40 @@ export function GigDetail() {
         setGig(data as Gig | null);
       });
   }, [id]);
+
+  // Know whether the viewer already joined, so the CTA can reflect reality
+  // instead of offering Join and letting the duplicate-join error explain.
+  useEffect(() => {
+    if (!id || !user || profile?.role !== 'volunteer') {
+      setCheckingParticipation(false);
+      setMyParticipation(null);
+      return;
+    }
+    let cancelled = false;
+    setCheckingParticipation(true);
+    void (async () => {
+      try {
+        const { data, error } = await supabase
+          .from('participations')
+          .select('id, status')
+          .eq('gig_id', id)
+          .eq('volunteer_id', user.id)
+          .order('created_at', { ascending: false })
+          .limit(1)
+          .maybeSingle();
+        if (cancelled) return;
+        if (error) logger.error('Failed to load participation:', error);
+        setMyParticipation(data ? (data as { id: string; status: ParticipationStatus }) : null);
+      } catch (err) {
+        if (!cancelled) logger.error('Failed to load participation:', err);
+      } finally {
+        if (!cancelled) setCheckingParticipation(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [id, user, profile?.role]);
 
   useEffect(() => {
     if (!gig || !gig.location) return;
@@ -137,17 +178,43 @@ export function GigDetail() {
     }
   };
 
+  const handleLeave = async () => {
+    if (!myParticipation) return;
+    setLeaving(true);
+    setJoinError(null);
+    try {
+      await leaveParticipationViaApi(myParticipation.id);
+      toast.success('Left the gig');
+      setMyParticipation({ ...myParticipation, status: 'cancelled' });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Failed to leave this gig';
+      toast.error(message);
+      setJoinError(message);
+    } finally {
+      setLeaving(false);
+      setConfirmingLeave(false);
+    }
+  };
+
   if (gigNotFound) {
     return (
       <div className="flex min-h-[50vh] items-center justify-center">
         <div className="text-center space-y-2">
           <MapPin className="h-10 w-10 text-slate-300" />
           <h2 className="text-lg font-semibold text-slate-700 dark:text-slate-200">
-            Gig Not Found
+            Gig not found
           </h2>
           <p className="text-xs font-semibold text-slate-500">
             This opportunity may have been removed or the link is incorrect.
           </p>
+          {!user && (
+            <Link
+              to={`/login?next=${encodeURIComponent(`/gigs/${id}`)}`}
+              className={buttonVariants({ variant: 'outline', size: 'sm' })}
+            >
+              Sign in to view this gig
+            </Link>
+          )}
         </div>
       </div>
     );
@@ -182,6 +249,20 @@ export function GigDetail() {
     profile?.role === 'volunteer'
       ? skillOverlapScore(gig.required_skills ?? [], profile.skills ?? [])
       : 0;
+
+  const joinedStatus =
+    myParticipation && ['pending', 'joined', 'checked_in'].includes(myParticipation.status)
+      ? myParticipation.status
+      : null;
+  const completedParticipation = myParticipation?.status === 'completed';
+  const spotsTaken = volunteerCount || gig.volunteers_joined;
+  const spotsFull = gig.volunteers_needed > 0 && spotsTaken >= gig.volunteers_needed;
+  const closedLabel =
+    gig.status === 'cancelled'
+      ? 'This gig was closed'
+      : gig.status === 'completed'
+        ? 'This gig is completed'
+        : 'This gig has already started';
 
   const advisory = getWeatherAdvisory(weather);
 
@@ -447,9 +528,73 @@ export function GigDetail() {
               {joinError}
             </div>
           )}
-          <Button className="w-full" size="lg" onClick={handleJoin} disabled={joining}>
-            {joining ? 'Joining…' : 'Join gig'}
-          </Button>
+          {checkingParticipation ? (
+            <Button className="w-full" size="lg" disabled>
+              Checking your registration…
+            </Button>
+          ) : completedParticipation ? (
+            <Button className="w-full" size="lg" variant="outline" disabled>
+              Completed — nice work
+            </Button>
+          ) : joinedStatus ? (
+            confirmingLeave ? (
+              <div className="flex flex-wrap items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 dark:border-rose-900/50 dark:bg-rose-900/30">
+                <span className="text-xs font-semibold text-rose-700 dark:text-rose-300 mr-1">
+                  Leave this gig? Your spot will open for another volunteer.
+                </span>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={leaving}
+                  onClick={() => setConfirmingLeave(false)}
+                >
+                  Keep my spot
+                </Button>
+                <Button
+                  size="sm"
+                  disabled={leaving}
+                  onClick={handleLeave}
+                  className="bg-rose-600 hover:bg-rose-700"
+                >
+                  {leaving ? 'Leaving…' : 'Leave gig'}
+                </Button>
+              </div>
+            ) : (
+              <div className="space-y-2">
+                <div className="flex flex-wrap gap-2">
+                  <Link
+                    to={`/gigs/${id}/participate`}
+                    className={`${buttonVariants({ size: 'lg' })} flex-1`}
+                  >
+                    Complete this gig
+                  </Link>
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    onClick={() => setConfirmingLeave(true)}
+                    className="border-rose-200 text-rose-600 hover:bg-rose-50 dark:border-rose-900/50 dark:text-rose-400 dark:hover:bg-rose-900/30"
+                  >
+                    Leave gig
+                  </Button>
+                </div>
+                <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  You’ve joined this gig.
+                </p>
+              </div>
+            )
+          ) : gig.status !== 'open' ? (
+            <Button className="w-full" size="lg" variant="outline" disabled>
+              {closedLabel}
+            </Button>
+          ) : spotsFull ? (
+            <Button className="w-full" size="lg" variant="outline" disabled>
+              All spots filled
+            </Button>
+          ) : (
+            <Button className="w-full" size="lg" onClick={handleJoin} disabled={joining}>
+              {joining ? 'Joining…' : 'Join gig'}
+            </Button>
+          )}
         </div>
       ) : (
         !user && (
