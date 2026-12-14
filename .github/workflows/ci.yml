@@ -18,6 +18,12 @@ jobs:
   backend:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # The cloud E2E step creates throwaway rows in the shared project and
+    # asserts global stats return to baseline — overlapping runs (main +
+    # PRs) corrupt each other's baseline. Serialize across all refs/runs.
+    concurrency:
+      group: karmamap-cloud-e2e
+      cancel-in-progress: false
     defaults:
       run:
         working-directory: ./backend
