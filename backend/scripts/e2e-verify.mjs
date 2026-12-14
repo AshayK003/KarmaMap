@@ -170,8 +170,16 @@ try {
       check('cleanup: no test profiles remain', Array.isArray(left.json) && left.json.length === 0, `remaining=${left.json?.length}`);
     }
     if (baseline) {
-      const st1 = await req('POST', `${SB}/rest/v1/rpc/get_public_stats`, { key: ANON, token: ANON, body: {} });
-      const same = JSON.stringify(st1.json) === JSON.stringify(baseline);
+      // Poll briefly: stats are global state — another concurrent run (or a
+      // local invocation) may still have its throwaway NGO/gig alive at this
+      // instant. CI serializes runs via job concurrency; this covers the rest.
+      let st1 = null;
+      let same = false;
+      for (let attempt = 0; attempt < 10 && !same; attempt++) {
+        st1 = await req('POST', `${SB}/rest/v1/rpc/get_public_stats`, { key: ANON, token: ANON, body: {} });
+        same = JSON.stringify(st1.json) === JSON.stringify(baseline);
+        if (!same) await new Promise((r) => setTimeout(r, 2000));
+      }
       check('cleanup: public stats back to baseline', same, `before=${JSON.stringify(baseline)} after=${JSON.stringify(st1.json)}`);
     }
   } catch (e) {
