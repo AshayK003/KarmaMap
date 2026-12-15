@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { logger } from '../utils/logger';
@@ -39,7 +39,7 @@ export function Navbar() {
       aria-label="Toggle theme"
     >
       {theme === 'dark' ? (
-        <SunIcon className="h-4 w-4 text-slate-400 hover:text-amber-400 transition-colors" />
+        <SunIcon className="h-4 w-4 text-slate-500 hover:text-amber-400 transition-colors" />
       ) : (
         <MoonIcon className="h-4 w-4 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-colors" />
       )}
@@ -72,13 +72,13 @@ export function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center px-4 sm:px-6 py-3">
         <Link
           to="/"
-          className="flex items-center gap-2 group transition-all shrink-0"
+          className="flex items-center gap-2 group transition-[color,background-color,border-color,opacity,transform] shrink-0"
           onClick={closeMobile}
         >
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-600 text-white shadow-md shadow-emerald-600/10 group-hover:scale-105 transition-transform duration-200">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
             <MapPinIcon className="h-5 w-5" />
           </div>
-          <span className="text-lg font-black tracking-tight text-slate-800 dark:text-slate-100">
+          <span className="text-lg font-semibold tracking-tight text-slate-800 dark:text-slate-100">
             Karma<span className="text-emerald-600">Map</span>
           </span>
         </Link>
@@ -91,31 +91,31 @@ export function Navbar() {
                 <>
                   <Link
                     to="/map"
-                    className="flex items-center gap-1.5 ml-8 px-2.5 py-2 text-slate-500 hover:text-emerald-600 rounded-xl hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800 transition-all duration-200"
+                    className="flex items-center gap-1.5 ml-8 px-2.5 py-2 text-slate-500 hover:text-emerald-600 rounded-xl hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800 transition-[color,background-color,border-color,opacity,transform] duration-200"
                   >
                     <MapPinIcon className="h-4 w-4" /> Discovery Map
                   </Link>
                   <Link
                     to="/portfolio"
-                    className="flex items-center gap-1.5 px-2.5 py-2 text-slate-500 hover:text-emerald-600 rounded-xl hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800 transition-all duration-200"
+                    className="flex items-center gap-1.5 px-2.5 py-2 text-slate-500 hover:text-emerald-600 rounded-xl hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800 transition-[color,background-color,border-color,opacity,transform] duration-200"
                   >
                     <UserCircleIcon className="h-4 w-4" /> My Portfolio
                   </Link>
                   <Link
                     to="/leaderboard"
-                    className="flex items-center gap-1.5 px-2.5 py-2 text-slate-500 hover:text-emerald-600 rounded-xl hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800 transition-all duration-200"
+                    className="flex items-center gap-1.5 px-2.5 py-2 text-slate-500 hover:text-emerald-600 rounded-xl hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800 transition-[color,background-color,border-color,opacity,transform] duration-200"
                   >
                     <AwardIcon className="h-4 w-4" /> Leaderboard
                   </Link>
                   <Link
                     to="/organization/dashboard"
-                    className="flex items-center gap-1.5 px-2.5 py-2 text-slate-500 hover:text-emerald-600 rounded-xl hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800 transition-all duration-200"
+                    className="flex items-center gap-1.5 px-2.5 py-2 text-slate-500 hover:text-emerald-600 rounded-xl hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800 transition-[color,background-color,border-color,opacity,transform] duration-200"
                   >
                     <Building2Icon className="h-4 w-4" /> Organization Dashboard
                   </Link>
                   <Link
                     to="/organization/manage"
-                    className="flex items-center gap-1.5 px-2.5 py-2 text-slate-500 hover:text-emerald-600 rounded-xl hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800 transition-all duration-200"
+                    className="flex items-center gap-1.5 px-2.5 py-2 text-slate-500 hover:text-emerald-600 rounded-xl hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800 transition-[color,background-color,border-color,opacity,transform] duration-200"
                   >
                     <UsersIcon className="h-4 w-4" /> Manage Team
                   </Link>
@@ -130,7 +130,7 @@ export function Navbar() {
                       aria-label="Toggle theme"
                     >
                       {theme === 'dark' ? (
-                        <SunIcon className="h-4 w-4 text-slate-400 hover:text-amber-400 transition-colors" />
+                        <SunIcon className="h-4 w-4 text-slate-500 hover:text-amber-400 transition-colors" />
                       ) : (
                         <MoonIcon className="h-4 w-4 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-colors" />
                       )}
@@ -146,14 +146,12 @@ export function Navbar() {
                 <>
                   <Link
                     to="/ngo/dashboard"
-                    className="flex items-center gap-1.5 ml-8 px-2.5 py-2 text-slate-500 hover:text-emerald-600 rounded-xl hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800 transition-all duration-200"
+                    className="flex items-center gap-1.5 ml-8 px-2.5 py-2 text-slate-500 hover:text-emerald-600 rounded-xl hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800 transition-[color,background-color,border-color,opacity,transform] duration-200"
                   >
                     <LayoutDashboardIcon className="h-4 w-4" /> NGO Dashboard
                   </Link>
-                  <Link to="/ngo/create-gig" className="ml-2">
-                    <Button size="sm">
-                      <PlusCircleIcon className="h-4 w-4 mr-1" /> Create Opportunity
-                    </Button>
+                  <Link to="/ngo/create-gig" className={`${buttonVariants({ size: 'sm' })} ml-2`}>
+                    <PlusCircleIcon className="h-4 w-4 mr-1" /> Create a Gig
                   </Link>
                   <div className="flex items-center gap-1.5 ml-auto">
                     <button
@@ -163,7 +161,7 @@ export function Navbar() {
                       aria-label="Toggle theme"
                     >
                       {theme === 'dark' ? (
-                        <SunIcon className="h-4 w-4 text-slate-400 hover:text-amber-400 transition-colors" />
+                        <SunIcon className="h-4 w-4 text-slate-500 hover:text-amber-400 transition-colors" />
                       ) : (
                         <MoonIcon className="h-4 w-4 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-colors" />
                       )}
@@ -187,13 +185,11 @@ export function Navbar() {
           ) : (
             <div className="flex items-center gap-2 ml-auto">
               {themeToggle}
-              <Link to="/login">
-                <Button variant="ghost" size="sm">
-                  <LogInIcon className="h-4 w-4 mr-1" /> Sign In
-                </Button>
+              <Link to="/login" className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
+                <LogInIcon className="h-4 w-4 mr-1" /> Sign In
               </Link>
-              <Link to="/signup">
-                <Button size="sm">Get Started</Button>
+              <Link to="/signup" className={buttonVariants({ size: 'sm' })}>
+                Get Started
               </Link>
             </div>
           )}
@@ -294,7 +290,7 @@ export function Navbar() {
                       className="flex items-center gap-2.5 px-3 py-3 text-sm font-bold text-slate-600 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 dark:text-slate-300 dark:hover:bg-emerald-900/30 dark:hover:text-emerald-400 transition-colors"
                     >
                       <PlusCircleIcon className="h-4 w-4 shrink-0" />
-                      Create Opportunity
+                      Create a Gig
                     </Link>
                   </>
                 )}
@@ -306,7 +302,7 @@ export function Navbar() {
                     aria-label="Toggle theme"
                   >
                     {theme === 'dark' ? (
-                      <SunIcon className="h-5 w-5 text-slate-400 dark:text-slate-300" />
+                      <SunIcon className="h-5 w-5 text-slate-500 dark:text-slate-300" />
                     ) : (
                       <MoonIcon className="h-5 w-5 text-slate-500 dark:text-slate-400" />
                     )}
@@ -325,7 +321,7 @@ export function Navbar() {
               </>
             ) : user ? (
               <>
-                <div className="px-3 py-2 text-xs font-bold text-slate-400 dark:text-slate-500">
+                <div className="px-3 py-2 text-xs font-bold text-slate-500 dark:text-slate-400">
                   {loading ? 'Loading your menu…' : 'Profile unavailable — check your connection'}
                 </div>
                 <div className="flex items-center gap-2 px-3 py-2">
@@ -336,7 +332,7 @@ export function Navbar() {
                     aria-label="Toggle theme"
                   >
                     {theme === 'dark' ? (
-                      <SunIcon className="h-5 w-5 text-slate-400 dark:text-slate-300" />
+                      <SunIcon className="h-5 w-5 text-slate-500 dark:text-slate-300" />
                     ) : (
                       <MoonIcon className="h-5 w-5 text-slate-500 dark:text-slate-400" />
                     )}

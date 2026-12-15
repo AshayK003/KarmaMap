@@ -8,6 +8,8 @@ interface GeoState {
   error: string | null;
   /** True when coordinates come from the local cache, not a live GPS fix. */
   stale: boolean;
+  /** How lat/lng were obtained: live GPS fix, local cache, or DEFAULT_CENTER fallback. */
+  fixKind: 'gps' | 'cache' | 'default';
 }
 
 const LS_KEY = 'karmamap_last_position';
@@ -53,6 +55,7 @@ export function useGeolocation() {
     loading: true,
     error: null,
     stale: initial !== null,
+    fixKind: initial ? 'cache' : 'default',
   });
 
   const refresh = useCallback(() => {
@@ -73,7 +76,14 @@ export function useGeolocation() {
       (pos) => {
         const { latitude, longitude } = pos.coords;
         savePosition(latitude, longitude);
-        setState({ lat: latitude, lng: longitude, loading: false, error: null, stale: false });
+        setState({
+          lat: latitude,
+          lng: longitude,
+          loading: false,
+          error: null,
+          stale: false,
+          fixKind: 'gps',
+        });
       },
       () => {
         // Phase 2: fallback to low accuracy
@@ -81,7 +91,14 @@ export function useGeolocation() {
           (pos) => {
             const { latitude, longitude } = pos.coords;
             savePosition(latitude, longitude);
-            setState({ lat: latitude, lng: longitude, loading: false, error: null, stale: false });
+            setState({
+              lat: latitude,
+              lng: longitude,
+              loading: false,
+              error: null,
+              stale: false,
+              fixKind: 'gps',
+            });
           },
           (err) => {
             const cached = loadCachedPosition();
@@ -91,6 +108,7 @@ export function useGeolocation() {
               loading: false,
               error: err.message,
               stale: cached !== null,
+              fixKind: cached ? 'cache' : 'default',
             });
           },
           { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 },

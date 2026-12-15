@@ -88,9 +88,11 @@ try {
   check('profiles auto-created by signup trigger', prof.status === 200 && Array.isArray(prof.json) && prof.json.length === 2,
     Array.isArray(prof.json) ? prof.json.map(p => `${p.role}/${p.karma_points}kp`).join(',') : prof.text);
 
-  // 3b. give test volunteer a location so PostGIS matching can find them (informational)
-  const locRes = await req('PATCH', `${SB}/rest/v1/profiles?id=eq.${volId}`, { key: SVC, token: SVC, body: { location: { type: 'Point', coordinates: [80.91, 26.85] } } });
-  console.log(`INFO  set test volunteer location -> HTTP ${locRes.status}`);
+  // 3b. give test volunteer a location so PostGIS matching can find them.
+  // Use the app path (update_profile_location RPC as the volunteer): a raw
+  // GeoJSON PATCH against the geography column 500s in PostgREST.
+  const locRes = await req('POST', `${SB}/rest/v1/rpc/update_profile_location`, { key: ANON, token: volToken, body: { lat: 26.85, lng: 80.91 } });
+  check('test volunteer location set via RPC', locRes.status === 200 || locRes.status === 204, `HTTP ${locRes.status}`);
 
   // 4. NGO creates gig via backend (JWT + role + Zod + insert_gig RPC + matching)
   const gigDate = new Date(Date.now() + 2 * 3600e3).toISOString();
@@ -168,8 +170,16 @@ try {
       check('cleanup: no test profiles remain', Array.isArray(left.json) && left.json.length === 0, `remaining=${left.json?.length}`);
     }
     if (baseline) {
-      const st1 = await req('POST', `${SB}/rest/v1/rpc/get_public_stats`, { key: ANON, token: ANON, body: {} });
-      const same = JSON.stringify(st1.json) === JSON.stringify(baseline);
+      // Poll briefly: stats are global state — another concurrent run (or a
+      // local invocation) may still have its throwaway NGO/gig alive at this
+      // instant. CI serializes runs via job concurrency; this covers the rest.
+      let st1 = null;
+      let same = false;
+      for (let attempt = 0; attempt < 10 && !same; attempt++) {
+        st1 = await req('POST', `${SB}/rest/v1/rpc/get_public_stats`, { key: ANON, token: ANON, body: {} });
+        same = JSON.stringify(st1.json) === JSON.stringify(baseline);
+        if (!same) await new Promise((r) => setTimeout(r, 2000));
+      }
       check('cleanup: public stats back to baseline', same, `before=${JSON.stringify(baseline)} after=${JSON.stringify(st1.json)}`);
     }
   } catch (e) {

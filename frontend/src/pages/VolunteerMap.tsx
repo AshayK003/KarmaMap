@@ -57,8 +57,8 @@ export function VolunteerMap() {
     geoError,
     geoLoading,
     setLocation,
-    useGps,
-    usePreset,
+    useGps: pickGps,
+    usePreset: pickPreset,
     setFromMap,
     setFromSearch,
     placeLabel,
@@ -73,6 +73,11 @@ export function VolunteerMap() {
   const [refreshCounter, setRefreshCounter] = useState(0);
   const lastSavedLoc = useRef<{ lat: number; lng: number } | null>(null);
   const debounceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // True once the volunteer explicitly picks a spot this session; the
+  // saved-location restore below must not override that choice (or a fresh
+  // GPS fix that beat it back).
+  const userPickedRef = useRef(false);
+  const sourceRef = useRef(source);
 
   const loadGigs = useCallback(async () => {
     setLoading(true);
@@ -151,6 +156,34 @@ export function VolunteerMap() {
   }, [debouncedLoadGigs, geoLoading, source]);
 
   useEffect(() => {
+    sourceRef.current = source;
+  }, [source]);
+
+  // Restore the volunteer's saved location (written on explicit picks) so a
+  // returning session without a GPS fix starts where they left off instead
+  // of the New Delhi preset. Skipped when the user already picked a spot
+  // this session, or when GPS already produced a fresher fix.
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      try {
+        const { data, error } = await supabase.rpc('get_my_location');
+        if (cancelled || error || !data?.length) return;
+        if (userPickedRef.current || sourceRef.current === 'gps') return;
+        const saved = data[0] as unknown as { lat: number; lng: number };
+        if (Number.isFinite(saved.lat) && Number.isFinite(saved.lng)) {
+          setLocation(saved.lat, saved.lng, 'cache');
+        }
+      } catch {
+        /* ignore: picker stays on GPS/preset as before */
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [setLocation]);
+
+  useEffect(() => {
     const channel = supabase
       .channel('volunteer-gig-changes')
       .on(
@@ -177,11 +210,11 @@ export function VolunteerMap() {
       <div className="border-b border-emerald-100/60 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm px-4 py-4">
         <div className="mx-auto max-w-7xl flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl font-black tracking-tight text-gray-900 dark:text-slate-100 flex items-center gap-1.5">
+            <h1 className="text-xl font-semibold tracking-tight text-gray-900 dark:text-slate-100 flex items-center gap-1.5">
               Discover Opportunities
               <svg
                 aria-hidden="true"
-                className="h-5 w-5 text-emerald-600 dark:text-emerald-400 animate-float"
+                className="h-5 w-5 text-emerald-600 dark:text-emerald-400 "
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -200,7 +233,7 @@ export function VolunteerMap() {
                 />
               </svg>
             </h1>
-            <p className="text-xs font-semibold text-gray-400 dark:text-slate-400 mt-0.5">
+            <p className="text-xs font-semibold text-gray-500 dark:text-slate-400 mt-0.5">
               Find volunteer gigs near you and make an impact today
             </p>
           </div>
@@ -233,7 +266,10 @@ export function VolunteerMap() {
               radiusMeters={radius}
               height="100%"
               pickMode
-              onMapClick={setFromMap}
+              onMapClick={(a, b) => {
+                userPickedRef.current = true;
+                setFromMap(a, b);
+              }}
               refreshCounter={refreshCounter}
             />
           </div>
@@ -247,16 +283,28 @@ export function VolunteerMap() {
               source={source}
               placeLabel={placeLabel}
               geoError={geoError}
-              onUseGps={useGps}
-              onPreset={usePreset}
-              onManualApply={(a, b) => setLocation(a, b, 'manual')}
-              onSearchSelect={setFromSearch}
+              onUseGps={() => {
+                userPickedRef.current = true;
+                pickGps();
+              }}
+              onPreset={(preset) => {
+                userPickedRef.current = true;
+                pickPreset(preset);
+              }}
+              onManualApply={(a, b) => {
+                userPickedRef.current = true;
+                setLocation(a, b, 'manual');
+              }}
+              onSearchSelect={(a, b, label) => {
+                userPickedRef.current = true;
+                setFromSearch(a, b, label);
+              }}
               mapHint="Tap the map to move your pin"
             />
 
             {/* Radius pills */}
             <Card className="p-4">
-              <p className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-slate-400 mb-3">
+              <p className="text-[10px] font-semibold text-gray-500 dark:text-slate-400 mb-3">
                 Search Radius
               </p>
               <div className="flex flex-wrap gap-2">
@@ -275,7 +323,7 @@ export function VolunteerMap() {
 
             {/* Sort mode */}
             <Card className="p-4">
-              <p className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-slate-400 mb-3">
+              <p className="text-[10px] font-semibold text-gray-500 dark:text-slate-400 mb-3">
                 Sort By
               </p>
               <div className="flex gap-2">
@@ -310,7 +358,7 @@ export function VolunteerMap() {
             {/* Category filters */}
             {allSkills.length > 0 && (
               <Card className="p-3">
-                <p className="text-[10px] font-extrabold uppercase tracking-widest text-gray-400 dark:text-slate-400 mb-2">
+                <p className="text-[10px] font-semibold text-gray-500 dark:text-slate-400 mb-2">
                   Filter by Category
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -346,11 +394,11 @@ export function VolunteerMap() {
             {/* Gig list in sidebar */}
             <div className="space-y-3">
               <div className="flex items-center justify-between px-0.5">
-                <h2 className="text-xs font-extrabold uppercase tracking-widest text-gray-400 dark:text-slate-400">
+                <h2 className="text-xs font-semibold text-gray-500 dark:text-slate-400">
                   {categoryFilter ? categoryFilter : 'All'} Opportunities
                 </h2>
                 {!loading && sortedGigs.length > 0 && (
-                  <span className="text-[10px] font-bold text-gray-400 dark:text-slate-400">
+                  <span className="text-[10px] font-bold text-gray-500 dark:text-slate-400">
                     {sortedGigs.length} results
                   </span>
                 )}
@@ -398,7 +446,7 @@ export function VolunteerMap() {
                       />
                     </svg>
                   </span>
-                  <p className="text-sm font-extrabold text-amber-900 dark:text-amber-200 mt-1">
+                  <p className="text-sm font-semibold text-amber-900 dark:text-amber-200 mt-1">
                     No {categoryFilter ? `${categoryFilter} ` : ''}gigs nearby
                   </p>
                   <ul className="text-xs font-semibold text-amber-700 dark:text-amber-300 text-left space-y-1.5 mt-2">
