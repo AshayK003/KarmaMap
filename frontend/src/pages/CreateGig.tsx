@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { z } from 'zod';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { FieldError } from '@/components/ui/field-error';
 import { Input } from '@/components/ui/input';
 import { LocationPicker } from '../components/LocationPicker';
 import { MapView } from '../components/MapView';
@@ -26,8 +27,6 @@ const schema = z.object({
 });
 
 type FormData = z.infer<typeof schema>;
-
-import { FieldError } from '@/components/ui/field-error';
 
 export function CreateGig() {
   const {
@@ -82,7 +81,7 @@ export function CreateGig() {
         gig_date: gigDate.toISOString(),
         location_label: placeLabel || undefined,
       });
-      toast.success('Gig created! Matching volunteers...');
+      toast.success('Gig created');
       navigate('/ngo/dashboard');
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Failed to create gig';
@@ -93,30 +92,31 @@ export function CreateGig() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      {/* ── Page Header ── */}
+      {/* Page header */}
       <div className="mb-8 border-b border-emerald-100/60 dark:border-slate-700 pb-6">
-        <h1 className="text-3xl font-black tracking-tight text-slate-800 dark:text-slate-100">
-          Create Volunteer Opportunity
+        <h1 className="text-3xl font-semibold tracking-tight text-slate-800 dark:text-slate-100">
+          Create a gig
         </h1>
-        <p className="text-sm font-semibold text-slate-400 mt-1">
-          Specify location coordinates and details to matching volunteers near you.
+        <p className="text-sm font-semibold text-slate-500 mt-1">
+          Add the location and details. Volunteers near you will see it on their map.
         </p>
       </div>
 
       <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-        {/* ─── Left Column: Geospatial Location Settings ─── */}
+        {/* Left column: location */}
         <div className="lg:col-span-5 space-y-4 lg:sticky lg:top-[76px]">
           <Card className="p-5 space-y-4">
             <div>
-              <h2 className="text-base font-black text-slate-800 dark:text-slate-100">
-                Geospatial Center
+              <h2 className="text-base font-semibold text-slate-800 dark:text-slate-100">
+                Location
               </h2>
-              <p className="text-[11px] font-bold text-slate-400 mt-0.5">
-                Volunteers within search range of this coordinate will see this opportunity.
+              <p className="text-[11px] font-bold text-slate-500 mt-0.5">
+                Volunteers within 500 m of this pin will see this gig.
               </p>
             </div>
 
             <LocationPicker
+              hideTitle
               lat={lat}
               lng={lng}
               source={source}
@@ -126,7 +126,7 @@ export function CreateGig() {
               onPreset={usePreset}
               onManualApply={(a, b) => setLocation(a, b, 'manual')}
               onSearchSelect={setFromSearch}
-              mapHint="Drag/Tap coordinates or use place search to position the gig pin."
+              mapHint="Click the map or search for a place to move the pin."
             />
 
             {showMap ? (
@@ -156,16 +156,16 @@ export function CreateGig() {
           </Card>
         </div>
 
-        {/* ─── Right Column: Opportunity Context Form ─── */}
+        {/* Right column: gig form */}
         <div className="lg:col-span-7">
           <Card className="p-6">
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" noValidate>
               <div>
-                <h2 className="text-base font-black text-slate-800 dark:text-slate-100">
-                  Opportunity Details
+                <h2 className="text-base font-semibold text-slate-800 dark:text-slate-100">
+                  Gig details
                 </h2>
-                <p className="text-[11px] font-bold text-slate-400 mt-0.5">
-                  Describe the role and target skillsets required for the event.
+                <p className="text-[11px] font-bold text-slate-500 mt-0.5">
+                  What will volunteers do, and what skills do they need?
                 </p>
               </div>
 
@@ -173,9 +173,9 @@ export function CreateGig() {
               <div>
                 <label
                   htmlFor="create-gig-title"
-                  className="block text-xs font-extrabold uppercase tracking-widest text-slate-400"
+                  className="block text-xs font-semibold text-slate-500"
                 >
-                  Gig Title
+                  Gig title
                 </label>
                 <Input
                   {...register('title')}
@@ -191,15 +191,15 @@ export function CreateGig() {
               <div>
                 <label
                   htmlFor="create-gig-desc"
-                  className="block text-xs font-extrabold uppercase tracking-widest text-slate-400"
+                  className="block text-xs font-semibold text-slate-500"
                 >
-                  Description & Impact Context
+                  Description
                 </label>
                 <textarea
                   {...register('description')}
                   id="create-gig-desc"
                   rows={5}
-                  placeholder="Detail what volunteers will do, requirements, meeting spots and other essential guidelines..."
+                  placeholder="What will volunteers do? Include the meeting point and anything to bring."
                   className="mt-2 w-full rounded-2xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-800 p-3 text-sm font-semibold text-slate-700 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 focus:border-emerald-500 focus:outline-hidden focus:ring-1 focus:ring-emerald-500"
                 />
                 <FieldError message={errors.description?.message} />
@@ -209,9 +209,9 @@ export function CreateGig() {
               <div>
                 <label
                   htmlFor="create-gig-skills"
-                  className="block text-xs font-extrabold uppercase tracking-widest text-slate-400"
+                  className="block text-xs font-semibold text-slate-500"
                 >
-                  Required Skills
+                  Required skills
                 </label>
                 <Input
                   {...register('required_skills')}
@@ -221,20 +221,20 @@ export function CreateGig() {
                   className="mt-2"
                 />
                 <FieldError message={errors.required_skills?.message} />
-                <p className="mt-1.5 text-[10px] font-bold text-slate-400 leading-normal">
-                  Volunteers with matching expertise chips will get score modifiers.
+                <p className="mt-1.5 text-[10px] font-bold text-slate-500 leading-normal">
+                  Separate skills with commas. Volunteers who have these skills rank higher.
                 </p>
               </div>
 
               {/* Dynamic Controls Grid */}
-              <div className="grid gap-4 sm:grid-cols-3">
+              <div className="grid gap-4 sm:grid-cols-2">
                 {/* Volunteers Count */}
                 <div>
                   <label
                     htmlFor="create-gig-spots"
-                    className="block text-xs font-extrabold uppercase tracking-widest text-slate-400"
+                    className="block text-xs font-semibold text-slate-500"
                   >
-                    Spots Available
+                    Spots available
                   </label>
                   <Input
                     {...register('volunteers_needed')}
@@ -254,12 +254,12 @@ export function CreateGig() {
                 <div>
                   <label
                     htmlFor="create-gig-date"
-                    className="block text-xs font-extrabold uppercase tracking-widest text-slate-400 mb-2"
+                    className="block text-xs font-semibold text-slate-500 mb-2"
                   >
-                    Gig Date
+                    Date
                   </label>
                   <div className="relative">
-                    <span className="absolute inset-y-0 left-3 flex items-center text-slate-400 pointer-events-none">
+                    <span className="absolute inset-y-0 left-3 flex items-center text-slate-500 pointer-events-none">
                       <svg
                         aria-hidden="true"
                         className="h-4 w-4"
@@ -290,7 +290,7 @@ export function CreateGig() {
                 <div>
                   <label
                     htmlFor="create-gig-duration"
-                    className="block text-xs font-extrabold uppercase tracking-widest text-slate-400"
+                    className="block text-xs font-semibold text-slate-500"
                   >
                     Duration (hours)
                   </label>
@@ -313,12 +313,12 @@ export function CreateGig() {
                 <div>
                   <label
                     htmlFor="create-gig-time"
-                    className="block text-xs font-extrabold uppercase tracking-widest text-slate-400 mb-2"
+                    className="block text-xs font-semibold text-slate-500 mb-2"
                   >
-                    Gig Time
+                    Time
                   </label>
                   <div className="relative">
-                    <span className="absolute inset-y-0 left-3 flex items-center text-slate-400 pointer-events-none">
+                    <span className="absolute inset-y-0 left-3 flex items-center text-slate-500 pointer-events-none">
                       <svg
                         aria-hidden="true"
                         className="h-4 w-4"

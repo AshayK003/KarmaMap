@@ -94,10 +94,10 @@ export function Signup() {
           <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 dark:bg-emerald-900/40 text-2xl text-emerald-700 dark:text-emerald-400 shadow-sm dark:shadow-none dark:shadow-slate-900/50 shadow-emerald-500/10">
             <Sprout className="h-6 w-6" />
           </span>
-          <h1 className="text-2xl font-black tracking-tight text-gray-900 dark:text-slate-100">
+          <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-slate-100">
             Create Account
           </h1>
-          <p className="text-xs font-semibold text-gray-400 dark:text-slate-400">
+          <p className="text-xs font-semibold text-gray-500 dark:text-slate-400">
             Join KarmaMap to start making a real community impact
           </p>
         </div>
@@ -105,37 +105,37 @@ export function Signup() {
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
           {/* Beautiful Segmented Role Toggles */}
           <div className="space-y-1.5">
-            <p className="text-xs font-bold text-gray-500 dark:text-slate-300 uppercase tracking-wider block">
+            <p className="text-xs font-bold text-gray-500 dark:text-slate-300 block">
               I am joining as a
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <button
                 type="button"
                 onClick={() => handleRoleSelect('volunteer')}
-                className={`flex flex-col items-center justify-center p-3.5 rounded-xl border-2 text-center transition-all duration-200 select-none ${
+                className={`flex flex-col items-center justify-center p-3.5 rounded-xl border-2 text-center transition-[color,background-color,border-color,opacity,transform] duration-200 select-none ${
                   role === 'volunteer'
                     ? 'border-emerald-600 bg-emerald-50/50 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-400 shadow-2xs dark:shadow-none dark:shadow-slate-900/50'
                     : 'border-slate-100 dark:border-slate-700 bg-slate-50/30 dark:bg-slate-800/40 text-slate-500 dark:text-slate-400 hover:bg-slate-100/50 dark:hover:bg-slate-700/50 hover:border-slate-200 dark:hover:border-slate-600'
                 }`}
               >
                 <Handshake className="h-5 w-5 mb-1" />
-                <span className="text-xs font-extrabold">Volunteer</span>
-                <span className="text-[10px] font-bold text-gray-400 dark:text-slate-400 mt-0.5 leading-tight">
+                <span className="text-xs font-semibold">Volunteer</span>
+                <span className="text-[10px] font-bold text-gray-500 dark:text-slate-400 mt-0.5 leading-tight">
                   Help out & earn points
                 </span>
               </button>
               <button
                 type="button"
                 onClick={() => handleRoleSelect('ngo')}
-                className={`flex flex-col items-center justify-center p-3.5 rounded-xl border-2 text-center transition-all duration-200 select-none ${
+                className={`flex flex-col items-center justify-center p-3.5 rounded-xl border-2 text-center transition-[color,background-color,border-color,opacity,transform] duration-200 select-none ${
                   role === 'ngo'
                     ? 'border-emerald-600 bg-emerald-50/50 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-400 shadow-2xs dark:shadow-none dark:shadow-slate-900/50'
                     : 'border-slate-100 dark:border-slate-700 bg-slate-50/30 dark:bg-slate-800/40 text-slate-500 dark:text-slate-400 hover:bg-slate-100/50 dark:hover:bg-slate-700/50 hover:border-slate-200 dark:hover:border-slate-600'
                 }`}
               >
                 <Building2 className="h-5 w-5 mb-1" />
-                <span className="text-xs font-extrabold">NGO / Cause</span>
-                <span className="text-[10px] font-bold text-gray-400 dark:text-slate-400 mt-0.5 leading-tight">
+                <span className="text-xs font-semibold">NGO / Cause</span>
+                <span className="text-[10px] font-bold text-gray-500 dark:text-slate-400 mt-0.5 leading-tight">
                   Post gigs & find help
                 </span>
               </button>
@@ -146,13 +146,13 @@ export function Signup() {
           <div className="space-y-1">
             <label
               htmlFor="signup-name"
-              className="text-xs font-bold text-gray-500 dark:text-slate-300 uppercase tracking-wider block"
+              className="text-xs font-bold text-gray-500 dark:text-slate-300 block"
             >
               Full Name
             </label>
             <div className="relative">
               <span
-                className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 select-none pointer-events-none"
+                className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 select-none pointer-events-none"
                 aria-hidden="true"
               >
                 <svg
@@ -175,8 +175,8 @@ export function Signup() {
                 id="signup-name"
                 type="text"
                 autoComplete="name"
-                placeholder="John Doe"
-                className="w-full pl-9 pr-4 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50/30 dark:bg-slate-800/40 text-gray-800 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 transition-all focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-emerald-500/10 focus:outline-none"
+                placeholder="Your full name"
+                className="w-full pl-9 pr-4 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50/30 dark:bg-slate-800/40 text-gray-800 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 transition-[color,background-color,border-color,opacity,transform] focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-emerald-500/10 focus:outline-none"
               />
             </div>
             {errors.name && (
@@ -207,13 +207,13 @@ export function Signup() {
           <div className="space-y-1">
             <label
               htmlFor="signup-email"
-              className="text-xs font-bold text-gray-500 dark:text-slate-300 uppercase tracking-wider block"
+              className="text-xs font-bold text-gray-500 dark:text-slate-300 block"
             >
               Email Address
             </label>
             <div className="relative">
               <span
-                className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 select-none pointer-events-none"
+                className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 select-none pointer-events-none"
                 aria-hidden="true"
               >
                 <svg
@@ -238,7 +238,7 @@ export function Signup() {
                 inputMode="email"
                 autoComplete="email"
                 placeholder="name@example.com"
-                className="w-full pl-9 pr-4 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50/30 dark:bg-slate-800/40 text-gray-800 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 transition-all focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-emerald-500/10 focus:outline-none"
+                className="w-full pl-9 pr-4 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50/30 dark:bg-slate-800/40 text-gray-800 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 transition-[color,background-color,border-color,opacity,transform] focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-emerald-500/10 focus:outline-none"
               />
             </div>
             {errors.email && (
@@ -269,13 +269,13 @@ export function Signup() {
           <div className="space-y-1">
             <label
               htmlFor="signup-password"
-              className="text-xs font-bold text-gray-500 dark:text-slate-300 uppercase tracking-wider block"
+              className="text-xs font-bold text-gray-500 dark:text-slate-300 block"
             >
               Password
             </label>
             <div className="relative">
               <span
-                className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 select-none pointer-events-none"
+                className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 select-none pointer-events-none"
                 aria-hidden="true"
               >
                 <svg
@@ -299,12 +299,12 @@ export function Signup() {
                 type={showPassword ? 'text' : 'password'}
                 autoComplete="new-password"
                 placeholder="••••••••"
-                className="w-full pl-9 pr-10 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50/30 dark:bg-slate-800/40 text-gray-800 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 transition-all focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-emerald-500/10 focus:outline-none"
+                className="w-full pl-9 pr-10 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50/30 dark:bg-slate-800/40 text-gray-800 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 transition-[color,background-color,border-color,opacity,transform] focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-emerald-500/10 focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 text-sm select-none transition-colors cursor-pointer"
+                className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 text-sm select-none transition-colors cursor-pointer"
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
                 {showPassword ? (
@@ -375,13 +375,13 @@ export function Signup() {
             <div className="space-y-1 animate-fade-in">
               <label
                 htmlFor="signup-skills"
-                className="text-xs font-bold text-gray-500 dark:text-slate-300 uppercase tracking-wider block"
+                className="text-xs font-bold text-gray-500 dark:text-slate-300 block"
               >
                 Skills (comma-separated)
               </label>
               <div className="relative">
                 <span
-                  className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 select-none pointer-events-none"
+                  className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 select-none pointer-events-none"
                   aria-hidden="true"
                 >
                   <svg
@@ -403,7 +403,7 @@ export function Signup() {
                   {...register('skills')}
                   id="signup-skills"
                   placeholder="teaching, gardening, first-aid"
-                  className="w-full pl-9 pr-4 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50/30 dark:bg-slate-800/40 text-gray-800 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 transition-all focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-emerald-500/10 focus:outline-none"
+                  className="w-full pl-9 pr-4 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50/30 dark:bg-slate-800/40 text-gray-800 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 transition-[color,background-color,border-color,opacity,transform] focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-emerald-500/10 focus:outline-none"
                 />
               </div>
             </div>
@@ -439,7 +439,7 @@ export function Signup() {
         </form>
 
         {/* Login Navigation Link */}
-        <p className="mt-6 text-center text-xs font-bold text-gray-400">
+        <p className="mt-6 text-center text-xs font-bold text-gray-500">
           Already have an account?{' '}
           <Link
             to="/login"

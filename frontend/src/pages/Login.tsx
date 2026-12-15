@@ -71,10 +71,10 @@ export function Login() {
           <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 dark:bg-emerald-900/40 text-2xl text-emerald-700 dark:text-emerald-400 shadow-sm dark:shadow-none dark:shadow-slate-900/50 shadow-emerald-500/10">
             <Sprout className="h-6 w-6" />
           </span>
-          <h1 className="text-2xl font-black tracking-tight text-gray-900 dark:text-slate-100">
+          <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-slate-100">
             Welcome Back
           </h1>
-          <p className="text-xs font-semibold text-gray-400 dark:text-slate-400">
+          <p className="text-xs font-semibold text-gray-500 dark:text-slate-400">
             Enter your credentials to access your KarmaMap hub
           </p>
         </div>
@@ -84,13 +84,13 @@ export function Login() {
           <div className="space-y-1">
             <label
               htmlFor="login-email"
-              className="text-xs font-bold text-gray-500 dark:text-slate-300 uppercase tracking-wider"
+              className="text-xs font-bold text-gray-500 dark:text-slate-300 "
             >
               Email Address
             </label>
             <div className="relative">
               <span
-                className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 select-none pointer-events-none"
+                className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 select-none pointer-events-none"
                 aria-hidden="true"
               >
                 <svg
@@ -115,7 +115,7 @@ export function Login() {
                 inputMode="email"
                 autoComplete="email"
                 placeholder="name@example.com"
-                className="w-full pl-9 pr-4 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50/30 dark:bg-slate-800/40 text-gray-800 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 transition-all focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-emerald-500/10 focus:outline-none"
+                className="w-full pl-9 pr-4 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50/30 dark:bg-slate-800/40 text-gray-800 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 transition-[color,background-color,border-color,opacity,transform] focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-emerald-500/10 focus:outline-none"
               />
             </div>
             <FieldError
@@ -143,13 +143,13 @@ export function Login() {
           <div className="space-y-1">
             <label
               htmlFor="login-password"
-              className="text-xs font-bold text-gray-500 dark:text-slate-300 uppercase tracking-wider"
+              className="text-xs font-bold text-gray-500 dark:text-slate-300 "
             >
               Password
             </label>
             <div className="relative">
               <span
-                className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 select-none pointer-events-none"
+                className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500 select-none pointer-events-none"
                 aria-hidden="true"
               >
                 <svg
@@ -173,12 +173,12 @@ export function Login() {
                 type={showPassword ? 'text' : 'password'}
                 autoComplete="current-password"
                 placeholder="••••••••"
-                className="w-full pl-9 pr-10 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50/30 dark:bg-slate-800/40 text-gray-800 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 transition-all focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-emerald-500/10 focus:outline-none"
+                className="w-full pl-9 pr-10 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50/30 dark:bg-slate-800/40 text-gray-800 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 transition-[color,background-color,border-color,opacity,transform] focus:border-emerald-500 focus:bg-white dark:focus:bg-slate-800 focus:ring-4 focus:ring-emerald-500/10 focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 text-sm select-none transition-colors cursor-pointer"
+                className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 text-sm select-none transition-colors cursor-pointer"
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
                 {showPassword ? (
@@ -271,7 +271,7 @@ export function Login() {
         </form>
 
         {/* Signup Navigation Link */}
-        <p className="mt-6 text-center text-xs font-bold text-gray-400">
+        <p className="mt-6 text-center text-xs font-bold text-gray-500">
           New to the community?{' '}
           <Link
             to="/signup"

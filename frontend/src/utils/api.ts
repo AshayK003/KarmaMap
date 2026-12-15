@@ -60,7 +60,9 @@ export async function apiFetch<T>(path: string, options: RequestInit = {}): Prom
   };
 
   const base = getBase();
-  const urls = base ? [base + path] : [`${DIRECT_API}${path}`, path];
+  // Same-origin first (Vite proxy in dev, Vercel rewrite in prod); the direct
+  // localhost URL is only a fallback for dev setups without the proxy.
+  const urls = base ? [base + path] : [path, `${DIRECT_API}${path}`];
 
   const delays = [500, 1000, 2000];
   let lastErr: unknown;

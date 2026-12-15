@@ -6,10 +6,7 @@ interface PlaceSearchProps {
   placeholder?: string;
 }
 
-export function PlaceSearch({
-  onSelect,
-  placeholder = 'Search city, area, or address…',
-}: PlaceSearchProps) {
+export function PlaceSearch({ onSelect, placeholder = 'Search' }: PlaceSearchProps) {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<PlaceResult[]>([]);
   const [open, setOpen] = useState(false);
@@ -85,7 +82,7 @@ export function PlaceSearch({
         className="mt-1 w-full rounded-lg border border-emerald-200 px-3 py-2.5 text-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
         autoComplete="off"
       />
-      {loading && <p className="mt-1 text-xs text-gray-400 dark:text-slate-500">Searching…</p>}
+      {loading && <p className="mt-1 text-xs text-gray-500 dark:text-slate-400">Searching…</p>}
       {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
       {open && results.length > 0 && (
         <ul className="absolute z-50 mt-1 max-h-56 w-full overflow-auto rounded-lg border border-gray-200 bg-white py-1 shadow-lg dark:border-slate-700 dark:bg-slate-800 dark:shadow-none dark:shadow-slate-900/50">
@@ -102,7 +99,7 @@ export function PlaceSearch({
           ))}
         </ul>
       )}
-      <p className="mt-1 text-[10px] sm:text-xs text-gray-400 dark:text-slate-500">
+      <p className="mt-1 text-[10px] sm:text-xs text-gray-500 dark:text-slate-400">
         Powered by OpenStreetMap (Photon) · type 3+ letters
       </p>
     </div>

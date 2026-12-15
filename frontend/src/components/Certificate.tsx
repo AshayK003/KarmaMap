@@ -67,7 +67,7 @@ export function Certificate({
               <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
               {completedDate}
             </span>
-            <span className="font-mono tracking-wider text-slate-400">ID {certificateId}</span>
+            <span className="font-mono tracking-wider text-slate-500">ID {certificateId}</span>
           </div>
 
           <div className="mx-auto my-6 h-px w-full max-w-xs bg-slate-200" />
@@ -96,7 +96,7 @@ export function Certificate({
               Verified by KarmaMap
             </p>
             {verifyUrl && (
-              <p className="max-w-xs break-all font-mono text-[10px] text-slate-400">
+              <p className="max-w-xs break-all font-mono text-[10px] text-slate-500">
                 Verify at {verifyUrl.replace(/^https?:\/\//, '')}
               </p>
             )}

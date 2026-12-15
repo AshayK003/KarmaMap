@@ -82,8 +82,85 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   participation-photos storage bucket at the schema layer. E2E lifecycle +
   matching scripts committed under `backend/scripts/` and run in CI
   (self-cleaning test users).
+- Migration 30 makes the location revoke effective: migration 28's column
+  revoke was insufficient against Supabase's table-level SELECT grants
+  (verified live — anon could still read coordinates). Table-level SELECT on
+  profiles replaced with explicit column grants excluding location;
+  AuthContext now selects explicit columns (PostgREST `*` expansion fails on
+  revoked columns). Migrations 25–28 + 30 applied to cloud via Management
+  API and verified live; 29 (payments drop) deliberately not applied.
+- Phase-3: dependency majors upgraded — backend express 5 / helmet 9 /
+  zod 4 / express-rate-limit 8 (audit now 0 findings), frontend zod 4 +
+  @hookform/resolvers 7 (audit high cleared; remaining frontend findings
+  are dev/build-only). Certificate modal extracted from VolunteerPortfolio
+  into `components/CertificateModal.tsx` (behavior verified in browser).
+- Discovery-map travel modes and status glyphs now use Lucide icons
+  (`Footprints`/`Bike`/`Car`, `Leaf` for CO₂ saved, `MapPin`, `Star`,
+  `Check`, `X`) instead of emoji/unicode glyphs; org chart aligned to the
+  emerald/teal brand gradient; signup placeholder neutralized.
+- Home hero restructured (unslop): asymmetric split with a live Leaflet map
+  preview (gig pins + dashed route line, non-interactive) beside
+  left-aligned copy, replacing the centered stack; features de-templated
+  from three equal cards to editorial rows. Sections/copy order preserved.
+- Avatars are now local initials (DiceBear external API removed, CSP
+  `img-src` host dropped with it); OG/Twitter meta tags and PWA 192/512 PNG
+  icons added; CSP `script-src` is env-split via `VITE_CSP_SCRIPT`
+  (`.env.development` keeps `'unsafe-inline'` for Vite HMR, production
+  builds ship `script-src 'self'` only — verified in `dist/index.html`).
+- GPS-denied map loads no longer overwrite the volunteer's saved profile
+  location with the New Delhi default center: `useGeolocation` now reports a
+  fix kind (`gps`/`cache`/`default`) and the picker derives `preset` for the
+  fallback, so only real GPS/manual/search picks sync to the profile
+  (regression tests added). Also: nested Link>Button interactives converted
+  to single semantic links via `buttonVariants`, certificate modal gains
+  Escape-to-close + focus trap/initial focus, `apiFetch` tries the
+  same-origin proxy before the direct localhost URL, NGO analytics fallback
+  chunks its `.in()` lists, and the CI E2E step skips gracefully when secrets
+  are unavailable (fork PRs).
+- NGO side unslop/UX pass (mirrors the volunteer-side pass): `NgoDashboard`
+  decomposed — donation settings (`components/ngo/DonationSettingsCard`) and
+  the gig search/filter/list (`components/ngo/GigManagementList`) extracted
+  with state/handlers moving with them; page 511 → ~170 lines. Glass chart
+  card, blur blob, rainbow stat-card top bars, page-background gradient, and
+  every inline SVG on NGO surfaces replaced with solid surfaces and Lucide
+  icons; headings/labels sentence-cased and jargon removed ("Geospatial
+  Center", "transition status checkpoints", "score modifiers" → plain copy).
+  Create Gig's four numeric fields now use a 2×2 grid (was 3+1), and the
+  travel-mode picker only renders on maps that have gigs to route to.
+  `window.confirm` on Close gig replaced with an inline two-step confirm;
+  the public NGO donate control is a single semantic link (was a button
+  nested in an anchor) and keeps the UPI deep link in-tab. Donation settings
+  now sync the UPI input with the loaded profile, disable Save when
+  unchanged, refresh the profile after save/upload, and restrict QR uploads
+  to the PNG/JPEG/WebP types the service accepts. Navbar CTA unified to
+  "Create a Gig" (was "Create Opportunity").
+- NGO loading/empty/error states are honest now: the gig list shows a
+  spinner instead of flashing "no gigs" before the first fetch settles
+  (`useRealtimeGigs` exposes `loading`), org pages show a calm "Not a
+  member" state instead of an unavailable/red-alarm error with a pointless
+  retry, and the public NGO page distinguishes load failures (with retry)
+  from a genuinely missing profile. Org CSV export escapes quotes and
+  neutralises spreadsheet formula injection in volunteer/gig names.
 
 ### Fixed
+
+- Volunteer map now restores the saved profile location on load (via the
+  `get_my_location()` RPC, source shown as "last known location"): explicit
+  picks were persisted but never read back, so a returning volunteer without
+  a GPS fix landed on the New Delhi preset and saw no gigs. The restore
+  never overrides an explicit pick made this session or a fresher GPS fix.
+- Gig detail CTA is participation-aware: it now loads the viewer's own
+  participation and shows "Complete this gig" + "Leave gig" (inline
+  two-step confirm, backed by `PATCH /api/participations/:id/leave`) when
+  joined, a disabled "Completed — nice work" when completed, and disabled
+  "All spots filled" / closed / already-started states instead of offering
+  Join. Previously every volunteer saw an enabled Join button and learned
+  about duplicates from the error toast; there was no way to leave from the
+  UI at all. Logged-out visitors hitting the RLS-hidden gig now get a
+  "Sign in to view this gig" prompt instead of a bare not-found.
+- Lifecycle E2E script sets the test volunteer's location through the
+  `update_profile_location` RPC (the app path) instead of a raw GeoJSON
+  PATCH, which PostgREST rejects with a 500.
 
 - Volunteer discovery map invisible on mobile: the map wrapper's `flex-1`
   in the single-column layout collapsed the percentage-height map to 0px

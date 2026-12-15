@@ -36,11 +36,14 @@ export async function uploadNgoQrCode(file: File, userId: string): Promise<strin
 }
 
 export async function fetchPublicNgoProfile(id: string): Promise<Profile | null> {
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from('profiles')
     .select('id, name, bio, upi_id, upi_qr_url, created_at')
     .eq('id', id)
     .eq('role', 'ngo')
     .single();
+  // PGRST116 = no matching row: a missing NGO, not a load failure. Any other
+  // error (network, permissions) must surface so callers can show a retry state.
+  if (error && error.code !== 'PGRST116') throw error;
   return data as Profile | null;
 }

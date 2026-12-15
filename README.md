@@ -235,7 +235,7 @@ cd frontend && npm test
 npm run test:watch
 ```
 
-Both use **Vitest** as the test runner. Backend API tests use **Supertest** for HTTP assertions. Current suite: **158 backend + 68 frontend tests**, all passing in CI.
+Both use **Vitest** as the test runner. Backend API tests use **Supertest** for HTTP assertions. Current suite: **159 backend + 69 frontend tests**, all passing in CI, plus self-cleaning cloud E2E scripts (`backend/scripts/e2e-*.mjs`, run in CI).
 
 > **Note on migrations:** files 00–12 are numbered historically; applying them in filename order on a fresh project yields the full schema (RLS policies, atomic `join_gig`/`complete_participation` functions, public stats RPC, storage buckets). Files 13–16 harden row-level security and make join/complete flows atomic — apply them after the base schema on any existing database.
 

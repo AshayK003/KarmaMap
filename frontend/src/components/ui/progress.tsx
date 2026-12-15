@@ -18,10 +18,10 @@ export function Progress({ value, className, indicatorClassName }: ProgressProps
     >
       <div
         className={cn(
-          'h-full rounded-full transition-all duration-500',
-          indicatorClassName ?? 'bg-gradient-to-r from-emerald-500 to-teal-500',
+          'h-full origin-left rounded-full transition-transform duration-500',
+          indicatorClassName ?? 'bg-emerald-500',
         )}
-        style={{ width: `${clamped}%` }}
+        style={{ transform: `scaleX(${clamped / 100})` }}
       />
     </div>
   );

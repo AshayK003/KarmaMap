@@ -64,7 +64,7 @@ describe('Home copy', () => {
 
   it('keeps one primary CTA with the NGO path as a quiet link', async () => {
     renderHome();
-    expect(await screen.findByRole('button', { name: /join as volunteer/i })).toBeTruthy();
+    expect(await screen.findByRole('link', { name: /join as volunteer/i })).toBeTruthy();
     expect(screen.getByRole('link', { name: /list your organization/i })).toBeTruthy();
     expect(screen.queryByRole('button', { name: /register ngo/i })).toBeNull();
   });

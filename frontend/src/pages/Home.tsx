@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
+import { buttonVariants } from '@/components/ui/button';
+import { HeroMapPreview } from '../components/HeroMapPreview';
+
 import { useAuth } from '../context/AuthContext';
 import { supabase } from '../lib/supabase';
 import { logger } from '../utils/logger';
@@ -55,84 +55,78 @@ export function Home() {
   }, []);
 
   return (
-    <div className="relative min-h-[calc(100vh-64px)] overflow-hidden bg-gradient-to-b from-emerald-50/20 via-slate-50 to-white dark:from-slate-900 dark:via-slate-900 dark:to-slate-900">
-      {/* Glow Blur Blobs */}
-      <div className="absolute top-1/4 left-1/10 h-72 w-72 rounded-full bg-emerald-400/10 blur-3xl pointer-events-none" />
-      <div className="absolute top-1/3 right-1/10 h-96 w-96 rounded-full bg-teal-400/10 blur-3xl pointer-events-none animate-float" />
-
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28 relative z-10">
+    <div className="relative min-h-[calc(100vh-64px)] overflow-hidden bg-slate-50 dark:bg-slate-900">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
         {/* ─── Hero Section ─── */}
-        <section className="text-center space-y-6">
-          <Badge variant="default" className="px-3.5 py-1 text-xs gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            Real gigs near you
-          </Badge>
-
-          <h1 className="text-3xl font-black tracking-tight text-slate-800 dark:text-slate-100 sm:text-6xl max-w-4xl mx-auto leading-[1.1] text-balance">
-            Volunteer Locally.
-            <br />
-            <span className="bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
-              Impact Globally.
+        <section className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="space-y-6 text-left">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              Real gigs near you
             </span>
-          </h1>
 
-          <p className="mx-auto max-w-2xl text-base sm:text-lg font-medium text-slate-500 dark:text-slate-400 leading-relaxed">
-            Find volunteer gigs near you, matched to your skills. Give a few hours, build real
-            experience, and earn a verified record of your impact.
-          </p>
+            <h1 className="text-3xl font-semibold tracking-tight text-slate-800 dark:text-slate-100 sm:text-6xl leading-[1.1] text-balance">
+              Volunteer Locally.
+              <br />
+              <span className="text-emerald-600 dark:text-emerald-400">Impact Globally.</span>
+            </h1>
 
-          {user && profile ? (
-            <div className="pt-4">
-              <Link to={profile.role === 'ngo' ? '/ngo/dashboard' : '/map'}>
-                <Button size="lg">
+            <p className="max-w-xl text-base sm:text-lg font-medium text-slate-500 dark:text-slate-400 leading-relaxed">
+              Find volunteer gigs near you, matched to your skills. Give a few hours, build real
+              experience, and earn a verified record of your impact.
+            </p>
+
+            {user && profile ? (
+              <div className="pt-2">
+                <Link
+                  to={profile.role === 'ngo' ? '/ngo/dashboard' : '/map'}
+                  className={buttonVariants({ size: 'lg' })}
+                >
                   Go to {profile.role === 'ngo' ? 'NGO Dashboard' : 'Discovery Map'}
-                </Button>
-              </Link>
-            </div>
-          ) : (
-            <div className="pt-4 flex flex-col justify-center items-center gap-3">
-              <Link to="/signup?role=volunteer">
-                <Button variant="secondary" size="lg" className="w-full sm:w-auto">
+                </Link>
+              </div>
+            ) : (
+              <div className="pt-2 flex flex-col items-start gap-3">
+                <Link
+                  to="/signup?role=volunteer"
+                  className={`${buttonVariants({ variant: 'secondary', size: 'lg' })} w-full sm:w-auto`}
+                >
                   Join as Volunteer
-                </Button>
-              </Link>
-              <Link
-                to="/signup?role=ngo"
-                className="text-xs font-bold text-slate-400 hover:text-emerald-600 dark:text-slate-500 dark:hover:text-emerald-400 transition-colors"
-              >
-                Are you an NGO? List your organization
-              </Link>
-            </div>
-          )}
+                </Link>
+                <Link
+                  to="/signup?role=ngo"
+                  className="text-xs font-bold text-slate-500 hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400 transition-colors"
+                >
+                  Are you an NGO? List your organization
+                </Link>
+              </div>
+            )}
+          </div>
+
+          <HeroMapPreview />
         </section>
 
         {/* ─── Stats Grid Section ─── */}
         {/* Hidden on all-zero data: zeros signal emptiness and hurt trust. */}
         {(statsFailed || stats.totalHours + stats.openGigs + stats.ngoCount > 0) && (
-          <section className="mt-20 border-y border-slate-100 dark:border-slate-700 py-10 bg-white/40 dark:bg-slate-800/40 backdrop-blur-xs rounded-3xl px-6 grid gap-8 sm:grid-cols-3 text-center">
+          <section className="mt-20 border-y border-slate-100 dark:border-slate-700 py-10 bg-white dark:bg-slate-800 rounded-2xl px-6 grid gap-8 sm:grid-cols-3 text-center">
             <div>
-              <p className="text-3xl sm:text-4xl font-black text-slate-800 dark:text-slate-100">
+              <p className="text-3xl sm:text-4xl font-semibold tabular-nums text-slate-800 dark:text-slate-100">
                 {statsFailed ? '—' : `${stats.totalHours.toLocaleString()}+`}
               </p>
-              <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-1">
-                Hours Logged
-              </p>
+              <p className="text-xs font-bold text-slate-500 mt-1">Hours Logged</p>
             </div>
             <div className="border-y sm:border-y-0 sm:border-x border-slate-100 dark:border-slate-700 py-6 sm:py-0">
-              <p className="text-3xl sm:text-4xl font-black text-emerald-600 dark:text-emerald-400">
+              <p className="text-3xl sm:text-4xl font-semibold tabular-nums text-emerald-600 dark:text-emerald-400">
                 {statsFailed ? '—' : `${stats.openGigs}+`}
               </p>
-              <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-1">
-                Open Opportunities
-              </p>
+              <p className="text-xs font-bold text-slate-500 mt-1">Open Opportunities</p>
             </div>
             <div>
-              <p className="text-3xl sm:text-4xl font-black text-slate-800 dark:text-slate-100">
+              <p className="text-3xl sm:text-4xl font-semibold tabular-nums text-slate-800 dark:text-slate-100">
                 {statsFailed ? '—' : `${stats.ngoCount}+`}
               </p>
-              <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-1">
-                Verified Partners
-              </p>
+              <p className="text-xs font-bold text-slate-500 mt-1">Verified Partners</p>
             </div>
           </section>
         )}
@@ -140,12 +134,12 @@ export function Home() {
         {/* ─── Features Grid ─── */}
         <section className="mt-20">
           <div className="text-center max-w-xl mx-auto mb-12">
-            <h2 className="text-2xl font-black text-slate-800 dark:text-slate-100 sm:text-3xl">
+            <h2 className="text-2xl font-semibold text-slate-800 dark:text-slate-100 sm:text-3xl">
               How KarmaMap works
             </h2>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-3">
+          <div className="mx-auto max-w-3xl divide-y divide-slate-200 dark:divide-slate-700 border-y border-slate-200 dark:border-slate-700">
             {[
               {
                 title: 'Map Discovery',
@@ -208,20 +202,19 @@ export function Home() {
                 ),
               },
             ].map((f) => (
-              <Card
-                key={f.title}
-                className="group p-6 hover:shadow-md dark:shadow-none dark:shadow-slate-900/50 hover:border-emerald-100/50 transition-all duration-200"
-              >
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 group-hover:scale-105 transition-transform duration-200">
+              <div key={f.title} className="flex items-start gap-5 py-7">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400">
                   {f.svg}
                 </div>
-                <h3 className="mt-4 text-base font-extrabold text-slate-800 dark:text-slate-100">
-                  {f.title}
-                </h3>
-                <p className="mt-2 text-xs font-semibold text-slate-500 dark:text-slate-400 leading-normal">
-                  {f.desc}
-                </p>
-              </Card>
+                <div>
+                  <h3 className="text-base font-semibold text-slate-800 dark:text-slate-100">
+                    {f.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm font-medium text-slate-500 dark:text-slate-400 leading-relaxed">
+                    {f.desc}
+                  </p>
+                </div>
+              </div>
             ))}
           </div>
         </section>
