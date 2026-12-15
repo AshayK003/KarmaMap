@@ -13,13 +13,33 @@ export default defineConfig({
   build: {
     target: 'es2020',
     cssMinify: 'lightningcss',
+    // Function form (not the object map): Vite 8 / Rolldown accepts only the
+    // function signature. Works on Rollup (Vite 7) too.
     rollupOptions: {
       output: {
-        manualChunks: {
-          'vendor-leaflet': ['leaflet', 'react-leaflet', 'react-leaflet-cluster'],
-          'vendor-charts': ['recharts'],
-          'vendor-supabase': ['@supabase/supabase-js'],
-          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+        manualChunks(id) {
+          const normalized = id.replace(/\\/g, '/');
+          if (
+            normalized.includes('node_modules/leaflet') ||
+            normalized.includes('node_modules/react-leaflet')
+          ) {
+            return 'vendor-leaflet';
+          }
+          if (normalized.includes('node_modules/recharts')) {
+            return 'vendor-charts';
+          }
+          if (normalized.includes('node_modules/@supabase/supabase-js')) {
+            return 'vendor-supabase';
+          }
+          if (
+            normalized.includes('node_modules/react/') ||
+            normalized.includes('node_modules/react-dom/') ||
+            normalized.includes('node_modules/react-router-dom/') ||
+            normalized.includes('node_modules/react-router/')
+          ) {
+            return 'vendor-react';
+          }
+          return undefined;
         },
       },
     },

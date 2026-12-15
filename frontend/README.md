@@ -24,16 +24,16 @@ npm run test       # Vitest (36 tests)
 
 ## Key Dependencies
 
-| Package | Purpose |
-|---|---|
+| Package                               | Purpose                  |
+| ------------------------------------- | ------------------------ |
 | react-leaflet + react-leaflet-cluster | Map, markers, clustering |
-| @supabase/supabase-js | Auth + anon reads |
-| recharts | Analytics charts |
-| canvas-confetti | Certificate celebration |
-| sonner | Toast notifications |
-| vite-plugin-pwa | PWA + OSM tile caching |
-| date-fns | Date formatting |
-| tailwindcss v4 | Styling |
+| @supabase/supabase-js                 | Auth + anon reads        |
+| recharts                              | Analytics charts         |
+| canvas-confetti                       | Certificate celebration  |
+| sonner                                | Toast notifications      |
+| vite-plugin-pwa                       | PWA + OSM tile caching   |
+| date-fns                              | Date formatting          |
+| tailwindcss v4                        | Styling                  |
 
 ## Project Structure
 
