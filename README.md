@@ -30,16 +30,16 @@ KarmaMap is a production-grade PWA that bridges the gap between NGOs needing ski
 
 ## Tech Stack
 
-| Layer | Technologies |
-|-------|-------------|
-| **Frontend** | React 19, TypeScript, Vite, React Router 7, Tailwind CSS, Leaflet, Recharts |
-| **Backend** | Express 4, TypeScript, Zod validation, Pino logging, Rate limiting |
-| **Database** | Supabase (PostgreSQL + PostGIS), Row-Level Security |
-| **Maps & Geo** | Leaflet, react-leaflet, OSRM routing, PostGIS geography |
-| **Auth** | Supabase Auth (email/password) |
-| **Testing** | Vitest, Supertest |
-| **Linting** | Biome |
-| **Infra** | Docker, Vercel, supabase/migrations |
+| Layer          | Technologies                                                                |
+| -------------- | --------------------------------------------------------------------------- |
+| **Frontend**   | React 19, TypeScript, Vite, React Router 7, Tailwind CSS, Leaflet, Recharts |
+| **Backend**    | Express 4, TypeScript, Zod validation, Pino logging, Rate limiting          |
+| **Database**   | Supabase (PostgreSQL + PostGIS), Row-Level Security                         |
+| **Maps & Geo** | Leaflet, react-leaflet, OSRM routing, PostGIS geography                     |
+| **Auth**       | Supabase Auth (email/password)                                              |
+| **Testing**    | Vitest, Supertest                                                           |
+| **Linting**    | Biome                                                                       |
+| **Infra**      | Docker, Vercel, supabase/migrations                                         |
 
 ## Architecture Overview
 
@@ -69,6 +69,7 @@ KarmaMap is a production-grade PWA that bridges the gap between NGOs needing ski
 ```
 
 **Key decisions:**
+
 - **Reads via anon client** — Frontend queries Supabase directly for reads via RPCs and SELECTs. Only writes route through the backend.
 - **Backend writes via `service_role`** — The Express backend uses Supabase's `service_role` key for writes, bypassing RLS intentionally. This key is never exposed to the client.
 - **Graceful degradation** — Matching, email notifications, and karma awards all degrade gracefully when their dependencies are unavailable.
@@ -82,6 +83,7 @@ final_score = 0.5 × proximityScore + 0.5 × skillOverlap
 ```
 
 The matching service (`backend/src/lib/matchingService.ts`) uses a **two-tier fallback**:
+
 1. **Primary** — `nearby_volunteers_for_gig` RPC (PostGIS proximity + skill scoring)
 2. **Fallback** — Profiles scored by real haversine distance from stored coordinates against the requested radius (no redundant RPC retry)
 
@@ -133,23 +135,23 @@ npm run dev    # → http://localhost:5173 (proxies /api → backend)
 
 #### Backend (`backend/.env`)
 
-| Variable | Required | Default | Description |
-|----------|----------|---------|-------------|
-| `PORT` | No | 3001 | Server port |
-| `SUPABASE_URL` | **Yes** | — | Supabase project URL |
-| `SUPABASE_SERVICE_ROLE_KEY` | **Yes** | — | Secret key — never commit |
-| `FRONTEND_URL` | No | `http://localhost:5173` | CORS origin |
-| `EMAILJS_PUBLIC_KEY` | No | — | EmailJS public key |
-| `EMAILJS_SERVICE_ID` | No | — | EmailJS service ID |
-| `EMAILJS_TEMPLATE_ID` | No | — | EmailJS template ID |
+| Variable                    | Required | Default                 | Description               |
+| --------------------------- | -------- | ----------------------- | ------------------------- |
+| `PORT`                      | No       | 3001                    | Server port               |
+| `SUPABASE_URL`              | **Yes**  | —                       | Supabase project URL      |
+| `SUPABASE_SERVICE_ROLE_KEY` | **Yes**  | —                       | Secret key — never commit |
+| `FRONTEND_URL`              | No       | `http://localhost:5173` | CORS origin               |
+| `EMAILJS_PUBLIC_KEY`        | No       | —                       | EmailJS public key        |
+| `EMAILJS_SERVICE_ID`        | No       | —                       | EmailJS service ID        |
+| `EMAILJS_TEMPLATE_ID`       | No       | —                       | EmailJS template ID       |
 
 #### Frontend (`frontend/.env`)
 
-| Variable | Required | Default | Description |
-|----------|----------|---------|-------------|
-| `VITE_SUPABASE_URL` | **Yes** | — | Supabase project URL |
-| `VITE_SUPABASE_ANON_KEY` | **Yes** | — | Supabase anon key |
-| `VITE_API_URL` | No | `/api` | Backend URL (proxied in dev) |
+| Variable                 | Required | Default | Description                  |
+| ------------------------ | -------- | ------- | ---------------------------- |
+| `VITE_SUPABASE_URL`      | **Yes**  | —       | Supabase project URL         |
+| `VITE_SUPABASE_ANON_KEY` | **Yes**  | —       | Supabase anon key            |
+| `VITE_API_URL`           | No       | `/api`  | Backend URL (proxied in dev) |
 
 ### Build for Production
 
@@ -162,38 +164,38 @@ cd frontend && npm run build     # → dist/ (static SPA)
 
 ### Pages
 
-| Path | Page | Access |
-|------|------|--------|
-| `/` | Home Landing | Public |
-| `/login` / `/signup` | Auth | Public |
-| `/map` | Discovery Map | Volunteer |
-| `/portfolio` | My Portfolio | Volunteer |
-| `/p/:slug` | Public Portfolio | Public |
-| `/gigs/:id` | Gig Detail | Public |
-| `/gigs/:id/participate` | Participate / Complete | Volunteer |
-| `/ngo/dashboard` | NGO Dashboard | NGO |
-| `/ngo/create-gig` | Create Gig | NGO |
-| `/ngo/:id` | Public NGO Profile | Public |
-| `/organization/dashboard` | Organization Dashboard | Org Member |
-| `/organization/manage` | Organization Manage | Org Admin |
-| `/leaderboard` | Leaderboard | Authenticated |
+| Path                      | Page                   | Access        |
+| ------------------------- | ---------------------- | ------------- |
+| `/`                       | Home Landing           | Public        |
+| `/login` / `/signup`      | Auth                   | Public        |
+| `/map`                    | Discovery Map          | Volunteer     |
+| `/portfolio`              | My Portfolio           | Volunteer     |
+| `/p/:slug`                | Public Portfolio       | Public        |
+| `/gigs/:id`               | Gig Detail             | Public        |
+| `/gigs/:id/participate`   | Participate / Complete | Volunteer     |
+| `/ngo/dashboard`          | NGO Dashboard          | NGO           |
+| `/ngo/create-gig`         | Create Gig             | NGO           |
+| `/ngo/:id`                | Public NGO Profile     | Public        |
+| `/organization/dashboard` | Organization Dashboard | Org Member    |
+| `/organization/manage`    | Organization Manage    | Org Admin     |
+| `/leaderboard`            | Leaderboard            | Authenticated |
 
 ### API Endpoints
 
-| Method | Path | Role | Description |
-|--------|------|------|-------------|
-| GET | `/health` | — | Health check |
-| POST | `/api/gigs` | ngo | Create gig + trigger matching |
-| GET | `/api/gigs/analytics` | ngo | Dashboard analytics |
-| POST | `/api/gigs/:gigId/match` | ngo | Manual re-match |
-| PATCH | `/api/gigs/:gigId/feature` | ngo | Feature gig (N hours) |
-| PATCH | `/api/gigs/:gigId/status` | ngo | Lifecycle transition (409 on illegal move) |
-| POST | `/api/participations/join/:gigId` | volunteer | Join gig (409 on duplicate) |
-| PATCH | `/api/participations/:id/complete` | volunteer | Complete + award karma |
-| PATCH | `/api/ngo/upi` | ngo | Update UPI ID / QR URL |
-| GET | `/api/organizations/analytics` | — | CSR analytics |
-| POST | `/api/organizations/opt-in` | — | Toggle data-sharing opt-in |
-| POST | `/api/organizations/members` | admin | Add organization member |
+| Method | Path                               | Role      | Description                                |
+| ------ | ---------------------------------- | --------- | ------------------------------------------ |
+| GET    | `/health`                          | —         | Health check                               |
+| POST   | `/api/gigs`                        | ngo       | Create gig + trigger matching              |
+| GET    | `/api/gigs/analytics`              | ngo       | Dashboard analytics                        |
+| POST   | `/api/gigs/:gigId/match`           | ngo       | Manual re-match                            |
+| PATCH  | `/api/gigs/:gigId/feature`         | ngo       | Feature gig (N hours)                      |
+| PATCH  | `/api/gigs/:gigId/status`          | ngo       | Lifecycle transition (409 on illegal move) |
+| POST   | `/api/participations/join/:gigId`  | volunteer | Join gig (409 on duplicate)                |
+| PATCH  | `/api/participations/:id/complete` | volunteer | Complete + award karma                     |
+| PATCH  | `/api/ngo/upi`                     | ngo       | Update UPI ID / QR URL                     |
+| GET    | `/api/organizations/analytics`     | —         | CSR analytics                              |
+| POST   | `/api/organizations/opt-in`        | —         | Toggle data-sharing opt-in                 |
+| POST   | `/api/organizations/members`       | admin     | Add organization member                    |
 
 ## Project Structure
 
@@ -263,6 +265,7 @@ The Express server deploys via the included `render.yaml` (Docker runtime, healt
 We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
 
 In short:
+
 1. Open an issue before starting architectural work
 2. Branch from `main`: `git checkout -b feature/my-change`
 3. Run `npm run lint` (Biome) before committing
@@ -270,12 +273,14 @@ In short:
 5. Open a PR
 
 ### What's welcome
+
 - Bug fixes, edge cases, and test coverage improvements
 - New features that align with the project's scope
 - Documentation improvements and translation
 - UI/UX polish
 
 ### What to avoid
+
 - New dependencies without discussion
 - Changes to core matching logic without reading `backend/services/matchingService.ts` first
 - Large refactors without an associated issue
