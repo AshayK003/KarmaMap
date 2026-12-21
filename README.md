@@ -285,6 +285,10 @@ In short:
 - Changes to core matching logic without reading `backend/services/matchingService.ts` first
 - Large refactors without an associated issue
 
+## Related resources
+
+- **[India Disaster Alert Feeds](https://github.com/AshayK003/india-disaster-alert-feeds)** — live-verified alert sources for India (NDMA SACHET JSON API, IMD warnings, CWC flood forecasts, INCOIS) for disaster-time coordination features.
+
 ## License
 
 This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
